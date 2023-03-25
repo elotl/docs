@@ -58,7 +58,18 @@ const config = {
       }),
     ],
   ],
-
+  plugins:[
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'luna',
+        path: 'luna',
+        routeBasePath: 'luna',
+        sidebarPath: require.resolve('./sidebarsLuna.js'),
+        // ... other options
+      },
+    ]
+  ],
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -72,12 +83,18 @@ const config = {
           href: 'https://elotl.co'
         },
         items: [
-          // {
-          //   type: 'doc',
-          //   docId: 'intro',
-          //   position: 'left',
-          //   label: 'Tutorial',
-          // },
+          {
+            type: 'doc',
+            docId: 'index',
+            position: 'left',
+            label: 'Tutorial',
+          },
+          {
+            to: '/luna/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
+            position: 'left',
+            label: 'luna',
+            activeBaseRegex: `/luna/`,
+        },
           // {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/elotl/docs',
