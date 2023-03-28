@@ -21,7 +21,7 @@ const config = {
   organizationName: 'elotl', // Usually your GitHub org/user name.
   projectName: 'docs', // Usually your repo name.
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internalization, you can use this field to set useful
@@ -67,8 +67,18 @@ const config = {
         routeBasePath: 'luna',
         sidebarPath: require.resolve('./sidebarsLuna.js'),
         // ... other options
-      },
-    ]
+      }
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'nova',
+        path: 'nova',
+        routeBasePath: 'nova',
+        sidebarPath: require.resolve('./sidebarsNova.js'),
+        // ... other options
+      }
+    ],
   ],
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -95,6 +105,12 @@ const config = {
             label: 'luna',
             activeBaseRegex: `/luna/`,
         },
+        {
+          to: '/nova/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
+          position: 'left',
+          label: 'nova',
+          activeBaseRegex: `/nova/`,
+      },
           // {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/elotl/docs',

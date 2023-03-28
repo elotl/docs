@@ -1,3 +1,7 @@
+---
+sidebar_position: 1
+---
+
 # Intro
 
 Nova is a multi-cluster Kubernetes control plane that orchestrates workloads across multiple kubernetes clusters.
