@@ -68,6 +68,7 @@ const config = {
         routeBasePath: 'luna',
         sidebarPath: require.resolve('./sidebarsLuna.js'),
         breadcrumbs: false,
+        includeCurrentVersion: false,
         // ... other options
       }
     ],
@@ -100,24 +101,23 @@ const config = {
             type: 'doc',
             docId: 'index',
             position: 'left',
-            label: 'Tutorial',
+            label: 'Overview',
           },
           {
             to: '/luna/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
             position: 'left',
-            label: 'luna',
+            label: 'Luna: Cluster Autoscaler',
             activeBaseRegex: `/luna/`,
         },
         {
           to: '/nova/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
           position: 'left',
-          label: 'nova',
+          label: 'Nova: Federated Orchestrator',
           activeBaseRegex: `/nova/`,
       },
       {
         type: 'docsVersionDropdown',
         position: 'right',
-        dropDownItemsBefore: [{ label: 'Versions'}],
         dropdownActiveClassDisabled: true,
         docsPluginId: 'luna'
       },
