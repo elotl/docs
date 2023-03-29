@@ -110,6 +110,12 @@ const config = {
             activeBaseRegex: `/luna/`,
         },
         {
+          type: 'docsVersionDropdown',
+          position: 'left',
+          dropdownActiveClassDisabled: true,
+          docsPluginId: 'luna'
+        },
+        {
           to: '/nova/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
           position: 'left',
           label: 'Nova: Federated Orchestrator',
@@ -117,9 +123,9 @@ const config = {
       },
       {
         type: 'docsVersionDropdown',
-        position: 'right',
+        position: 'left',
         dropdownActiveClassDisabled: true,
-        docsPluginId: 'luna'
+        docsPluginId: 'nova'
       },
           // {to: '/blog', label: 'Blog', position: 'left'},
           {

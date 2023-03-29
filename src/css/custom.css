@@ -32,3 +32,14 @@
 .navbar__logo img {
   height: auto; 
 }
+
+.my-version-dropdown-container {
+
+}
+
+.my-version-dropdown-container .navbar__link {
+  all: unset;
+  /* Other styles for the link */
+  padding-left: -2px;
+  padding-right: 55px;
+}

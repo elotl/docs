@@ -17,5 +17,12 @@ export default function DocsVersionDropdownNavbarItemWrapper(props) {
   if (!doesPathnameContainDocsPluginId) {
     return null
   }
-  return <DocsVersionDropdownNavbarItem {...props} />;
+
+  return (
+    <div className="my-version-dropdown-container">
+      <DocsVersionDropdownNavbarItem {...props} />
+    </div>
+  );
+  
+   // return <DocsVersionDropdownNavbarItem {...props} />;
 }
