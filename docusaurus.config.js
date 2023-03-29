@@ -42,6 +42,7 @@ const config = {
           sidebarPath: require.resolve('./sidebars.js'),
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
+          breadcrumbs: false,
           editUrl:
             'https://github.com/elotl/docs',
         },
@@ -66,6 +67,7 @@ const config = {
         path: 'luna',
         routeBasePath: 'luna',
         sidebarPath: require.resolve('./sidebarsLuna.js'),
+        breadcrumbs: false,
         // ... other options
       }
     ],
@@ -75,6 +77,7 @@ const config = {
         id: 'nova',
         path: 'nova',
         routeBasePath: 'nova',
+        breadcrumbs: false,
         sidebarPath: require.resolve('./sidebarsNova.js'),
         // ... other options
       }
