@@ -111,6 +111,13 @@ const config = {
           label: 'nova',
           activeBaseRegex: `/nova/`,
       },
+      {
+        type: 'docsVersionDropdown',
+        position: 'right',
+        dropDownItemsBefore: [{ label: 'Versions'}],
+        dropdownActiveClassDisabled: true,
+        docsPluginId: 'luna'
+      },
           // {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://github.com/elotl/docs',
