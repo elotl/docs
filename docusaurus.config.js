@@ -80,6 +80,7 @@ const config = {
         routeBasePath: 'nova',
         breadcrumbs: false,
         sidebarPath: require.resolve('./sidebarsNova.js'),
+        includeCurrentVersion: false,
         // ... other options
       }
     ],
