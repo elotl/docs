@@ -143,9 +143,21 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Tutorial',
+                label: 'Overview',
                 to: '/docs/intro',
               },
+              {
+                to: '/luna/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
+                position: 'left',
+                label: 'Luna: Cluster Autoscaler',
+                activeBaseRegex: `/luna/`,
+            },
+            {
+              to: '/nova/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
+              position: 'left',
+              label: 'Nova: Federated Orchestrator',
+              activeBaseRegex: `/nova/`,
+          },
             ],
           },
           {

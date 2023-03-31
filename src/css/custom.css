@@ -5,36 +5,45 @@
  */
 
 /* You can override the default Infima variables here. */
+/* Overrode with a primary blue rather than green */
+/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: hsl(219.7,81.8%,54.7%);
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: hsl(209, 100%, 50%);
+  --ifm-color-primary-dark: #005ea2;
+  --ifm-color-primary-darker: #005295;
+  --ifm-color-primary-darkest: #004680;
+  --ifm-color-primary-light: #00a8e8;
+  --ifm-color-primary-lighter: #00afee;
+  --ifm-color-primary-lightest: #44c3ff;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #B3DCF6;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #3b8cbb;
+  --ifm-color-primary-dark: #0e4d7c;
+  --ifm-color-primary-darker: #0c446f;
+  --ifm-color-primary-darkest: #093b62;
+  --ifm-color-primary-light: #4fa8dc;
+  --ifm-color-primary-lighter: #54abde;
+  --ifm-color-primary-lightest: #6fbce6;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
 }
+
+:root {
+  --ifm-footer-background-color: #f0f0f0;
+}
+
 
 .navbar__logo img {
   height: auto; 
 }
 
 .my-version-dropdown-container {
-
+/* nothing here yet */
 }
 
 .my-version-dropdown-container .navbar__link {
