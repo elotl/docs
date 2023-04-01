@@ -29,12 +29,12 @@ Deleting a workload in nova will result in the workload deleted from the workloa
 ### Policy based scheduling
 
 Another way to specify scheduling is through Nova's SchedulePolicy CRD. A schedule policy contains one or more resource selectors, and a placement to tell how the scheduling should happen for matching resources.
-Currently, we support static placement where the user tells Nova the destination workload cluster and dynamic scheduling based on resource availability.
+Currently, we only support static placement where the user tells Nova the destination workload cluster. Dynamic scheduling based on resource availability/cost/custom metrics is on the roadmap.
 
 1. `kubectl --context=gke_elotl-dev_us-central1-c_nova-example-agent-1 create namespace guestbook`
 2. `kubectl --context=gke_elotl-dev_us-central1-c_nova-example-agent-2 create namespace guestbook`
 3. `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl create namespace guestbook`
-4. `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl apply -f sample-policy/policy.yaml`. This policy is saying, for any objects with label `app: redis` or `app: guestbook`, schedule them to cluster `my-workload-cluster-1`.
+4. `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl apply -f sample-policy/policy.yaml -n guestbook`. This policy is saying, for any objects with label `app: redis` or `app: guestbook`, schedule them to cluster `my-workload-cluster-1`.
 5. `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get schedulepolicies -n guestbook -o go-template-file=kubectl_templates/schedulepolicies.gotemplate` You can verify if policy was created:
     ```
     NOVA POLICY NAME    NOVA WORKLOAD CLUSTER                   LABEL SELECTOR(s)

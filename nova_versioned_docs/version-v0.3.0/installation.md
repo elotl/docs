@@ -7,7 +7,6 @@ This docs covers the installation guide of Nova.
 1. Three kubernetes clusters up and running. One cluster will be the hosting cluster where nova control plane runs. Two other clusters will be workload clusters that are managed by the nova control plane.
 2. Packages: `kubectl`
 3. Nova cannot be deployed to an Autopilot GKE cluster. Please validate that you are deploying to a non-Autopilot cluster.
-4. Nova control plane uses ETCD as a backing store, so hosting cluster should have storage provisioner.
 
 ## Deploy
 

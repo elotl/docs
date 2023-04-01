@@ -1,7 +1,3 @@
----
-sidebar_position: 1
----
-
 # Intro
 
 Nova is a multi-cluster Kubernetes control plane that orchestrates workloads across multiple kubernetes clusters.
@@ -14,7 +10,7 @@ at workload clusters to communicate with Nova control plane. The core Nova contr
 and a few Nova components(scheduler/rescheduler, controllers, etc). The overall architecture looks like the following
 diagram.
 
-![Nova Architecture](assets/nova_diagram_new.png)
+![Nova Architecture](assets/nova_diagram.png)
 
 The below diagram illustrates Nova in action.
 
@@ -51,8 +47,6 @@ Nova control plane itself is deployed into a Kubernetes cluster called the hosti
 the workload cluster to be able to communicate with Nova control plane, the hosting cluster needs to be able to provision 
 an external LoadBalancer for [a Kubernetes Service of Type LoadBalancer](https://kubernetes.io/docs/concepts/services-networking/service/#loadbalancer).
 This is implemented in most Kubernetes distributions(e.g., EKS, GKE).
-
-Nova control plane uses ETCD as a backing store, so hosting cluster should have a storage provisioner (e.g. AWS EBS CSI driver in EKS, [link](https://docs.aws.amazon.com/eks/latest/userguide/managing-ebs-csi.html)).
 
 Nova control plane cannot be deployed into a GKE autopilot cluster.
 

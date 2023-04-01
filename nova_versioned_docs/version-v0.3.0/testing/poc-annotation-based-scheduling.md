@@ -14,7 +14,7 @@ In annotation-based scheduling, you specify an annotation in the workload manife
 4. Now you should be able to see there are two pods running in your workload cluster.
 5. Note that there will be no pod running in the nova control plane cluster - `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get pods` should show no pod.
 
-### Updating/Deleting through Nova
+### Updating/Deleting through nova
 
 You can also modify or delete a workload through Nova and nova will automatically update the corresponding objects in the workload cluster.
 Use the nginx deployment for the example:
