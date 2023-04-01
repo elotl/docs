@@ -43,7 +43,6 @@ The user can set up an AWS SQS queue to receive Spot interruption messages, deli
 
 ## Step 1(optional): Install Nvidia gpu driver for gpu workload
 
-```bash
     kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.12.0/nvidia-device-plugin.yml
 
 ## Step 2: Deploy Luna
@@ -55,10 +54,8 @@ Luna needs cert-manager running in the cluster. Deploy script tries to detect ce
 
 ## Step 3: Verify Luna
 
-```bash
     kubectl get all -n elotl
 
-```
 Sample output
 
     NAME                                READY   STATUS    RESTARTS   AGE
@@ -67,7 +64,7 @@ Sample output
     pod/luna-webhook-58b7b5dcfb-xmlds   1/1     Running   0          56s
     
     NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
-    service/luna-webhook   ClusterIP   x.x.x.x          `<none>`       8443/TCP   57s
+    service/luna-webhook   ClusterIP   x.x.x.x          `<none>`        8443/TCP   57s
     
     NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
     deployment.apps/luna-manager   1/1     1            1           57s
@@ -84,7 +81,6 @@ Follow our [tutorial](../testing/eks-poc-testing.md) to understand value provide
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
-```bash
     kubectl get pods --selector=elotl-luna=true -o wide -w
     kubectl get nodes -w
 
@@ -104,16 +100,18 @@ to run Luna execute the uninstall script:
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
-command replacing <eks-cluster-name> with the name of the cluster:
+command replacing `<eks-cluster-name>` with the name of the cluster:
 
-     aws ec2 describe-instances \
-        --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
-        --query "Reservations[*].Instances[*].[InstanceId]" \
-        --output text
+```bash
+    aws ec2 describe-instances \
+      --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
+      --query "Reservations[*].Instances[*].[InstanceId]" \
+      --output text
 
 To ensure all the nodes managed by Luna manager are deleted, execute the
-following command replacing <eks-cluster-name> with the name of the cluster:
+following command replacing `<eks-cluster-name>` with the name of the cluster:
 
+```bash
     aws ec2 terminate-instances --instance-ids \
       $(aws ec2 describe-instances \
         --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
@@ -125,7 +123,6 @@ Note that all the pods running on these nodes will be forcefully terminated.
 To delete Luna manager and the web hook from the cluster while preserving
 the AWS resources execute the following:
 
-```bash
     helm uninstall elotl-luna --namespace=elotl
     kubectl delete namespace elotl
 

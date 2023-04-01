@@ -18,18 +18,15 @@
 
 ## Step 1(optional): Install Nvidia gpu driver for gpu workload
 
-```bash
     $ kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.12.0/nvidia-device-plugin.yml
 
 ## Step 2: Deploy Luna
 Luna needs cert-manager running in the cluster. Deploy script tries to detect cert-manager in the cluster and installs cert-manager to cert-manager namespace otherwise
 
-```bash
     $ ./deploy.sh <eks-cluster-name> <aws-region> <additional-helm-values(optional)>
 
 ## Step 3: Verify Luna
 
-```bash
     $ kubectl get all -n elotl
 ```
 NAME                                READY   STATUS    RESTARTS   AGE
@@ -38,7 +35,7 @@ pod/luna-webhook-58b7b5dcfb-dwpcb   1/1     Running   0          56s
 pod/luna-webhook-58b7b5dcfb-xmlds   1/1     Running   0          56s
 
 NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
-service/luna-webhook   ClusterIP   x.x.x.x          `<none>`       8443/TCP   57s
+service/luna-webhook   ClusterIP   x.x.x.x          <none>        8443/TCP   57s
 
 NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
 deployment.apps/luna-manager   1/1     1            1           57s
@@ -55,12 +52,10 @@ Follow our [tutorial](../testing/eks-poc-testing.md) to understand value provide
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
-```bash
     $ kubectl get pods --selector=elotl-luna=true -o wide -w
     $ kubectl get nodes -w
 
 ## Cleanup
 
-```bash
     $ helm uninstall elotl-luna --namespace=elotl
     $ kubectl delete namespace elotl

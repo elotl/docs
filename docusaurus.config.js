@@ -105,7 +105,7 @@ const config = {
             label: 'Overview',
           },
           {
-            to: '/luna/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
+            to: '/luna/docs/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
             position: 'left',
             label: 'Luna: Cluster Autoscaler',
             activeBaseRegex: `/luna/`,

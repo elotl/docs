@@ -29,22 +29,18 @@ See the configuration page on how to mark workloads for Fargate.
 
 ## Step 1(optional): Install Nvidia gpu driver for gpu workload
 
-```bash
     kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.12.0/nvidia-device-plugin.yml
 
 ## Step 2: Deploy Luna
 Luna needs cert-manager running in the cluster. Deploy script tries to detect cert-manager in the cluster and installs cert-manager to cert-manager namespace otherwise
 
-```bash
     cd luna-vX.Y.Z/
     ./deploy.sh <eks-cluster-name> <aws-region> <additional-helm-values(optional)>
 
 ## Step 3: Verify Luna
 
-```bash
     kubectl get all -n elotl
 
-```
 Sample output
 
     NAME                                READY   STATUS    RESTARTS   AGE
@@ -62,7 +58,7 @@ Sample output
     NAME                                      DESIRED   CURRENT   READY   AGE
     replicaset.apps/luna-manager-5d8578565d   1         1         1       57s
     replicaset.apps/luna-webhook-58b7b5dcfb   2         2         2       57s
-```
+
 
 ## Step 4: Testing
 
@@ -70,7 +66,6 @@ Follow our [tutorial](../testing/eks-poc-testing.md) to understand value provide
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
-```bash
     kubectl get pods --selector=elotl-luna=true -o wide -w
     kubectl get nodes -w
 
@@ -90,7 +85,7 @@ to run Luna execute the uninstall script:
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
-command replacing <eks-cluster-name> with the name of the cluster:
+command replacing `<eks-cluster-name>` with the name of the cluster:
 
 ```bash
     aws ec2 describe-instances \
@@ -113,7 +108,6 @@ Note that all the pods running on these nodes will be forcefully terminated.
 To delete Luna manager and the web hook from the cluster while preserving
 the AWS resources execute the following:
 
-```bash
     helm uninstall elotl-luna --namespace=elotl
     kubectl delete namespace elotl
 
@@ -147,6 +141,6 @@ to add the tags to the security group:
       --tags "Key=elotl.co/nodeless-cluster/name,Value=<cluster_name>"
 
 Once tagged, you must restart the Luna manager pod for Luna to assign the
-new security group to the newly provisionned nodes. Notes that existing Luna
+new security group to the newly provisioned nodes. Notes that existing Luna
 managed nodes will not have their security groups updated and will have to
-be replaced to get the new security group assignement working.
+be replaced to get the new security group assignment working.
