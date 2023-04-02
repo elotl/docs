@@ -1,6 +1,10 @@
-# Installation
+---
+title: Install
+description: Install Elotl Nova
+---
+# Install Nova
 
-This docs covers the installation guide of Nova.
+This documentation covers the installation guide of Nova.
 
 ## Prerequisites
 

@@ -1,3 +1,6 @@
+---
+description: Policy Based Scheduling with Elotl Nova
+---
 # Policy Based Scheduling
 
 ## Overview

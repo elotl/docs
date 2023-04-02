@@ -1,3 +1,6 @@
+---
+description: Smart Scheduling with Elotl Nova
+---
 # Smart Scheduling (Beta)
 
 ## Overview

@@ -1,4 +1,10 @@
-# Intro
+---
+title: Introduction
+sidebar_postion: 1
+description: 'Introduction to Elotl Nova: a Federator Orchestrator'
+---
+# Nova: a Federator Orchestrator
+
 
 Nova is a multi-cluster Kubernetes control plane that orchestrates workloads across multiple kubernetes clusters.
 With Nova, workload clusters become opaque compute commodities to consumers of Kubernetes infrastructure.
