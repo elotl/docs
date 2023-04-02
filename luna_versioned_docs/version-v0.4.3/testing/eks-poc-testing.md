@@ -1,3 +1,8 @@
+---
+title: EKS Testing Examples
+sidebar_label: EKS Examples
+description: EKS Testing Examples for Elotl Luna
+---
 # EKS
 
 ## Luna EKS Testing Examples

@@ -1,3 +1,7 @@
+---
+title: Sending Logs to a Loki service
+description: Sending Elotl Luna Logs to a Loki service
+---
 # Sending Logs to a Loki service
 
 By default the logs for luna-manager and luna-webhook will be sent to a

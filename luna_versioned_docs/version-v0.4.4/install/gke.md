@@ -1,4 +1,9 @@
-# GKE
+---
+title:  Google Kubernetes Engine Installation
+sidebar_label: GKE
+description: Google Kubernetes Engine install for Elotl
+---
+# Google Kubernetes Engine Installation
 
 ## Prerequisites
 

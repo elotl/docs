@@ -1,4 +1,9 @@
-# Metrics
+---
+title: Metrics Format
+sidebar_label: Available Metrics
+description: Metrics available with Elotl Luna autoscaler
+---
+# Available Metrics 
 
 Luna exposes metrics in Prometheus format. They can be scraped on port 9090 on the elotl-luna-manager pod. 
 The following is a list of available metrics with descriptions.

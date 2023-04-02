@@ -1,4 +1,9 @@
-# Configuration 
+---
+title: Luna Configuration 
+sidebar_label: Configure
+description: Configure Elotl Luna autoscaler
+---
+# Luna Configuration 
 
 ## Labels, Annotations, and Exclusions
 

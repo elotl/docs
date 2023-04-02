@@ -1,3 +1,7 @@
+---
+title: Luna Troubleshooting 
+description: Troubleshooting Elotl's Luna autoscaler
+---
 # Troubleshooting
 
 ## Node is idle but not scaled down

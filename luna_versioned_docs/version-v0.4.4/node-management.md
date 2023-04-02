@@ -1,4 +1,9 @@
-# Node Management
+---
+title: Luna Node Management
+sidebar_label: Node Management
+description: Managing Elotl Luna nodes
+---
+# Luna Node Management
 
 ## Luna Node Management
 

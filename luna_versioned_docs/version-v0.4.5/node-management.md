@@ -1,6 +1,9 @@
-# Node Management
-
-## Luna Node Management
+---
+title: Luna Node Management
+sidebar_label: Node Management
+description: Managing Elotl Luna nodes
+---
+# Luna Node Management
 
 Luna does not manage all nodes in your cluster: there is a subset of nodes in the cluster needed before deploying Luna (so it can run somewhere). A minimum of one non-managed Luna node is needed in a cluster that can be used to deploy Luna to.
 

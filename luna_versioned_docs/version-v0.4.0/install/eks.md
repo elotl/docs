@@ -1,4 +1,9 @@
-# EKS
+---
+title: Elastic Kubernetes Service (EKS) Installation
+sidebar_label: EKS
+description: Install EKS for Elotl
+---
+# Elastic Kubernetes Service (EKS) Installation
 
 ## Prerequisites
 

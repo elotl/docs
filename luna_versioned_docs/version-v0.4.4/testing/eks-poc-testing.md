@@ -1,6 +1,9 @@
-# EKS
-
-## Luna EKS Testing Examples
+---
+title: EKS Testing Examples
+sidebar_label: EKS Examples
+description: EKS Testing Examples for Elotl Luna
+---
+# Luna EKS Testing Examples
 
 A few very basic text examples can be used to validate the functionally and operation of Luna.
 

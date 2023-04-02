@@ -1,6 +1,8 @@
 ---
-sidebar_label: Introduction
+title: 'Luna: a Cluster Autoscaler'
 sidebar_position: 1
+sidebar_label: Introduction
+description: 'Introduction to Elotl Luna: a Cluster Autoscaler'
 ---
 # Luna: a Cluster Autoscaler
 

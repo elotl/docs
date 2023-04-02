@@ -1,6 +1,9 @@
-# GKE
-
-## Luna GKE Testing Examples
+---
+title: Luna GKE Testing Examples
+sidebar_label: GKE Examples
+description: Google Kubernetes Engine for Elotl Luna
+---
+# Luna GKE Testing Examples
 
 A few very basic text examples can be used to validate the functionally and operation of Luna.
 
