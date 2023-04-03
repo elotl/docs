@@ -42,13 +42,20 @@
   height: auto; 
 }
 
+/* This and the next customization done to bring the version number closer to the doc set it refers to*/
 .my-version-dropdown-container {
 /* nothing here yet */
 }
 
+/* Customzied to bring the version number closer to the doc set it refers to*/
 .my-version-dropdown-container .navbar__link {
   all: unset;
   /* Other styles for the link */
   padding-left: -2px;
   padding-right: 55px;
 }
+
+/* Page navigation at the bottom of each page next/previous disabled*/
+.pagination-nav {
+  display: none;
+  }
