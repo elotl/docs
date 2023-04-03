@@ -55,7 +55,7 @@ Sample output
     
 
 ## Step 5: Run some workloads!
-Follow our [tutorial](../Testing/gke-poc-testing.md) to understand value provided by Luna.
+Follow our [tutorial](../Tutorials/gke-poc-testing.md) to understand value provided by Luna.
 
 ## Cleanup
 

@@ -84,7 +84,7 @@ Sample output
 
 ## Step 4: Testing
 
-Follow our [tutorial](../Testing/eks-poc-testing.md) to understand value provided by Luna.
+Follow our [tutorial](../Tutorials/eks-poc-testing.md) to understand value provided by Luna.
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 

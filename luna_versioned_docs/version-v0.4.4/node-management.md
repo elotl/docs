@@ -1,7 +1,7 @@
 ---
 title: Luna Node Management
 sidebar_label: Node Management
-sidebar_position: 3
+sidebar_position: 4
 description: Managing Elotl Luna nodes
 ---
 # Luna Node Management

@@ -1,6 +1,7 @@
 ---
 title: Elastic Kubernetes Service (EKS) Installation
 sidebar_label: EKS
+sidebar_position: 2
 description: Install EKS for Elotl
 ---
 # EKS
@@ -39,9 +40,10 @@ See the configuration page on how to mark workloads for Fargate.
 ## Step 2: Deploy Luna
 Luna needs cert-manager running in the cluster. Deploy script tries to detect cert-manager in the cluster and installs cert-manager to cert-manager namespace otherwise
 
-```bash
+```
     cd luna-vX.Y.Z/
     ./deploy.sh <eks-cluster-name> <aws-region> <additional-helm-values(optional)>
+```
 
 ## Step 3: Verify Luna
 
@@ -49,6 +51,7 @@ Luna needs cert-manager running in the cluster. Deploy script tries to detect ce
 
 Sample output
 
+```
     NAME                                READY   STATUS    RESTARTS   AGE
     pod/luna-manager-5d8578565d-86jwc   1/1     Running   0          56s
     pod/luna-webhook-58b7b5dcfb-dwpcb   1/1     Running   0          56s
@@ -64,11 +67,12 @@ Sample output
     NAME                                      DESIRED   CURRENT   READY   AGE
     replicaset.apps/luna-manager-5d8578565d   1         1         1       57s
     replicaset.apps/luna-webhook-58b7b5dcfb   2         2         2       57s
+```
 
 
 ## Step 4: Testing
 
-Follow our [tutorial](../Testing/eks-poc-testing.md) to understand value provided by Luna.
+Follow our [tutorial](../Tutorials/eks-poc-testing.md) to understand value provided by Luna.
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
@@ -86,25 +90,31 @@ can be easily cleaned up, as described below.
 To remove Luna manager’s Helm chart and the custom AWS resources created
 to run Luna execute the uninstall script:
 
+```bash
     ./uninstall.sh <cluster-name> <region>
+
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
-command replacing <eks-cluster-name> with the name of the cluster:
+command replacing `<eks-cluster-name>` with the name of the cluster:
 
+```
     aws ec2 describe-instances \
       --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
       --query "Reservations[*].Instances[*].[InstanceId]" \
       --output text
+```
 
 To ensure all the nodes managed by Luna manager are deleted, execute the
 following command replacing <eks-cluster-name> with the name of the cluster:
 
+```
     aws ec2 terminate-instances --instance-ids \
       $(aws ec2 describe-instances \
         --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
         --query "Reservations[*].Instances[*].[InstanceId]" \
         --output text)
+```
 
 Note that all the pods running on these nodes will be forcefully terminated.
 
@@ -137,10 +147,12 @@ When Luna is deployed, the default EKS security groups are automatically
 tagged. If you wish to tag another security group you can use [awscli][0]
 to add the tags to the security group:
 
+```
     aws --region=<region> \
       ec2 create-tags \
       --resources <security group id> \
       --tags "Key=elotl.co/nodeless-cluster/name,Value=<cluster_name>"
+```
 
 Once tagged, you must restart the Luna manager pod for Luna to assign the
 new security group to the newly provisionned nodes. Notes that existing Luna
