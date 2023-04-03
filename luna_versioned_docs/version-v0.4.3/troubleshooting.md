@@ -1,5 +1,5 @@
 ---
-title: Luna Troubleshooting 
+title: Troubleshooting 
 description: Troubleshooting Elotl's Luna autoscaler
 ---
 # Troubleshooting

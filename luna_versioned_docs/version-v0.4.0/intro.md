@@ -40,9 +40,11 @@ In this mode, Luna tries to bin-pack each pod taken into consideration on bigger
 
 In this mode, each pod taken into consideration will get a nodeSelector with value for a new node, right-sized based on the pod's resource request.
 
-> **_For finding the best node, the following method is used:_**
->
-> Luna will take a list of all instance types, then that list will be narrowed down to the ones that can handle resource request. Then, Luna sorts them based on on-demand pricing (cheapest first) and Luna picks the first one (the cheapest).
+:::info
+**_For finding the best node, the following method is used:_**
+
+Luna will take a list of all instance types, then that list will be narrowed down to the ones that can handle resource request. Then, Luna sorts them based on on-demand pricing (cheapest first) and Luna picks the first one (the cheapest).
+:::
 
 As compared to bin-packing, node scale down with bin-selection is more aggressive
 

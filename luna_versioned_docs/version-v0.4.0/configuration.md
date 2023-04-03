@@ -42,7 +42,9 @@ metadata:
 
 This will restrict Luna to using choosing from the following c6g.*,c6gd.*,c6gn.*,g5g.* instance types for this pod.
 
-**_NOTE:_**  Pods with either of these annotations will be bin-selected, regardless of the pod’s resource requirements.
+:::note
+Pods with either of these annotations will be bin-selected, regardless of the pod’s resource requirements.
+:::
 
 ### GPU SKU annotation
 
@@ -55,7 +57,9 @@ metadata:
 
 This will start a node with a V100 GPU card.
 
-**_NOTE:_**  Each pod with this annotation will be bin-selected, regardless of the pod’s resource requirements.
+:::Note
+Each pod with this annotation will be bin-selected, regardless of the pod’s resource requirements.
+:::
 
 ## Additional Helm Values
 
@@ -63,7 +67,7 @@ In most cases these do not need to be changed.
 
 | Key              | Default Value   | Description                                                                                                                                                    |
 |------------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| labels           | elotl-luna=true | labels is a list of comma separated key value pairs: key1=value1\,key2=value2pods with any of the labels will be considered by Luna                            |
+| labels           | `elotl-luna=true` | labels is a list of comma separated key value pairs: key1=value1\,key2=value2pods with any of the labels will be considered by Luna                            |
 | threshold.cpu    | 2.0             | threshold.cpu and threshold.memory specify thresholds for bin-selection (pod with resource request below threshold values will be co-located on bin-packed nodes)                  |
 | threshold.memory | 2Gi             | threshold.cpu and threshold.memory specify thresholds for bin-selection (pod with resource request below threshold values will be co-located on bin-packed nodes)                  |
 | clusterGPULimit  | 10              | clusterGPULimit is an integer that specifies the GPU limit of the cluster if gpu count in the cluster reaches this number, luna will stop scaling up GPU nodes |

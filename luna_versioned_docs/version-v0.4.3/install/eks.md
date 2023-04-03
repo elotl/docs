@@ -90,9 +90,9 @@ can be easily cleaned up, as described below.
 To remove Luna manager’s Helm chart and the custom AWS resources created
 to run Luna execute the uninstall script:
 
-```bash
+```
     ./uninstall.sh <cluster-name> <region>
-
+```
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
@@ -106,7 +106,7 @@ command replacing `<eks-cluster-name>` with the name of the cluster:
 ```
 
 To ensure all the nodes managed by Luna manager are deleted, execute the
-following command replacing <eks-cluster-name> with the name of the cluster:
+following command replacing `<eks-cluster-name>` with the name of the cluster:
 
 ```
     aws ec2 terminate-instances --instance-ids \

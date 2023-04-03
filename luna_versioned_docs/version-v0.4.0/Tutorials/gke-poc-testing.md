@@ -11,7 +11,9 @@ A few very basic text examples can be used to validate the functionally and oper
 
 Please check if NVIDIA t4 GPU is supported in your cluster zone:
   
+```
   $ gcloud compute accelerator-types list --filter="zone:( $COMPUTE_REGION )" | grep t4
+```
 
 By default, Luna will autoscale pods with the label elotl-luna=true. Please kubectl -f apply the following yaml; 
 you should be able to see the pod run and complete on a n1 instance (which has nvidia t4 GPU).
