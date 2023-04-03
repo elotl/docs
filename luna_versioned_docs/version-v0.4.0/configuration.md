@@ -1,5 +1,6 @@
 ---
 title: Luna Configuration 
+sidebar_position: 3
 sidebar_label: Configure
 description: Configure Elotl Luna autoscaler
 ---

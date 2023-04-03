@@ -1,5 +1,5 @@
 ---
-title: Metrics Format
+title: Metrics Forma
 sidebar_label: Available Metrics
 description: Metrics available with Elotl Luna autoscaler
 ---

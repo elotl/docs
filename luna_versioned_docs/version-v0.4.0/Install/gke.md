@@ -53,7 +53,7 @@ replicaset.apps/luna-webhook-58b7b5dcfb   2         2         2       57s
 ```
 
 ## Step 5: Run some workloads!
-Follow our [tutorial](../testing/gke-poc-testing.md) to understand value provided by Luna.
+Follow our [tutorial](../Testing/gke-poc-testing.md) to understand value provided by Luna.
 
 ## Cleanup
 
