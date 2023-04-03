@@ -86,28 +86,31 @@ can be easily cleaned up, as described below.
 To remove Luna manager’s Helm chart and the custom AWS resources created
 to run Luna execute the uninstall script:
 
-```bash
+```
     ./uninstall.sh <cluster-name> <region>
+```
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
 command replacing `<eks-cluster-name>` with the name of the cluster:
 
-```bash
-    aws ec2 describe-instances \
+```
+ aws ec2 describe-instances \
       --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
       --query "Reservations[*].Instances[*].[InstanceId]" \
       --output text
+```
 
 To ensure all the nodes managed by Luna manager are deleted, execute the
-following command replacing <eks-cluster-name> with the name of the cluster:
+following command replacing `<eks-cluster-name>` with the name of the cluster:
 
-```bash
-    aws ec2 terminate-instances --instance-ids \
+```
+aws ec2 terminate-instances --instance-ids \
       $(aws ec2 describe-instances \
         --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
         --query "Reservations[*].Instances[*].[InstanceId]" \
         --output text)
+```
 
 Note that all the pods running on these nodes will be forcefully terminated.
 
@@ -140,11 +143,12 @@ When Luna is deployed, the default EKS security groups are automatically
 tagged. If you wish to tag another security group you can use [awscli][0]
 to add the tags to the security group:
 
-```bash
-    aws --region=<region> \
+```
+aws --region=<region> \
       ec2 create-tags \
       --resources <security group id> \
       --tags "Key=elotl.co/nodeless-cluster/name,Value=<cluster_name>"
+```
 
 Once tagged, you must restart the Luna manager pod for Luna to assign the
 new security group to the newly provisioned nodes. Notes that existing Luna

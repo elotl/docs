@@ -10,7 +10,9 @@ description: Managing Elotl Luna nodes
 
 Luna does not manage all nodes in your cluster: there is a subset of nodes in the cluster needed before deploying Luna (so it can run somewhere). A minimum of one non-managed Luna node is needed in a cluster that can be used to deploy Luna to.
 
-**_NOTE:_**  Luna will only scale down nodes which are started and managed by Luna.
+:::note
+Luna will only scale down nodes which are started and managed by Luna.
+:::
 
 Luna is only interested in the nodes label with:
 
