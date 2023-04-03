@@ -7,16 +7,16 @@ description: Install EKS for Elotl
 
 ## Prerequisites
 
-0. [aws cli][0]
-1. [kubectl][1] with correct context selected: pointing to the cluster you want
+1. [aws cli][0]
+2. [kubectl][1] with correct context selected: pointing to the cluster you want
    to deploy Luna on. If the name of the cluster passed to the deploy script
    doesn’t match the name of the EKS cluster in the kubectl context, the deploy
    script will exit with an error.
-2. [helm](https://helm.sh/docs/intro/install/): the package manager for
+3. [helm](https://helm.sh/docs/intro/install/): the package manager for
    Kubernetes
-3. [eksctl](https://github.com/weaveworks/eksctl#installation) >= 0.104.0: to
+4. [eksctl](https://github.com/weaveworks/eksctl#installation) >= 0.104.0: to
    manage the EKS OpenID connect provider.
-4. An existing EKS cluster. If you don't have one, you can create a new one
+5. An existing EKS cluster. If you don't have one, you can create a new one
    with [eksctl](https://eksctl.io/):
    `eksctl --region=... create cluster --name=...`
 
@@ -53,9 +53,10 @@ The user can set up an AWS SQS queue to receive Spot interruption messages, deli
 ## Step 2: Deploy Luna
 Luna needs cert-manager running in the cluster. Deploy script tries to detect cert-manager in the cluster and installs cert-manager to cert-manager namespace otherwise
 
-```bash
-    cd luna-vX.Y.Z/
-    ./deploy.sh <eks-cluster-name> <aws-region> <additional-helm-values(optional)>
+```
+cd luna-vX.Y.Z/
+./deploy.sh <eks-cluster-name> <aws-region> <additional-helm-values(optional)>
+```
 
 ## Step 3: Verify Luna
 
@@ -63,13 +64,14 @@ Luna needs cert-manager running in the cluster. Deploy script tries to detect ce
 
 Sample output
 
+```
     NAME                                READY   STATUS    RESTARTS   AGE
     pod/luna-manager-5d8578565d-86jwc   1/1     Running   0          56s
     pod/luna-webhook-58b7b5dcfb-dwpcb   1/1     Running   0          56s
     pod/luna-webhook-58b7b5dcfb-xmlds   1/1     Running   0          56s
     
     NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
-    service/luna-webhook   ClusterIP   x.x.x.x          `<none>`        8443/TCP   57s
+    service/luna-webhook   ClusterIP   x.x.x.x          <none>        8443/TCP   57s
     
     NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
     deployment.apps/luna-manager   1/1     1            1           57s
@@ -78,7 +80,7 @@ Sample output
     NAME                                      DESIRED   CURRENT   READY   AGE
     replicaset.apps/luna-manager-5d8578565d   1         1         1       57s
     replicaset.apps/luna-webhook-58b7b5dcfb   2         2         2       57s
-
+```
 
 ## Step 4: Testing
 
@@ -100,28 +102,31 @@ can be easily cleaned up, as described below.
 To remove Luna manager’s Helm chart and the custom AWS resources created
 to run Luna execute the uninstall script:
 
-```bash
+```
     ./uninstall.sh <cluster-name> <region>
+```
 
 This will not remove the left over nodes that Luna manager hasn’t scaled down
 yet. To get the list of orphan nodes’ instance IDs you can use the following
 command replacing `<eks-cluster-name>` with the name of the cluster:
 
-```bash
+```
     aws ec2 describe-instances \
       --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
       --query "Reservations[*].Instances[*].[InstanceId]" \
       --output text
+```
 
 To ensure all the nodes managed by Luna manager are deleted, execute the
 following command replacing `<eks-cluster-name>` with the name of the cluster:
 
-```bash
+```
     aws ec2 terminate-instances --instance-ids \
       $(aws ec2 describe-instances \
         --filters Name=tag:elotl.co/nodeless-cluster/name/<eks-cluster-name>,Values=owned \
         --query "Reservations[*].Instances[*].[InstanceId]" \
         --output text)
+```
 
 Note that all the pods running on these nodes will be forcefully terminated.
 
@@ -154,13 +159,14 @@ When Luna is deployed, the default EKS security groups are automatically
 tagged. If you wish to tag another security group you can use [awscli][0]
 to add the tags to the security group:
 
-```bash
+```
     aws --region=<region> \
       ec2 create-tags \
       --resources <security group id> \
       --tags "Key=elotl.co/nodeless-cluster/name,Value=<cluster_name>"
+```
 
 Once tagged, you must restart the Luna manager pod for Luna to assign the
-new security group to the newly provisionned nodes. Notes that existing Luna
+new security group to the newly provisioned nodes. Notes that existing Luna
 managed nodes will not have their security groups updated and will have to
-be replaced to get the new security group assignement working.
+be replaced to get the new security group assignment working.

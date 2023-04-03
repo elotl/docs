@@ -34,7 +34,7 @@ To use Luna, workload identity must be enabled on the specified nodepool of the 
 
     kubectl get all -n elotl
     
-    Sample Output
+Sample Output
     
 ```
 NAME                                READY   STATUS    RESTARTS   AGE

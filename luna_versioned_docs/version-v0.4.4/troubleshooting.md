@@ -1,6 +1,6 @@
 ---
-title: Luna Troubleshooting 
-description: Troubleshooting Elotl's Luna autoscaler
+title: Troubleshooting 
+description: Troubleshooting Elotl's Luna Cluster Autoscaler
 ---
 # Troubleshooting
 
@@ -36,7 +36,12 @@ All pods managed by Luna will be first labeled by luna-webhook and should have a
 - key: `node.elotl.co/node-pool-name` possible values: `bin-packing` or unique for given pod
 
 Luna webhook will add those labels to all pods which are labeled with labels passed to luna helm chart values. By default, those labels are `elotl-luna=true`.
-***Note*** if Pending pods are controlled by Deployment, StatefulSet, Job, or any other pod controller, make sure labels are set on ***Pod*** template, not on the Deployment etc.
+
+:::note
+
+If Pending pods are controlled by Deployment, StatefulSet, Job, or any other pod controller, make sure labels are set on ***Pod*** template, not on the Deployment etc.
+
+:::
 
 #### Luna labels are missing
 It is likely that luna-webhook is having issues. Check out [debugging luna webhook tips](#luna-webhook-debugging)
