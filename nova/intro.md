@@ -1,6 +1,6 @@
 ---
 title: Introduction
-sidebar_postion: 1
+sidebar_position: 1
 description: 'Introduction to Elotl Nova: a Federator Orchestrator'
 ---
 # Nova: a Federator Orchestrator

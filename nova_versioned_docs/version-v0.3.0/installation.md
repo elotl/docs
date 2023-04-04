@@ -1,5 +1,6 @@
 ---
 title: Install
+sidebar_position: 3
 description: Install Elotl Nova
 ---
 # Install Nova

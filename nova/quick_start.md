@@ -1,5 +1,6 @@
 ---
 title: Quickstart
+sidebar_position: 4
 description: 'Quickstart Tutorial for Elotl Nova: a federated orchstrator'
 ---
 # Quickstart Tutorial for Nova Tutorial
