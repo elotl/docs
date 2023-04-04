@@ -1,7 +1,8 @@
-# Quick start
-
-## Nova Tutorial
-### Annotation based scheduling
+---
+title: Quickstart
+description: 'Quickstart Tutorial for Elotl Nova: a federated orchstrator'
+---
+# Quickstart Tutorial for Nova Tutorial
 
 Nova currently supports two ways to schedule a workload - annotation-based scheduling and policy based scheduling.
 

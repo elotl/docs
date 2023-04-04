@@ -1,8 +1,10 @@
 ---
+title: 'Luna: a Cluster Autoscaler'
 sidebar_position: 1
+sidebar_label: Introduction
+description: 'Introduction to Elotl Luna: a Cluster Autoscaler'
 ---
-
-# Luna
+# Luna: a Cluster Autoscaler
 
 Luna is an intelligent autoscaler of Kubernetes cluster in clouds (EKS/GKE/OKE) that will provision and cleanup Kubernetes nodes as needed.
 
@@ -22,6 +24,8 @@ Luna helps you to:
 
 - AWS (EKS)
 
+- Azure (AKS)<sup>1</sup>
+
 - Oracle (OKE)<sup>1</sup>
 
 (1) Beta
@@ -29,6 +33,8 @@ Luna helps you to:
 ## How Luna works
 
 Luna watches workloads (pods) and based on their resource needs, will automatically provision compute for those workloads. Depending on the resource needs, Luna will allocate one or more nodes. In the case of pods with lower resource needs, bin-packing will be chosen where compute is allocated for multiple pods. For larger pods, bin-selection will be chosen, in this case, the right size node will be allocated for each pod. For other use-cases such as workloads with GPU requirements, bin-selection is used. As pods terminate and compute can be reclaimed, Luna will automatically clean up and remove unneeded nodes for which it is managing.
+
+Luna chooses the most economical available node type that satisfies the bin-packing or bin-selection resource requirements.  By default, Luna chooses x86_64 nodes.  If the option includeArmInstance is enabled, Luna will also consider ARM64 nodes; in this case, the workloads to be placed by Luna must use multi-architecture images that include both x86_64 and ARM64.
 
 ### bin-packing
 
@@ -38,9 +44,11 @@ In this mode, Luna tries to bin-pack each pod taken into consideration on bigger
 
 In this mode, each pod taken into consideration will get a nodeSelector with value for a new node, right-sized based on the pod's resource request.
 
-> **_For finding the best node, the following method is used:_**
->
-> Luna will take a list of all instance types, then that list will be narrowed down to the ones that can handle resource request. Then, Luna sorts them based on on-demand pricing (cheapest first) and Luna picks the first one (the cheapest).
+:::info
+**_For finding the best node, the following method is used:_**
+
+Luna will take a list of all instance types, then that list will be narrowed down to the ones that can handle resource request. Then, Luna sorts them based on on-demand pricing (cheapest first) and Luna picks the first one (the cheapest).
+:::
 
 As compared to bin-packing, node scale down with bin-selection is more aggressive
 

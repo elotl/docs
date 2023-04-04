@@ -1,3 +1,8 @@
+---
+title: Introduction
+sidebar_postion: 1
+description: 'Introduction to Elotl Nova: a Federator Orchestrator'
+---
 # Installation
 
 This docs covers the installation guide of Nova.
