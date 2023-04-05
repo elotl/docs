@@ -49,61 +49,10 @@
     },
     "content": "content---markdown-page-393-028"
   },
-  "/luna/next-0f9": {
-    "__comp": "__comp---theme-doc-page-1-be-9be",
-    "__context": {
-      "plugin": "plugin---luna-next-674-a12"
-    },
-    "versionMetadata": "versionMetadata---luna-next-7-ce-ed5"
-  },
-  "/luna/next/configuration-85c": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-configuration-122-8fb"
-  },
-  "/luna/next/emergency-006": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-emergencyd-3-b-f33"
-  },
-  "/luna/next/Install/eks-bf6": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-install-ekse-16-4b5"
-  },
-  "/luna/next/Install/gke-ced": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-install-gkefc-9-1e4"
-  },
-  "/luna/next/Install/logs-20f": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-install-logs-11-b-fdf"
-  },
-  "/luna/next/intro-1b4": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-intro-3-c-7-a4a"
-  },
-  "/luna/next/metrics-020": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-metrics-745-a93"
-  },
-  "/luna/next/node-management-f27": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-node-management-3-a-8-d1f"
-  },
-  "/luna/next/troubleshooting-a48": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-troubleshooting-7-c-1-d67"
-  },
-  "/luna/next/Tutorials/eks-poc-testing-25c": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-tutorials-eks-poc-testing-40-c-539"
-  },
-  "/luna/next/Tutorials/gke-poc-testing-81d": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---luna-next-tutorials-gke-poc-testing-5-bc-9d2"
-  },
   "/luna/v0.4.0-230": {
     "__comp": "__comp---theme-doc-page-1-be-9be",
     "__context": {
-      "plugin": "plugin---luna-next-674-a12"
+      "plugin": "plugin---luna-v-0-4-0674-1cc"
     },
     "versionMetadata": "versionMetadata---luna-v-0-4-0106-f66"
   },
@@ -146,7 +95,7 @@
   "/luna/v0.4.3-36f": {
     "__comp": "__comp---theme-doc-page-1-be-9be",
     "__context": {
-      "plugin": "plugin---luna-next-674-a12"
+      "plugin": "plugin---luna-v-0-4-0674-1cc"
     },
     "versionMetadata": "versionMetadata---luna-v-0-4-3-aac-dea"
   },
@@ -193,7 +142,7 @@
   "/luna/v0.4.4-a7d": {
     "__comp": "__comp---theme-doc-page-1-be-9be",
     "__context": {
-      "plugin": "plugin---luna-next-674-a12"
+      "plugin": "plugin---luna-v-0-4-0674-1cc"
     },
     "versionMetadata": "versionMetadata---luna-v-0-4-4477-f65"
   },
@@ -237,57 +186,10 @@
     "__comp": "__comp---theme-doc-item-178-a40",
     "content": "content---luna-v-0-4-4-tutorials-gke-poc-testing-3-c-2-6c6"
   },
-  "/nova/next-280": {
-    "__comp": "__comp---theme-doc-page-1-be-9be",
-    "__context": {
-      "plugin": "plugin---nova-next-28-e-5b2"
-    },
-    "versionMetadata": "versionMetadata---nova-nextd-17-870"
-  },
-  "/nova/next/common-labels-and-annotations-0a0": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-common-labels-and-annotations-77-c-cae"
-  },
-  "/nova/next/configuration-da1": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-configurationb-72-1d7"
-  },
-  "/nova/next/installation-b62": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-installationb-5-f-b16"
-  },
-  "/nova/next/intro-9b5": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-introedf-f61"
-  },
-  "/nova/next/quick_start-f66": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-quick-start-73-c-7a1"
-  },
-  "/nova/next/troubleshooting-f61": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-troubleshooting-582-07c"
-  },
-  "/nova/next/Tutorials/poc-annotation-based-scheduling-a7f": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-tutorials-poc-annotation-based-scheduling-683-50c"
-  },
-  "/nova/next/Tutorials/poc-policy-based-scheduling-3af": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-tutorials-poc-policy-based-scheduling-83-f-3dc"
-  },
-  "/nova/next/Tutorials/poc-smart-scheduling-122": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-tutorials-poc-smart-schedulingb-28-a7d"
-  },
-  "/nova/next/Tutorials/poc-spread-onto-multiple-clusters-e2e": {
-    "__comp": "__comp---theme-doc-item-178-a40",
-    "content": "content---nova-next-tutorials-poc-spread-onto-multiple-clustersed-3-504"
-  },
   "/luna-f37": {
     "__comp": "__comp---theme-doc-page-1-be-9be",
     "__context": {
-      "plugin": "plugin---luna-next-674-a12"
+      "plugin": "plugin---luna-v-0-4-0674-1cc"
     },
     "versionMetadata": "versionMetadata---luna-28-e-6ad"
   },
@@ -334,7 +236,7 @@
   "/nova-b88": {
     "__comp": "__comp---theme-doc-page-1-be-9be",
     "__context": {
-      "plugin": "plugin---nova-next-28-e-5b2"
+      "plugin": "plugin---nova-28-e-3c5"
     },
     "versionMetadata": "versionMetadata---novab-24-134"
   },

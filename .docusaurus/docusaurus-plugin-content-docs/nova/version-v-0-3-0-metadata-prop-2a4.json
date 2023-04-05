@@ -3,7 +3,7 @@
   "version": "v0.3.0",
   "label": "v0.3.0",
   "banner": null,
-  "badge": true,
+  "badge": false,
   "noIndex": false,
   "className": "docs-version-v0.3.0",
   "isLast": true,

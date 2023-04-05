@@ -47,7 +47,7 @@ export default {
         "routeBasePath": "luna",
         "sidebarPath": "/Users/ma/elotl/docs/sidebarsLuna.js",
         "breadcrumbs": false,
-        "includeCurrentVersion": true
+        "includeCurrentVersion": false
       }
     ],
     [
@@ -58,7 +58,7 @@ export default {
         "routeBasePath": "nova",
         "breadcrumbs": false,
         "sidebarPath": "/Users/ma/elotl/docs/sidebarsNova.js",
-        "includeCurrentVersion": true
+        "includeCurrentVersion": false
       }
     ]
   ],
