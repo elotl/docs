@@ -1,0 +1,19 @@
+{
+  "unversionedId": "docs/index",
+  "id": "version-v0.3.0/docs/index",
+  "title": "Intro",
+  "description": "Nova is a multi-cluster Kubernetes control plane that orchestrates workloads across multiple kubernetes clusters.",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/docs/index.md",
+  "sourceDirName": "docs",
+  "slug": "/docs/",
+  "permalink": "/nova/docs/",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "next": {
+    "title": "Installation",
+    "permalink": "/nova/docs/installation"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/testing/poc-annotation-based-scheduling",
+  "id": "version-v0.3.0/docs/testing/poc-annotation-based-scheduling",
+  "title": "Annotation Based Scheduling",
+  "description": "Overview",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/docs/testing/poc-annotation-based-scheduling.md",
+  "sourceDirName": "docs/testing",
+  "slug": "/docs/testing/poc-annotation-based-scheduling",
+  "permalink": "/nova/docs/testing/poc-annotation-based-scheduling",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Quick start",
+    "permalink": "/nova/docs/quick_start"
+  },
+  "next": {
+    "title": "Policy Based Scheduling",
+    "permalink": "/nova/docs/testing/poc-policy-based-scheduling"
+  }
+}

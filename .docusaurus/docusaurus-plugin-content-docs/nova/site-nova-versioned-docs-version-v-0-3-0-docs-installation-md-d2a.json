@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/installation",
+  "id": "version-v0.3.0/docs/installation",
+  "title": "Installation",
+  "description": "This docs covers the installation guide of Nova.",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/docs/installation.md",
+  "sourceDirName": "docs",
+  "slug": "/docs/installation",
+  "permalink": "/nova/docs/installation",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Intro",
+    "permalink": "/nova/docs/"
+  },
+  "next": {
+    "title": "Quick start",
+    "permalink": "/nova/docs/quick_start"
+  }
+}

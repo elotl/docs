@@ -1,0 +1,27 @@
+{
+  "unversionedId": "Tutorials/gke-poc-testing",
+  "id": "Tutorials/gke-poc-testing",
+  "title": "Luna GKE Testing Tutorials",
+  "description": "Google Kubernetes Engine for Elotl Luna",
+  "source": "@site/luna/Tutorials/gke-poc-testing.md",
+  "sourceDirName": "Tutorials",
+  "slug": "/Tutorials/gke-poc-testing",
+  "permalink": "/luna/next/Tutorials/gke-poc-testing",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "title": "Luna GKE Testing Tutorials",
+    "sidebar_label": "GKE Examples",
+    "description": "Google Kubernetes Engine for Elotl Luna"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "EKS Examples",
+    "permalink": "/luna/next/Tutorials/eks-poc-testing"
+  },
+  "next": {
+    "title": "Emergency fallback",
+    "permalink": "/luna/next/emergency"
+  }
+}

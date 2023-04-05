@@ -1,0 +1,27 @@
+{
+  "unversionedId": "install/gke",
+  "id": "version-v0.4.3/install/gke",
+  "title": "Google Kubernetes Engine Installation",
+  "description": "Google Kubernetes Engine install for Elotl",
+  "source": "@site/luna_versioned_docs/version-v0.4.3/install/gke.md",
+  "sourceDirName": "install",
+  "slug": "/install/gke",
+  "permalink": "/luna/v0.4.3/install/gke",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.3",
+  "frontMatter": {
+    "title": "Google Kubernetes Engine Installation",
+    "sidebar_label": "GKE",
+    "description": "Google Kubernetes Engine install for Elotl"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "EKS",
+    "permalink": "/luna/v0.4.3/install/eks"
+  },
+  "next": {
+    "title": "Sending Logs to a Loki service",
+    "permalink": "/luna/v0.4.3/install/logs"
+  }
+}

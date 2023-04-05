@@ -1,0 +1,22 @@
+{
+  "unversionedId": "troubleshooting",
+  "id": "troubleshooting",
+  "title": "Troubleshooting",
+  "description": "Troubleshooting Elotl's Luna Cluster Autoscaler",
+  "source": "@site/luna/troubleshooting.md",
+  "sourceDirName": ".",
+  "slug": "/troubleshooting",
+  "permalink": "/luna/next/troubleshooting",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "title": "Troubleshooting",
+    "description": "Troubleshooting Elotl's Luna Cluster Autoscaler"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "Available Metrics",
+    "permalink": "/luna/next/metrics"
+  }
+}

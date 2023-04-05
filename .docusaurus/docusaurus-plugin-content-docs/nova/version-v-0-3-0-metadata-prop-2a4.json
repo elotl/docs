@@ -1,0 +1,108 @@
+{
+  "pluginId": "nova",
+  "version": "v0.3.0",
+  "label": "v0.3.0",
+  "banner": null,
+  "badge": true,
+  "noIndex": false,
+  "className": "docs-version-v0.3.0",
+  "isLast": true,
+  "docsSidebars": {
+    "sidebarsNova": [
+      {
+        "type": "link",
+        "label": "Install",
+        "href": "/nova/installation",
+        "docId": "installation"
+      },
+      {
+        "type": "category",
+        "label": "Testing",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          {
+            "type": "link",
+            "label": "Annotation Based Scheduling",
+            "href": "/nova/Testing/poc-annotation-based-scheduling",
+            "docId": "Testing/poc-annotation-based-scheduling"
+          },
+          {
+            "type": "link",
+            "label": "Policy Based Scheduling",
+            "href": "/nova/Testing/poc-policy-based-scheduling",
+            "docId": "Testing/poc-policy-based-scheduling"
+          },
+          {
+            "type": "link",
+            "label": "Smart Scheduling (Beta)",
+            "href": "/nova/Testing/poc-smart-scheduling",
+            "docId": "Testing/poc-smart-scheduling"
+          }
+        ]
+      },
+      {
+        "type": "link",
+        "label": "Introduction",
+        "href": "/nova/intro",
+        "docId": "intro"
+      },
+      {
+        "type": "link",
+        "label": "Quickstart",
+        "href": "/nova/quick_start",
+        "docId": "quick_start"
+      },
+      {
+        "type": "link",
+        "label": "Troubleshooting",
+        "href": "/nova/troubleshooting",
+        "docId": "troubleshooting"
+      }
+    ]
+  },
+  "docs": {
+    "installation": {
+      "id": "installation",
+      "title": "Install",
+      "description": "Install Elotl Nova",
+      "sidebar": "sidebarsNova"
+    },
+    "intro": {
+      "id": "intro",
+      "title": "Introduction",
+      "description": "Introduction to Elotl Nova: a Federator Orchestrator",
+      "sidebar": "sidebarsNova"
+    },
+    "quick_start": {
+      "id": "quick_start",
+      "title": "Quickstart",
+      "description": "Quickstart Tutorial for Elotl Nova: a federated orchstrator",
+      "sidebar": "sidebarsNova"
+    },
+    "Testing/poc-annotation-based-scheduling": {
+      "id": "Testing/poc-annotation-based-scheduling",
+      "title": "Annotation Based Scheduling",
+      "description": "Annotation Based Scheduling with Elotl Nova",
+      "sidebar": "sidebarsNova"
+    },
+    "Testing/poc-policy-based-scheduling": {
+      "id": "Testing/poc-policy-based-scheduling",
+      "title": "Policy Based Scheduling",
+      "description": "Policy Based Scheduling with Elotl Nova",
+      "sidebar": "sidebarsNova"
+    },
+    "Testing/poc-smart-scheduling": {
+      "id": "Testing/poc-smart-scheduling",
+      "title": "Smart Scheduling (Beta)",
+      "description": "Smart Scheduling with Elotl Nova",
+      "sidebar": "sidebarsNova"
+    },
+    "troubleshooting": {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Troubleshooting Elotl Nova: a Federated Orchestrator",
+      "sidebar": "sidebarsNova"
+    }
+  }
+}

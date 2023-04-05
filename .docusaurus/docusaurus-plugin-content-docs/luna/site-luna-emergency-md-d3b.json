@@ -1,0 +1,27 @@
+{
+  "unversionedId": "emergency",
+  "id": "emergency",
+  "title": "Emergency fallback",
+  "description": "A disaster recovery solutions for Luna",
+  "source": "@site/luna/emergency.md",
+  "sourceDirName": ".",
+  "slug": "/emergency",
+  "permalink": "/luna/next/emergency",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "title": "Emergency fallback",
+    "sidebar_label": "Emergency fallback",
+    "description": "A disaster recovery solutions for Luna"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "GKE Examples",
+    "permalink": "/luna/next/Tutorials/gke-poc-testing"
+  },
+  "next": {
+    "title": "Available Metrics",
+    "permalink": "/luna/next/metrics"
+  }
+}

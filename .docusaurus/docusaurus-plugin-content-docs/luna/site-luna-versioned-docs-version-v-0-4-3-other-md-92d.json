@@ -1,0 +1,26 @@
+{
+  "unversionedId": "other",
+  "id": "version-v0.4.3/other",
+  "title": "Other",
+  "description": "",
+  "source": "@site/luna_versioned_docs/version-v0.4.3/other.md",
+  "sourceDirName": ".",
+  "slug": "/other",
+  "permalink": "/luna/v0.4.3/other",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.3",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_position": 1
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "Luna",
+    "permalink": "/luna/v0.4.3/intro"
+  },
+  "next": {
+    "title": "Intro",
+    "permalink": "/luna/v0.4.3/docs/"
+  }
+}

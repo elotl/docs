@@ -1,0 +1,27 @@
+{
+  "unversionedId": "configuration",
+  "id": "version-v0.4.3/configuration",
+  "title": "Luna Configuration",
+  "description": "Configure Elotl Luna autoscaler",
+  "source": "@site/luna_versioned_docs/version-v0.4.3/configuration.md",
+  "sourceDirName": ".",
+  "slug": "/configuration",
+  "permalink": "/luna/v0.4.3/configuration",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.3",
+  "frontMatter": {
+    "title": "Luna Configuration",
+    "sidebar_label": "Configure",
+    "description": "Configure Elotl Luna autoscaler"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "GKE Examples",
+    "permalink": "/luna/v0.4.3/Tutorials/gke-poc-testing"
+  },
+  "next": {
+    "title": "EKS",
+    "permalink": "/luna/v0.4.3/install/eks"
+  }
+}

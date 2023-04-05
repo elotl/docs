@@ -1,0 +1,26 @@
+{
+  "unversionedId": "install/logs",
+  "id": "version-v0.4.5/install/logs",
+  "title": "Sending Logs to a Loki service",
+  "description": "Sending Elotl Luna Logs to a Loki service",
+  "source": "@site/luna_versioned_docs/version-v0.4.5/install/logs.md",
+  "sourceDirName": "install",
+  "slug": "/install/logs",
+  "permalink": "/luna/install/logs",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.5",
+  "frontMatter": {
+    "title": "Sending Logs to a Loki service",
+    "description": "Sending Elotl Luna Logs to a Loki service"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "GKE",
+    "permalink": "/luna/install/gke"
+  },
+  "next": {
+    "title": "Available Metrics",
+    "permalink": "/luna/metrics"
+  }
+}

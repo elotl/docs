@@ -1,0 +1,27 @@
+{
+  "unversionedId": "Tutorials/gke-poc-testing",
+  "id": "version-v0.4.4/Tutorials/gke-poc-testing",
+  "title": "Luna GKE Testing Examples",
+  "description": "Google Kubernetes Engine for Elotl Luna",
+  "source": "@site/luna_versioned_docs/version-v0.4.4/Tutorials/gke-poc-testing.md",
+  "sourceDirName": "Tutorials",
+  "slug": "/Tutorials/gke-poc-testing",
+  "permalink": "/luna/v0.4.4/Tutorials/gke-poc-testing",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.4",
+  "frontMatter": {
+    "title": "Luna GKE Testing Examples",
+    "sidebar_label": "GKE Examples",
+    "description": "Google Kubernetes Engine for Elotl Luna"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "EKS Examples",
+    "permalink": "/luna/v0.4.4/Tutorials/eks-poc-testing"
+  },
+  "next": {
+    "title": "EKS",
+    "permalink": "/luna/v0.4.4/install/eks"
+  }
+}

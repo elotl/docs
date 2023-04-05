@@ -1,0 +1,23 @@
+{
+  "unversionedId": "configuration",
+  "id": "configuration",
+  "title": "Configuration",
+  "description": "SchedulePolicy CRD",
+  "source": "@site/nova/configuration.md",
+  "sourceDirName": ".",
+  "slug": "/configuration",
+  "permalink": "/nova/next/configuration",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Well-Known Labels and Annotations",
+    "permalink": "/nova/next/common-labels-and-annotations"
+  },
+  "next": {
+    "title": "Troubleshooting",
+    "permalink": "/nova/next/troubleshooting"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "unversionedId": "intro",
+  "id": "version-v0.3.0/intro",
+  "title": "Introduction",
+  "description": "Introduction to Elotl Nova: a Federator Orchestrator",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/intro.md",
+  "sourceDirName": ".",
+  "slug": "/intro",
+  "permalink": "/nova/intro",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {
+    "title": "Introduction",
+    "sidebar_postion": 1,
+    "description": "Introduction to Elotl Nova: a Federator Orchestrator"
+  },
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Smart Scheduling (Beta)",
+    "permalink": "/nova/Testing/poc-smart-scheduling"
+  },
+  "next": {
+    "title": "Quickstart",
+    "permalink": "/nova/quick_start"
+  }
+}

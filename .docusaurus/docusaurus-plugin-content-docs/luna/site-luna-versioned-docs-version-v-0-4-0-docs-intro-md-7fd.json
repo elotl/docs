@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/intro",
+  "id": "version-v0.4.0/docs/intro",
+  "title": "Luna: a Cluster Autoscaler",
+  "description": "Luna is an intelligent autoscaler of Kubernetes cluster in clouds (EKS/GKE/OKE) that will provision and cleanup Kubernetes nodes as needed.",
+  "source": "@site/luna_versioned_docs/version-v0.4.0/docs/intro.md",
+  "sourceDirName": "docs",
+  "slug": "/docs/intro",
+  "permalink": "/luna/v0.4.0/docs/intro",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.0",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "sidebar_label": "Introduction",
+    "sidebar_position": 1
+  },
+  "sidebar": "sidebarsLuna",
+  "next": {
+    "title": "Configuration",
+    "permalink": "/luna/v0.4.0/docs/configuration"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/install/gke",
+  "id": "version-v0.4.3/docs/install/gke",
+  "title": "GKE",
+  "description": "Prerequisites",
+  "source": "@site/luna_versioned_docs/version-v0.4.3/docs/install/gke.md",
+  "sourceDirName": "docs/install",
+  "slug": "/docs/install/gke",
+  "permalink": "/luna/v0.4.3/docs/install/gke",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.3",
+  "frontMatter": {},
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "EKS",
+    "permalink": "/luna/v0.4.3/docs/install/eks"
+  },
+  "next": {
+    "title": "Sending Logs to a Loki service",
+    "permalink": "/luna/v0.4.3/docs/install/logs"
+  }
+}

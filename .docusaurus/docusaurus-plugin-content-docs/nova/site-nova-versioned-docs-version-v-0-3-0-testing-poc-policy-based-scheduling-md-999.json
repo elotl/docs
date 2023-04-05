@@ -1,0 +1,25 @@
+{
+  "unversionedId": "Testing/poc-policy-based-scheduling",
+  "id": "version-v0.3.0/Testing/poc-policy-based-scheduling",
+  "title": "Policy Based Scheduling",
+  "description": "Policy Based Scheduling with Elotl Nova",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/Testing/poc-policy-based-scheduling.md",
+  "sourceDirName": "Testing",
+  "slug": "/Testing/poc-policy-based-scheduling",
+  "permalink": "/nova/Testing/poc-policy-based-scheduling",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {
+    "description": "Policy Based Scheduling with Elotl Nova"
+  },
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Annotation Based Scheduling",
+    "permalink": "/nova/Testing/poc-annotation-based-scheduling"
+  },
+  "next": {
+    "title": "Smart Scheduling (Beta)",
+    "permalink": "/nova/Testing/poc-smart-scheduling"
+  }
+}

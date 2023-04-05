@@ -1,0 +1,24 @@
+{
+  "unversionedId": "intro",
+  "id": "intro",
+  "title": "Introduction",
+  "description": "Introduction to Elotl Nova: a Federator Orchestrator",
+  "source": "@site/nova/intro.md",
+  "sourceDirName": ".",
+  "slug": "/intro",
+  "permalink": "/nova/next/intro",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Introduction",
+    "sidebar_position": 1,
+    "description": "Introduction to Elotl Nova: a Federator Orchestrator"
+  },
+  "sidebar": "sidebarsNova",
+  "next": {
+    "title": "Install",
+    "permalink": "/nova/next/installation"
+  }
+}

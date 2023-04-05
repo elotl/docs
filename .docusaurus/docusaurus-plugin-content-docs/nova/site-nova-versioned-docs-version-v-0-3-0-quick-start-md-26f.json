@@ -1,0 +1,26 @@
+{
+  "unversionedId": "quick_start",
+  "id": "version-v0.3.0/quick_start",
+  "title": "Quickstart",
+  "description": "Quickstart Tutorial for Elotl Nova: a federated orchstrator",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/quick_start.md",
+  "sourceDirName": ".",
+  "slug": "/quick_start",
+  "permalink": "/nova/quick_start",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {
+    "title": "Quickstart",
+    "description": "Quickstart Tutorial for Elotl Nova: a federated orchstrator"
+  },
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Introduction",
+    "permalink": "/nova/intro"
+  },
+  "next": {
+    "title": "Troubleshooting",
+    "permalink": "/nova/troubleshooting"
+  }
+}

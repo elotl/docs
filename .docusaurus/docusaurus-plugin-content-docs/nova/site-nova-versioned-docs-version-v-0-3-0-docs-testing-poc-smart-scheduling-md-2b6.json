@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/testing/poc-smart-scheduling",
+  "id": "version-v0.3.0/docs/testing/poc-smart-scheduling",
+  "title": "Smart Scheduling (Beta)",
+  "description": "Overview",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/docs/testing/poc-smart-scheduling.md",
+  "sourceDirName": "docs/testing",
+  "slug": "/docs/testing/poc-smart-scheduling",
+  "permalink": "/nova/docs/testing/poc-smart-scheduling",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Policy Based Scheduling",
+    "permalink": "/nova/docs/testing/poc-policy-based-scheduling"
+  },
+  "next": {
+    "title": "Troubleshooting",
+    "permalink": "/nova/docs/troubleshooting"
+  }
+}

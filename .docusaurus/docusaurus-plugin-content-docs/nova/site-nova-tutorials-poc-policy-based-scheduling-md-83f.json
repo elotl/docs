@@ -1,0 +1,23 @@
+{
+  "unversionedId": "Tutorials/poc-policy-based-scheduling",
+  "id": "Tutorials/poc-policy-based-scheduling",
+  "title": "Policy Based Scheduling",
+  "description": "Overview",
+  "source": "@site/nova/Tutorials/poc-policy-based-scheduling.md",
+  "sourceDirName": "Tutorials",
+  "slug": "/Tutorials/poc-policy-based-scheduling",
+  "permalink": "/nova/next/Tutorials/poc-policy-based-scheduling",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Annotation Based Scheduling",
+    "permalink": "/nova/next/Tutorials/poc-annotation-based-scheduling"
+  },
+  "next": {
+    "title": "Smart Scheduling",
+    "permalink": "/nova/next/Tutorials/poc-smart-scheduling"
+  }
+}

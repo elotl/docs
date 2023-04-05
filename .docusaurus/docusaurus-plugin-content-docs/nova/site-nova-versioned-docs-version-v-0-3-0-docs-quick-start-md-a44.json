@@ -1,0 +1,23 @@
+{
+  "unversionedId": "docs/quick_start",
+  "id": "version-v0.3.0/docs/quick_start",
+  "title": "Quick start",
+  "description": "Nova Tutorial",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/docs/quick_start.md",
+  "sourceDirName": "docs",
+  "slug": "/docs/quick_start",
+  "permalink": "/nova/docs/quick_start",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {},
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Installation",
+    "permalink": "/nova/docs/installation"
+  },
+  "next": {
+    "title": "Annotation Based Scheduling",
+    "permalink": "/nova/docs/testing/poc-annotation-based-scheduling"
+  }
+}

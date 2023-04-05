@@ -1,0 +1,19 @@
+{
+  "unversionedId": "docs/configuration",
+  "id": "version-v0.4.3/docs/configuration",
+  "title": "Configuration",
+  "description": "Labels, Annotations, and Exclusions",
+  "source": "@site/luna_versioned_docs/version-v0.4.3/docs/configuration.md",
+  "sourceDirName": "docs",
+  "slug": "/docs/configuration",
+  "permalink": "/luna/v0.4.3/docs/configuration",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.3",
+  "frontMatter": {},
+  "sidebar": "sidebarsLuna",
+  "next": {
+    "title": "EKS",
+    "permalink": "/luna/v0.4.3/docs/install/eks"
+  }
+}

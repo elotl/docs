@@ -1,0 +1,26 @@
+{
+  "unversionedId": "Install/logs",
+  "id": "version-v0.4.4/Install/logs",
+  "title": "Sending Logs to a Loki service",
+  "description": "Sending Elotl Luna Logs to a Loki service",
+  "source": "@site/luna_versioned_docs/version-v0.4.4/Install/logs.md",
+  "sourceDirName": "Install",
+  "slug": "/Install/logs",
+  "permalink": "/luna/v0.4.4/Install/logs",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.4",
+  "frontMatter": {
+    "title": "Sending Logs to a Loki service",
+    "description": "Sending Elotl Luna Logs to a Loki service"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "GKE",
+    "permalink": "/luna/v0.4.4/Install/gke"
+  },
+  "next": {
+    "title": "EKS Examples",
+    "permalink": "/luna/v0.4.4/Tutorials/eks-poc-testing"
+  }
+}

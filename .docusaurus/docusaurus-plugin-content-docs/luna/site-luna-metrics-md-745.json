@@ -1,0 +1,27 @@
+{
+  "unversionedId": "metrics",
+  "id": "metrics",
+  "title": "Metrics Format",
+  "description": "Metrics available with Elotl Luna autoscaler",
+  "source": "@site/luna/metrics.md",
+  "sourceDirName": ".",
+  "slug": "/metrics",
+  "permalink": "/luna/next/metrics",
+  "draft": false,
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "title": "Metrics Format",
+    "sidebar_label": "Available Metrics",
+    "description": "Metrics available with Elotl Luna autoscaler"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "Emergency fallback",
+    "permalink": "/luna/next/emergency"
+  },
+  "next": {
+    "title": "Troubleshooting",
+    "permalink": "/luna/next/troubleshooting"
+  }
+}

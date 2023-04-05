@@ -1,0 +1,29 @@
+{
+  "unversionedId": "node-management",
+  "id": "version-v0.4.5/node-management",
+  "title": "Luna Node Management",
+  "description": "Managing Elotl Luna nodes",
+  "source": "@site/luna_versioned_docs/version-v0.4.5/node-management.md",
+  "sourceDirName": ".",
+  "slug": "/node-management",
+  "permalink": "/luna/node-management",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.5",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "title": "Luna Node Management",
+    "sidebar_label": "Node Management",
+    "sidebar_position": 3,
+    "description": "Managing Elotl Luna nodes"
+  },
+  "sidebar": "sidebarsLuna",
+  "previous": {
+    "title": "Configure",
+    "permalink": "/luna/configuration"
+  },
+  "next": {
+    "title": "EKS Examples",
+    "permalink": "/luna/Tutorials/eks-poc-testing"
+  }
+}

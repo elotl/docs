@@ -1,0 +1,21 @@
+{
+  "unversionedId": "index",
+  "id": "index",
+  "title": "Introduction",
+  "description": "Elotl simplifies Kubernetes management through Elotl Luna, an intelligent cluster autoscaler, and Elotl Nova, a policy-driven multi-cloud multi-cluster orchestrator.",
+  "source": "@site/docs/index.mdx",
+  "sourceDirName": ".",
+  "slug": "/",
+  "permalink": "/",
+  "draft": false,
+  "editUrl": "https://github.com/elotl/docs/docs/index.mdx",
+  "tags": [],
+  "version": "current",
+  "frontMatter": {
+    "title": "Introduction",
+    "hide": [
+      "navigation"
+    ]
+  },
+  "sidebar": "tutorialSidebar"
+}

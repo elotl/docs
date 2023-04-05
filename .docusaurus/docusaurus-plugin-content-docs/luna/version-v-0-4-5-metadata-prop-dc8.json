@@ -1,0 +1,152 @@
+{
+  "pluginId": "luna",
+  "version": "v0.4.5",
+  "label": "v0.4.5",
+  "banner": null,
+  "badge": true,
+  "noIndex": false,
+  "className": "docs-version-v0.4.5",
+  "isLast": true,
+  "docsSidebars": {
+    "sidebarsLuna": [
+      {
+        "type": "link",
+        "label": "Introduction",
+        "href": "/luna/intro",
+        "docId": "intro"
+      },
+      {
+        "type": "link",
+        "label": "Configure",
+        "href": "/luna/configuration",
+        "docId": "configuration"
+      },
+      {
+        "type": "link",
+        "label": "Node Management",
+        "href": "/luna/node-management",
+        "docId": "node-management"
+      },
+      {
+        "type": "category",
+        "label": "Tutorials",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          {
+            "type": "link",
+            "label": "EKS Examples",
+            "href": "/luna/Tutorials/eks-poc-testing",
+            "docId": "Tutorials/eks-poc-testing"
+          },
+          {
+            "type": "link",
+            "label": "GKE Examples",
+            "href": "/luna/Tutorials/gke-poc-testing",
+            "docId": "Tutorials/gke-poc-testing"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "install",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          {
+            "type": "link",
+            "label": "EKS",
+            "href": "/luna/install/eks",
+            "docId": "install/eks"
+          },
+          {
+            "type": "link",
+            "label": "GKE",
+            "href": "/luna/install/gke",
+            "docId": "install/gke"
+          },
+          {
+            "type": "link",
+            "label": "Sending Logs to a Loki service",
+            "href": "/luna/install/logs",
+            "docId": "install/logs"
+          }
+        ]
+      },
+      {
+        "type": "link",
+        "label": "Available Metrics",
+        "href": "/luna/metrics",
+        "docId": "metrics"
+      },
+      {
+        "type": "link",
+        "label": "Troubleshooting",
+        "href": "/luna/troubleshooting",
+        "docId": "troubleshooting"
+      }
+    ]
+  },
+  "docs": {
+    "configuration": {
+      "id": "configuration",
+      "title": "Luna Configuration",
+      "description": "Configure Elotl Luna autoscaler",
+      "sidebar": "sidebarsLuna"
+    },
+    "install/eks": {
+      "id": "install/eks",
+      "title": "Elastic Kubernetes Service (EKS) Installation",
+      "description": "Install EKS for Elotl",
+      "sidebar": "sidebarsLuna"
+    },
+    "install/gke": {
+      "id": "install/gke",
+      "title": "Google Kubernetes Engine Installation",
+      "description": "Google Kubernetes Engine install for Elotl",
+      "sidebar": "sidebarsLuna"
+    },
+    "install/logs": {
+      "id": "install/logs",
+      "title": "Sending Logs to a Loki service",
+      "description": "Sending Elotl Luna Logs to a Loki service",
+      "sidebar": "sidebarsLuna"
+    },
+    "intro": {
+      "id": "intro",
+      "title": "Luna: a Cluster Autoscaler",
+      "description": "Introduction to Elotl Luna: a Cluster Autoscaler",
+      "sidebar": "sidebarsLuna"
+    },
+    "metrics": {
+      "id": "metrics",
+      "title": "Metrics Format",
+      "description": "Metrics available with Elotl Luna autoscaler",
+      "sidebar": "sidebarsLuna"
+    },
+    "node-management": {
+      "id": "node-management",
+      "title": "Luna Node Management",
+      "description": "Managing Elotl Luna nodes",
+      "sidebar": "sidebarsLuna"
+    },
+    "troubleshooting": {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Troubleshooting Elotl's Luna Cluster Autoscaler",
+      "sidebar": "sidebarsLuna"
+    },
+    "Tutorials/eks-poc-testing": {
+      "id": "Tutorials/eks-poc-testing",
+      "title": "EKS Testing Examples",
+      "description": "EKS Testing Examples for Elotl Luna",
+      "sidebar": "sidebarsLuna"
+    },
+    "Tutorials/gke-poc-testing": {
+      "id": "Tutorials/gke-poc-testing",
+      "title": "Luna GKE Testing Examples",
+      "description": "Google Kubernetes Engine for Elotl Luna",
+      "sidebar": "sidebarsLuna"
+    }
+  }
+}

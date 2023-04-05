@@ -1,0 +1,25 @@
+{
+  "unversionedId": "testing/poc-annotation-based-scheduling",
+  "id": "version-v0.3.0/testing/poc-annotation-based-scheduling",
+  "title": "Annotation Based Scheduling",
+  "description": "Annotation Based Scheduling with Elotl Nova",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/testing/poc-annotation-based-scheduling.md",
+  "sourceDirName": "testing",
+  "slug": "/testing/poc-annotation-based-scheduling",
+  "permalink": "/nova/testing/poc-annotation-based-scheduling",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "frontMatter": {
+    "description": "Annotation Based Scheduling with Elotl Nova"
+  },
+  "sidebar": "sidebarsNova",
+  "previous": {
+    "title": "Quickstart",
+    "permalink": "/nova/quick_start"
+  },
+  "next": {
+    "title": "Policy Based Scheduling",
+    "permalink": "/nova/testing/poc-policy-based-scheduling"
+  }
+}

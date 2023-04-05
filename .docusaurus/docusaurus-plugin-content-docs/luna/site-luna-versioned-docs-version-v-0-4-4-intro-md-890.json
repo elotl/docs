@@ -1,0 +1,25 @@
+{
+  "unversionedId": "intro",
+  "id": "version-v0.4.4/intro",
+  "title": "Luna: a Cluster Autoscaler",
+  "description": "Introduction to Elotl Luna: a Cluster Autoscaler",
+  "source": "@site/luna_versioned_docs/version-v0.4.4/intro.md",
+  "sourceDirName": ".",
+  "slug": "/intro",
+  "permalink": "/luna/v0.4.4/intro",
+  "draft": false,
+  "tags": [],
+  "version": "v0.4.4",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Luna: a Cluster Autoscaler",
+    "sidebar_position": 1,
+    "sidebar_label": "Introduction",
+    "description": "Introduction to Elotl Luna: a Cluster Autoscaler"
+  },
+  "sidebar": "sidebarsLuna",
+  "next": {
+    "title": "Configure",
+    "permalink": "/luna/v0.4.4/configuration"
+  }
+}

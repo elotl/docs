@@ -1,0 +1,24 @@
+{
+  "unversionedId": "installation",
+  "id": "version-v0.3.0/installation",
+  "title": "Install",
+  "description": "Install Elotl Nova",
+  "source": "@site/nova_versioned_docs/version-v0.3.0/installation.md",
+  "sourceDirName": ".",
+  "slug": "/installation",
+  "permalink": "/nova/installation",
+  "draft": false,
+  "tags": [],
+  "version": "v0.3.0",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "title": "Install",
+    "sidebar_position": 3,
+    "description": "Install Elotl Nova"
+  },
+  "sidebar": "sidebarsNova",
+  "next": {
+    "title": "Annotation Based Scheduling",
+    "permalink": "/nova/Testing/poc-annotation-based-scheduling"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "pluginId": "nova",
+  "version": "current",
+  "label": "Next",
+  "banner": "unreleased",
+  "badge": true,
+  "noIndex": false,
+  "className": "docs-version-current",
+  "isLast": false,
+  "docsSidebars": {
+    "sidebarsNova": [
+      {
+        "type": "link",
+        "label": "Introduction",
+        "href": "/nova/next/intro",
+        "docId": "intro"
+      },
+      {
+        "type": "link",
+        "label": "Install",
+        "href": "/nova/next/installation",
+        "docId": "installation"
+      },
+      {
+        "type": "link",
+        "label": "Quickstart",
+        "href": "/nova/next/quick_start",
+        "docId": "quick_start"
+      },
+      {
+        "type": "category",
+        "label": "Tutorials",
+        "collapsible": true,
+        "collapsed": true,
+        "items": [
+          {
+            "type": "link",
+            "label": "Annotation Based Scheduling",
+            "href": "/nova/next/Tutorials/poc-annotation-based-scheduling",
+            "docId": "Tutorials/poc-annotation-based-scheduling"
+          },
+          {
+            "type": "link",
+            "label": "Policy Based Scheduling",
+            "href": "/nova/next/Tutorials/poc-policy-based-scheduling",
+            "docId": "Tutorials/poc-policy-based-scheduling"
+          },
+          {
+            "type": "link",
+            "label": "Smart Scheduling",
+            "href": "/nova/next/Tutorials/poc-smart-scheduling",
+            "docId": "Tutorials/poc-smart-scheduling"
+          },
+          {
+            "type": "link",
+            "label": "Spread Scheduling",
+            "href": "/nova/next/Tutorials/poc-spread-onto-multiple-clusters",
+            "docId": "Tutorials/poc-spread-onto-multiple-clusters"
+          }
+        ]
+      },
+      {
+        "type": "link",
+        "label": "Well-Known Labels and Annotations",
+        "href": "/nova/next/common-labels-and-annotations",
+        "docId": "common-labels-and-annotations"
+      },
+      {
+        "type": "link",
+        "label": "Configuration",
+        "href": "/nova/next/configuration",
+        "docId": "configuration"
+      },
+      {
+        "type": "link",
+        "label": "Troubleshooting",
+        "href": "/nova/next/troubleshooting",
+        "docId": "troubleshooting"
+      }
+    ]
+  },
+  "docs": {
+    "common-labels-and-annotations": {
+      "id": "common-labels-and-annotations",
+      "title": "Well-Known Labels and Annotations",
+      "description": "Nova automatically sets a bunch of labels and annotations, which can be used in SchedulePolicies etc.",
+      "sidebar": "sidebarsNova"
+    },
+    "configuration": {
+      "id": "configuration",
+      "title": "Configuration",
+      "description": "SchedulePolicy CRD",
+      "sidebar": "sidebarsNova"
+    },
+    "installation": {
+      "id": "installation",
+      "title": "Install",
+      "description": "Install Elotl Nova",
+      "sidebar": "sidebarsNova"
+    },
+    "intro": {
+      "id": "intro",
+      "title": "Introduction",
+      "description": "Introduction to Elotl Nova: a Federator Orchestrator",
+      "sidebar": "sidebarsNova"
+    },
+    "quick_start": {
+      "id": "quick_start",
+      "title": "Quickstart",
+      "description": "Quickstart Tutorial for Elotl Nova: a federated orchstrator",
+      "sidebar": "sidebarsNova"
+    },
+    "troubleshooting": {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Troubleshooting Elotl Nova: a Federated Orchestrator",
+      "sidebar": "sidebarsNova"
+    },
+    "Tutorials/poc-annotation-based-scheduling": {
+      "id": "Tutorials/poc-annotation-based-scheduling",
+      "title": "Annotation Based Scheduling",
+      "description": "Overview",
+      "sidebar": "sidebarsNova"
+    },
+    "Tutorials/poc-policy-based-scheduling": {
+      "id": "Tutorials/poc-policy-based-scheduling",
+      "title": "Policy Based Scheduling",
+      "description": "Overview",
+      "sidebar": "sidebarsNova"
+    },
+    "Tutorials/poc-smart-scheduling": {
+      "id": "Tutorials/poc-smart-scheduling",
+      "title": "Smart Scheduling",
+      "description": "Overview",
+      "sidebar": "sidebarsNova"
+    },
+    "Tutorials/poc-spread-onto-multiple-clusters": {
+      "id": "Tutorials/poc-spread-onto-multiple-clusters",
+      "title": "Spread Scheduling",
+      "description": "Overview",
+      "sidebar": "sidebarsNova"
+    }
+  }
+}
