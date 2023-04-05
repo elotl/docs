@@ -29,6 +29,65 @@
       ],
       "breadcrumbs": true
     },
+    "nova": {
+      "path": "/nova",
+      "versions": [
+        {
+          "name": "v0.3.0",
+          "label": "v0.3.0",
+          "isLast": true,
+          "path": "/nova",
+          "mainDocId": "installation",
+          "docs": [
+            {
+              "id": "installation",
+              "path": "/nova/installation",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "intro",
+              "path": "/nova/intro",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "quick_start",
+              "path": "/nova/quick_start",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "Testing/poc-annotation-based-scheduling",
+              "path": "/nova/Testing/poc-annotation-based-scheduling",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "Testing/poc-policy-based-scheduling",
+              "path": "/nova/Testing/poc-policy-based-scheduling",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "Testing/poc-smart-scheduling",
+              "path": "/nova/Testing/poc-smart-scheduling",
+              "sidebar": "sidebarsNova"
+            },
+            {
+              "id": "troubleshooting",
+              "path": "/nova/troubleshooting",
+              "sidebar": "sidebarsNova"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "sidebarsNova": {
+              "link": {
+                "path": "/nova/installation",
+                "label": "version-v0.3.0/installation"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": false
+    },
     "luna": {
       "path": "/luna",
       "versions": [
@@ -295,65 +354,6 @@
               "link": {
                 "path": "/luna/v0.4.0/intro",
                 "label": "Introduction"
-              }
-            }
-          }
-        }
-      ],
-      "breadcrumbs": false
-    },
-    "nova": {
-      "path": "/nova",
-      "versions": [
-        {
-          "name": "v0.3.0",
-          "label": "v0.3.0",
-          "isLast": true,
-          "path": "/nova",
-          "mainDocId": "installation",
-          "docs": [
-            {
-              "id": "installation",
-              "path": "/nova/installation",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "intro",
-              "path": "/nova/intro",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "quick_start",
-              "path": "/nova/quick_start",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "Testing/poc-annotation-based-scheduling",
-              "path": "/nova/Testing/poc-annotation-based-scheduling",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "Testing/poc-policy-based-scheduling",
-              "path": "/nova/Testing/poc-policy-based-scheduling",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "Testing/poc-smart-scheduling",
-              "path": "/nova/Testing/poc-smart-scheduling",
-              "sidebar": "sidebarsNova"
-            },
-            {
-              "id": "troubleshooting",
-              "path": "/nova/troubleshooting",
-              "sidebar": "sidebarsNova"
-            }
-          ],
-          "draftIds": [],
-          "sidebars": {
-            "sidebarsNova": {
-              "link": {
-                "path": "/nova/installation",
-                "label": "version-v0.3.0/installation"
               }
             }
           }
