@@ -1,0 +1,8 @@
+static
+build
+node_modules
+src
+static
+build
+.DS_Store
+.docusaurus
