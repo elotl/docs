@@ -20,7 +20,7 @@ nova_versioned_docs:
 	mkdir -p nova_versioned_docs
 	for version in $(nova_versions); do \
 		cd ../multi-cloud-sparse; \
-		git checkout tags/nova-$$version; \
+		git checkout nova-$$version; \
 		git sparse-checkout set public-docs/nova/docs; \
 		cp -r public-docs/nova/docs ../docs/nova_versioned_docs/version-$$version; \
 		cd -; \
