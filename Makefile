@@ -10,7 +10,7 @@ luna_versioned_docs:
 	mkdir -p luna_versioned_docs
 	for version in $(luna_versions); do \
 		cd ../multi-cloud-sparse; \
-		git checkout tags/luna-$$version; \
+		git checkout luna-$$version; \
 		git sparse-checkout set public-docs/luna/docs; \
 		cp -r public-docs/luna/docs ../docs/luna_versioned_docs/version-$$version; \
 		cd -; \
