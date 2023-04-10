@@ -43,8 +43,8 @@ const config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           breadcrumbs: true,
-          editUrl:
-            'https://github.com/elotl/docs',
+          // editUrl:
+          //   'https://github.com/elotl/docs',
           sidebarCollapsible: true,
         },
         // blog: {
@@ -135,11 +135,11 @@ const config = {
         docsPluginId: 'nova'
       },
           // {to: '/blog', label: 'Blog', position: 'left'},
-          {
-            href: 'https://github.com/elotl/docs',
-            label: 'GitHub',
-            position: 'right',
-          },
+          // {
+          //   href: 'https://github.com/elotl/docs',
+          //   label: 'GitHub',
+          //   position: 'right',
+          // },
         ],
       },
       footer: {
@@ -183,19 +183,19 @@ const config = {
               },
             ],
           },
-          {
-            title: 'More',
-            items: [
-              // {
-              //   label: 'Blog',
-              //   to: '/blog',
-              // },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/elotl/docs',
-              },
-            ],
-          },
+          // {
+          //   title: 'More',
+          //   items: [
+          //     // {
+          //     //   label: 'Blog',
+          //     //   to: '/blog',
+          //     // },
+          //     {
+          //       label: 'GitHub',
+          //       href: 'https://github.com/elotl/docs',
+          //     },
+          //   ],
+          // },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Elotl, Inc. Built with Docusaurus.`,
       },

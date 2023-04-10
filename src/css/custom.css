@@ -38,10 +38,6 @@
 }
 
 
-.navbar__logo img {
-  height: auto; 
-}
-
 /* This and the next customization done to bring the version number closer to the doc set it refers to*/
 .my-version-dropdown-container {
 /* nothing here yet */

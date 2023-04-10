@@ -45,10 +45,7 @@ const config = {
           breadcrumbs: true,
           editUrl:
             'https://github.com/elotl/docs',
-          sidebarCollapsible: true
-                },
-        pages: {
-          exclude: [`/versioned_docs/`, `/versioned_sidebars/`, `*version*.*`],
+          sidebarCollapsible: true,
         },
         // blog: {
         //   showReadingTime: true,
@@ -71,8 +68,9 @@ const config = {
         path: 'luna',
         routeBasePath: 'luna',
         sidebarPath: require.resolve('./sidebarsLuna.js'),
-        breadcrumbs: false
-                // ... other options
+        breadcrumbs: false,
+        includeCurrentVersion: true,
+        // ... other options
       }
     ],
     [
@@ -83,6 +81,7 @@ const config = {
         routeBasePath: 'nova',
         breadcrumbs: false,
         sidebarPath: require.resolve('./sidebarsNova.js'),
+        includeCurrentVersion: true,
         // ... other options
       }
     ],
@@ -97,7 +96,6 @@ const config = {
           hideable: true,
         },
       },
-      disableVersioning: true, // add this line to hide the version dropdown
       navbar: {
         title: '',
         logo: {
@@ -119,16 +117,29 @@ const config = {
             activeBaseRegex: `/luna/`,
         },
         {
+          type: 'docsVersionDropdown',
+          position: 'left',
+          dropdownActiveClassDisabled: true,
+          docsPluginId: 'luna'
+        },
+        {
           to: '/nova/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
           position: 'left',
           label: 'Nova: Federated Orchestrator',
           activeBaseRegex: `/nova/`,
       },
-          {
-            href: 'https://github.com/elotl/docs',
-            label: 'GitHub',
-            position: 'right',
-          },
+      {
+        type: 'docsVersionDropdown',
+        position: 'left',
+        dropdownActiveClassDisabled: true,
+        docsPluginId: 'nova'
+      },
+          // {to: '/blog', label: 'Blog', position: 'left'},
+          // {
+          //   href: 'https://github.com/elotl/docs',
+          //   label: 'GitHub',
+          //   position: 'right',
+          // },
         ],
       },
       footer: {
@@ -172,19 +183,19 @@ const config = {
               },
             ],
           },
-          {
-            title: 'More',
-            items: [
-              // {
-              //   label: 'Blog',
-              //   to: '/blog',
-              // },
-              {
-                label: 'GitHub',
-                href: 'https://github.com/elotl/docs',
-              },
-            ],
-          },
+          // {
+          //   title: 'More',
+          //   items: [
+          //     // {
+          //     //   label: 'Blog',
+          //     //   to: '/blog',
+          //     // },
+          //     {
+          //       label: 'GitHub',
+          //       href: 'https://github.com/elotl/docs',
+          //     },
+          //   ],
+          // },
         ],
         copyright: `Copyright © ${new Date().getFullYear()} Elotl, Inc. Built with Docusaurus.`,
       },
