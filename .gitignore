@@ -1,3 +1,7 @@
 .DS_Store
 build
 node_modules
+
+docbuild/
+luna_versioned_docs/
+nova_versioned_docs/
