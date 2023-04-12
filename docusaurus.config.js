@@ -150,7 +150,7 @@ const config = {
             items: [
               {
                 label: 'Overview',
-                to: '/docs/intro',
+                to: '/',
               },
               {
                 to: '/luna/intro', // To highlight the navbar item, you must link to a document, not a top-level directory
