@@ -5,9 +5,9 @@
       "type": "category",
       "label": "Installation",
       "items": [
-        "install/eks",
-        "install/gke",
-        "install/logs"
+        "Install/eks",
+        "Install/gke",
+        "Install/logs"
       ]
     },
     {
