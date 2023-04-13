@@ -30,9 +30,9 @@ const sidebars = {
       label: 'Tutorials',
       items: [ 'Tutorials/eks-poc-testing', 'Tutorials/gke-poc-testing' ],
     },
-    'node-management',
     'configuration',
     'metrics',
+    'emergency',
     'troubleshooting',
   ],
 };
