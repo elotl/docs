@@ -46,6 +46,7 @@ const config = {
           editUrl:
             'https://github.com/elotl/docs',
           sidebarCollapsible: true,
+          exclude: ['*version*', '**/versioned_docs/**',],
         },
         // blog: {
         //   showReadingTime: true,
