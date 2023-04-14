@@ -21,18 +21,28 @@ const sidebars = {
   sidebarsNova: [
     'intro',
     'installation',
-    'quick_start',
+    {
+      type: 'category',
+      label: 'Concepts',
+      items: [
+        'Concepts/workload-scheduling-and-migration',
+        'Concepts/policy-based-scheduling',
+        'Concepts/nova-specific-labels-and-annotations',
+      ],
+    },
     'configuration',
     {
       type: 'category',
       label: 'Tutorials',
-      items: [ 'Tutorials/poc-annotation-based-scheduling',
-      'Tutorials/poc-policy-based-scheduling',
-      'Tutorials/poc-smart-scheduling',
-      'Tutorials/poc-spread-onto-multiple-clusters' ],
+      items: [
+        'quick_start',
+        'Tutorials/poc-annotation-based-scheduling',
+        'Tutorials/poc-capacity-based-scheduling',
+        'Tutorials/poc-policy-based-scheduling',
+        'Tutorials/poc-spread-onto-multiple-clusters',
+        'Tutorials/poc-standby-workload-cluster',
+      ],
     },
-    'common-labels-and-annotations',
-    'configuration',
   ],
 };
 
