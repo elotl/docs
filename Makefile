@@ -1,8 +1,8 @@
 .PHONY: all run luna_versioned_docs nova_versioned_docs
 
 PRODUCT_NAME := luna nova
-LUNA_VERSIONS := v0.4.5 v0.4.4 v0.4.3 v0.4.0
-NOVA_VERSIONS := v0.3.0
+LUNA_VERSIONS := master v0.4.5 v0.4.4 v0.4.3 v0.4.0
+NOVA_VERSIONS := master v0.3.0
 
 all: run luna_versioned_docs nova_versioned_docs
 
@@ -11,7 +11,7 @@ luna_versioned_docs:
 	for version in $(LUNA_VERSIONS); do \
 		cd docbuild && \
 		git fetch && git checkout refs/remotes/origin/luna-$$version && \
-		cp -R public-docs/luna ../luna_versioned_docs/version-$$version && \
+		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/luna/ ../luna_versioned_docs/version-$$version/
 		cd -; \
 	done
 
@@ -20,7 +20,7 @@ nova_versioned_docs:
 	for version in $(NOVA_VERSIONS); do \
 		cd docbuild && \
 		git checkout refs/remotes/origin/nova-$$version && \
-		cp -R public-docs/nova ../nova_versioned_docs/version-$$version && \
+		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/nova/ ../nova_versioned_docs/version-$$version/
 		cd -; \
 	done
 
