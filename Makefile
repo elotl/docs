@@ -35,8 +35,11 @@ run:
 		cd -; \
 	fi
 
-verify_start: all
+verify_all: all
 	MY_CONFIG_FILE=all.config.js npm run start
+
+verify_release: all
+	MY_CONFIG_FILE=docusaurus.config.js npm run start
 
 release_build: all
 	MY_CONFIG_FILE=docusaurus.config.js npm run build
