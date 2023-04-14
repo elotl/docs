@@ -22,6 +22,7 @@ const sidebars = {
     'intro',
     'installation',
     'installation_novactl',
+    'quick_start',
     {
       type: 'category',
       label: 'Concepts',
@@ -36,7 +37,6 @@ const sidebars = {
       type: 'category',
       label: 'Tutorials',
       items: [
-        'quick_start',
         'Tutorials/poc-annotation-based-scheduling',
         'Tutorials/poc-capacity-based-scheduling',
         'Tutorials/poc-policy-based-scheduling',
