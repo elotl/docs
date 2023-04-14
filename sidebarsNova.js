@@ -21,6 +21,7 @@ const sidebars = {
   sidebarsNova: [
     'intro',
     'installation',
+    'installation_novactl',
     {
       type: 'category',
       label: 'Concepts',
