@@ -35,24 +35,24 @@ run:
 		cd -; \
 	fi
 
-start: all
+verify_start: all
 	MY_CONFIG_FILE=all.config.js npm run start
 
-start: all
+release_build: all
 	MY_CONFIG_FILE=docusaurus.config.js npm run build
 
-cleanup_luna:
+clean_luna:
 	rm -rf luna_versioned_docs && \
 	rm -rf luna; \
 
-cleanup_nova:
+clean_nova:
 	rm -rf nova_versioned_docs && \
 	rm -rf nova; \
 
-cleanup_docbuild:
+clean_docbuild:
 	rm -rf docbuild
 
-cleanup_docs:
+clean_docs:
 	rm -rf docs
 
-cleanup: cleanup_luna cleanup_nova cleanup_docbuild cleanup_docs
+clean: clean_luna clean_nova clean_docbuild clean_docs
