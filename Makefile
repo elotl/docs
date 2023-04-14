@@ -7,22 +7,32 @@ NOVA_VERSIONS := master v0.3.0
 all: run luna_versioned_docs nova_versioned_docs
 
 luna_versioned_docs:
+	if [ "$$(git rev-parse --abbrev-ref HEAD)" = "master" ]; then \
+		echo "Error: Cannot build versioned docs from the master branch." >&2; \
+		exit 1; \
+	fi
 	mkdir -p luna_versioned_docs
 	for version in $(LUNA_VERSIONS); do \
 		cd docbuild && \
 		git fetch && git checkout refs/remotes/origin/luna-$$version && \
-		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/luna/ ../luna_versioned_docs/version-$$version/
+		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/luna/ ../luna_versioned_docs/version-$$version/ && \
 		cd -; \
 	done
 
+
 nova_versioned_docs:
+	if [ "$$(git rev-parse --abbrev-ref HEAD)" = "master" ]; then \
+		echo "Error: Cannot build versioned docs from the master branch." >&2; \
+		exit 1; \
+	fi
 	mkdir -p nova_versioned_docs
-	for version in $(NOVA_VERSIONS); do \
+	for version in $(LUNA_VERSIONS); do \
 		cd docbuild && \
-		git checkout refs/remotes/origin/nova-$$version && \
-		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/nova/ ../nova_versioned_docs/version-$$version/
+		git fetch && git checkout refs/remotes/origin/nova-$$version && \
+		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/nova/ ../nova_versioned_docs/version-$$version/ && \
 		cd -; \
 	done
+
 
 run:
 	if [ ! -d "docbuild" ]; then \
