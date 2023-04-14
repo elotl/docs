@@ -24,6 +24,7 @@
         "Tutorials/poc-spread-onto-multiple-clusters",
         "Tutorials/poc-standby-workload-cluster"
       ]
-    }
+    },
+    "troubleshooting"
   ]
 }
