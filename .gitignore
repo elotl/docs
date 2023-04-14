@@ -2,6 +2,9 @@
 build
 node_modules
 
+docs/
+luna/
+nova/
 docbuild/
 luna_versioned_docs/
 nova_versioned_docs/
