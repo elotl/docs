@@ -1,10 +1,35 @@
 .PHONY: all run luna_versioned_docs nova_versioned_docs
 
 PRODUCT_NAME := luna nova
-LUNA_VERSIONS := v0.4.5 v0.4.4 v0.4.3 v0.4.0
-NOVA_VERSIONS := v0.3.0
+# Define the variables that will be populated with the values from the JSON files
+LUNA_VERSIONS :=
+NOVA_VERSIONS :=
 
-all: run luna_versioned_docs nova_versioned_docs
+# Define the paths to the JSON files
+LUNA_JSON := luna_versions.json
+NOVA_JSON := nova_versions.json
+
+# Define the jq command that will extract the values from the JSON files
+LUNA_JSON_PARSER := jq -r '.[]' $(LUNA_JSON)
+NOVA_JSON_PARSER := jq -r '.[]' $(NOVA_JSON)
+
+# Define the Make target that will populate the LUNA_VERSIONS and NOVA_VERSIONS variables
+populate-vars:
+    $(eval HAS_JQ := $(shell command -v jq 2> /dev/null))
+    ifeq ($(HAS_JQ),)
+        $(error "jq is not installed on your system. This target requires jq.")
+    else
+        $(eval LUNA_VERSIONS := $(shell $(LUNA_JSON_PARSER) | sed -E 's/^luna-//'))
+        $(eval NOVA_VERSIONS := $(shell $(NOVA_JSON_PARSER) | sed -E 's/^nova-//'))
+    endif
+
+# Define a dummy target to show the contents of the LUNA_VERSIONS and NOVA_VERSIONS variables
+show-vars:
+    @echo "LUNA_VERSIONS: $(LUNA_VERSIONS)"
+    @echo "NOVA_VERSIONS: $(NOVA_VERSIONS)"
+
+
+all: populate-vars run luna_versioned_docs nova_versioned_docs show-vars
 
 luna_versioned_docs:
 	mkdir -p luna_versioned_docs
