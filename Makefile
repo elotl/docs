@@ -24,26 +24,23 @@ nova_versioned_docs:
 		cd -; \
 	done
 
-master_docs: run
-	mkdir -p nova && \
-	mkdir -p luna && \
-	cd docbuild && \
-	rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/luna/ ../luna/ && \
-	rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/nova/ ../nova/ && \
-	cd -
-
 run:
 	if [ ! -d "docbuild" ]; then \
 		mkdir docbuild && \
 		cd docbuild && \
 		git clone git@github.com:elotl/multi-cloud.git . && \
 		cp -R public-docs/docs ../docs && \
+		cp -R public-docs/luna ../luna && \
+		cp -R public-docs/nova ../nova && \
 		cd -; \
 	fi
 
+start: run
+	MY_CONFIG_FILE=all.config.js npm run start
+
 cleanup_luna:
 	rm -rf luna_versioned_docs && \
-	rm -rf nova; \
+	rm -rf luna; \
 
 cleanup_nova:
 	rm -rf nova_versioned_docs && \
