@@ -2,6 +2,7 @@
 build
 node_modules
 
+.docusaurus
 docs/
 luna/
 nova/
