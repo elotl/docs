@@ -81,6 +81,7 @@ clean_srctemp:
 	rm -rf srctemp
 
 clean_docs:
-	rm -rf docs
+	rm -rf docs && \
+	rm -rf .docusaurus
 
 clean: clean_luna clean_nova clean_srctemp clean_docs
