@@ -6,6 +6,7 @@ node_modules
 docs/
 luna/
 nova/
+srctemp/
 docbuild/
 luna_versioned_docs/
 nova_versioned_docs/
