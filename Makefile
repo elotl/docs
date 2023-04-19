@@ -34,7 +34,7 @@ all: populate-vars run luna_versioned_docs nova_versioned_docs show-vars
 luna_versioned_docs:
 	mkdir -p luna_versioned_docs
 	for version in $(LUNA_VERSIONS); do \
-		cd docbuild && \
+		cd srctemp && \
 		git fetch && git checkout refs/remotes/origin/luna-$$version && \
 		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/luna/ ../luna_versioned_docs/version-$$version/ && \
 		cd -; \
@@ -43,16 +43,16 @@ luna_versioned_docs:
 nova_versioned_docs:
 	mkdir -p nova_versioned_docs
 	for version in $(NOVA_VERSIONS); do \
-		cd docbuild && \
+		cd srctemp && \
 		git fetch && git checkout refs/remotes/origin/nova-$$version && \
 		rsync -av --exclude=".git*" --exclude="Makefile" --exclude=".gitignore" public-docs/nova/ ../nova_versioned_docs/version-$$version/ && \
 		cd -; \
 	done
 
 run:
-	if [ ! -d "docbuild" ]; then \
-		mkdir docbuild && \
-		cd docbuild && \
+	if [ ! -d "srctemp" ]; then \
+		mkdir srctemp && \
+		cd srctemp && \
 		git clone git@github.com:elotl/multi-cloud.git . && \
 		cp -R public-docs/docs ../docs && \
 		cp -R public-docs/luna ../luna && \
@@ -77,10 +77,10 @@ clean_nova:
 	rm -rf nova_versioned_docs && \
 	rm -rf nova; \
 
-clean_docbuild:
-	rm -rf docbuild
+clean_srctemp:
+	rm -rf srctemp
 
 clean_docs:
 	rm -rf docs
 
-clean: clean_luna clean_nova clean_docbuild clean_docs
+clean: clean_luna clean_nova clean_srctemp clean_docs
