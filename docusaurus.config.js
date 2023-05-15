@@ -94,6 +94,7 @@ const config = {
         hashed: true,
         indexDocs: true,
         indexPages: true,
+        highlightSearchTermsOnTargetPage: true,
       },
     ],
   ],
