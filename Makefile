@@ -1,4 +1,4 @@
-.PHONY: all run luna_versioned_docs nova_versioned_docs
+.PHONY: all run luna_versioned_docs nova_versioned_docs install
 
 PRODUCT_NAME := luna nova
 # Define the variables that will be populated with the values from the JSON files
@@ -28,8 +28,10 @@ show-vars:
     @echo "LUNA_VERSIONS: $(LUNA_VERSIONS)"
     @echo "NOVA_VERSIONS: $(NOVA_VERSIONS)"
 
+install:
+	npm install
 
-all: populate-vars run luna_versioned_docs nova_versioned_docs show-vars
+all: install populate-vars run luna_versioned_docs nova_versioned_docs show-vars
 
 luna_versioned_docs:
 	mkdir -p luna_versioned_docs
@@ -74,14 +76,4 @@ clean_luna:
 	rm -rf luna; \
 
 clean_nova:
-	rm -rf nova_versioned_docs && \
-	rm -rf nova; \
-
-clean_srctemp:
-	rm -rf srctemp
-
-clean_docs:
-	rm -rf docs && \
-	rm -rf .docusaurus
-
-clean: clean_luna clean_nova clean_srctemp clean_docs
+	rm -rf nova_versioned_docs &&
