@@ -1,0 +1,58 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+/* Overrode with a primary blue rather than green */
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: hsl(209, 100%, 50%);
+  --ifm-color-primary-dark: #005ea2;
+  --ifm-color-primary-darker: #005295;
+  --ifm-color-primary-darkest: #004680;
+  --ifm-color-primary-light: #00a8e8;
+  --ifm-color-primary-lighter: #00afee;
+  --ifm-color-primary-lightest: #44c3ff;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #3b8cbb;
+  --ifm-color-primary-dark: #0e4d7c;
+  --ifm-color-primary-darker: #0c446f;
+  --ifm-color-primary-darkest: #093b62;
+  --ifm-color-primary-light: #4fa8dc;
+  --ifm-color-primary-lighter: #54abde;
+  --ifm-color-primary-lightest: #6fbce6;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+
+}
+
+:root {
+  --ifm-footer-background-color: #f0f0f0;
+}
+
+
+/* This and the next customization done to bring the version number closer to the doc set it refers to*/
+.my-version-dropdown-container {
+/* nothing here yet */
+}
+
+/* Customzied to bring the version number closer to the doc set it refers to*/
+.my-version-dropdown-container .navbar__link {
+  all: unset;
+  /* Other styles for the link */
+  padding-left: -2px;
+  padding-right: 55px;
+}
+
+/* Page navigation at the bottom of each page next/previous disabled*/
+.pagination-nav {
+  display: none;
+  }
+
