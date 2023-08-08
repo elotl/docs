@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start --config=$MY_CONFIG_FILE",
-    "build": "docusaurus build --config=$MY_CONFIG_FILE",
+    "build": "docusaurus build --config=$MY_CONFIG_FILE --out-dir=../docs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

@@ -20,7 +20,7 @@ const sidebars = {
   
   sidebarsNova: [
     'intro',
-    'installation',
+    // 'installation',
     'installation_novactl',
     'quick_start',
     {
