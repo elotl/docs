@@ -1,8 +1,12 @@
-static
+.DS_Store
 build
 node_modules
-src
-static
-build
-.DS_Store
+
 .docusaurus
+docs/
+luna/
+nova/
+srctemp/
+docbuild/
+luna_versioned_docs/
+nova_versioned_docs/
