@@ -9,7 +9,7 @@
         "Install/eks",
         "Install/gke",
         "Install/oke",
-        "Install/logs"
+        "Install/logs",
         "Install/multi"
       ]
     },
@@ -18,9 +18,9 @@
       "label": "Tutorials",
       "items": [
         "Tutorials/eks-poc-testing",
-        "Tutorials/gke-poc-testing"
-        "Tutorials/aks-poc-testing"
-        "Tutorials/oce-poc-testing"
+        "Tutorials/gke-poc-testing",
+        "Tutorials/aks-poc-testing",
+        "Tutorials/oke-poc-testing"
       ]
     },
     "configuration",
