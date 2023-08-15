@@ -1,41 +1,15 @@
-# Website
+# build.sh
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+This script "builds" the Docusaurus website and copies to docs.
 
-### Installation
+# serve.sh
 
-```
-$ yarn
-```
+This script runs the Docusaurus system on your local browser so you can preview  the Documentation as you are working on it.
 
-### Local Development
+# Luna version bump
 
-```
-$ yarn start
-```
+Let’s say we release Luna 2.1, here’s what should happen
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
-
-```
-$ yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-### Deployment
-
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+1. Add v2.1 in luna_versions.sh
+2. Add 2.1 sidebar in `luna_versioned_sidebars`
+3. Update `sidebarsLuna.js`

@@ -23,12 +23,12 @@ const sidebars = {
     {
         type: 'category',
         label: 'Installation',
-        items: [ 'Install/aks','Install/eks','Install/gke','Install/oke','Install/logs' ],
+        items: [ 'Install/aks','Install/eks','Install/gke','Install/oke','Install/logs', 'Install/multi' ],
     },
     {
       type: 'category',
       label: 'Tutorials',
-      items: [ 'Tutorials/eks-poc-testing', 'Tutorials/gke-poc-testing' ],
+      items: [ 'Tutorials/eks-poc-testing', 'Tutorials/gke-poc-testing', 'Tutorials/aks-poc-testing', 'Tutorials/oke-poc-testing' ],
     },
     'configuration',
     'metrics',

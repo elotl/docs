@@ -71,9 +71,11 @@ verify_release: all
 release_build: all
 	MY_CONFIG_FILE=docusaurus.config.js npm run build
 
+clean: clean_luna clean_nova
+
 clean_luna:
-	rm -rf luna_versioned_docs && \
-	rm -rf luna; \
+	-rm -rf luna_versioned_docs
+	-rm -rf luna
 
 clean_nova:
-	rm -rf nova_versioned_docs &&
+	-rm -rf nova_versioned_docs
