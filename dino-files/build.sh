@@ -37,6 +37,11 @@ readonly nova_dir=$(realpath ./nova_versioned_docs)
     do
         git fetch
         git checkout "refs/remotes/origin/nova-$v"
+        # we had to apply docs fixes (in this repo) on Nova v0.6.0 which are not present on nova-v0.6.0
+        if [ $v = "v0.6.0" ]
+        then
+          continue
+        fi
         cp -r public-docs/nova/ "$nova_dir/version-$v"
     done
 )
