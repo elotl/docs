@@ -58,7 +58,16 @@ spec:
   # For cluster having kubernetes.io/metadata.name=kind-workload-2 label create a copy of k8s resources from this group
   # and modify pod controllers' (Deployment, ReplicaSet, etc.) replicas to 80% of original replicas number.
   spreadConstraints:
+    # available spreadModes are Divide and Replicate
+    # Divide gets the number of replicas for Deployments, ReplicaSets, StatefulSets, etc. or parallelism for Jobs
+    # and divides them between chosen clusters. In Divide mode it is guaranteed to run exactly the number of replicas
+    # that is specified in manifests.
+    # In Replicate mode, each workload clusters will run the original specified replica count.
+    # It means that if your Deployment has .spec.replicas set to 2 and the policy matches 3 workload clusters,
+    # each workload cluster will run 2 replicas, so you will end up running 6 replicas in total.
+    spreadMode: Divide
     topologyKey: kubernetes.io/metadata.name
+    # percentageSplit is ignored for spreadMode: Replicate.
     percentageSplit:
       - topologyValue: kind-workload-1
         percentage: 20

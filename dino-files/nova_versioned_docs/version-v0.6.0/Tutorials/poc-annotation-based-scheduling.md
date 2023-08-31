@@ -21,23 +21,23 @@ Nova comes with sample workloads that can be used to try out annotation-based sc
 1. In the workload manifest file: `./sample-workloads/nginx.yaml`, edit annotation `nova.elotl.co/cluster: my-workload-cluster-1` replacing  `my-workload-cluster-1` with the name the workload cluster on which you would like to run the nginx workload. If you would like to retrieve the list of workload clusters being managed by Nova, run this command: 
 
 ```
-    $ KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get clusters
+    $ kubectl --context=nova get clusters
     NAME              K8S-VERSION   K8S-CLUSTER   REGION   ZONE   READY   IDLE   STANDBY  
     workload-dev-1    1.22          workload-dev-1                True    True   False    
     workload-dev-2    1.22          workload-dev-2                True    True   False   
 ```
 
-2. To start running the workload: `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl apply -f sample-workloads/nginx.yaml`
+2. To start running the workload: `kubectl --context=nova apply -f sample-workloads/nginx.yaml`
 
 ```
-    $ KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl apply -f sample-workloads/nginx.yaml
+    $ kubectl --context=nova apply -f sample-workloads/nginx.yaml
     deployment.apps/nginx created
 ```
 
-3. To verify that the deployment has begun: `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get deployments`
+3. To verify that the deployment has begun: `kubectl --context=nova get deployments`
 
 ```
-    $ KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get deployments
+    $ kubectl --context=nova get deployments
     NAME    READY   UP-TO-DATE   AVAILABLE   AGE
     nginx   2/2     2            2           28s
 ```
@@ -51,10 +51,10 @@ Nova comes with sample workloads that can be used to try out annotation-based sc
     nginx-66b6c48dd5-r2twr   1/1     Running   0          106s
 ```
 
-5. Note that there will be no pod running in the Nova control plane cluster: `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get pods` should show no pod.
+5. Note that there will be no pod running in the Nova control plane cluster: `kubectl --context=nova get pods` should show no pod.
 
 ```
-    $ KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get pods       
+    $ kubectl --context=nova get pods       
     No resources found in default namespace.
 ```
 
@@ -63,11 +63,11 @@ Nova comes with sample workloads that can be used to try out annotation-based sc
 You can also modify or delete a workload through Nova and Nova will automatically update the corresponding objects in the workload cluster.
 Let's use the nginx deployment as an example:
 
-1. Run `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl edit deployment nginx`, and change the replica from 2 to 3.
+1. Run `kubectl --context=nova edit deployment nginx`, and change the replica from 2 to 3.
 2. In your workload cluster, there should be 3 nginx pods running.
-3. Run `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl get deployments`, and you should be able to see 3 replicas running.
+3. Run `kubectl --context=nova get deployments`, and you should be able to see 3 replicas running.
 
 Deleting a workload in nova will result in the workload being deleted from the workload cluster too:
-1. Run `KUBECONFIG=./nova-installer-output/nova-kubeconfig kubectl delete deployment nginx`.
+1. Run `kubectl --context=nova delete deployment nginx`.
 2. You should be able to see the nginx deployment deleted both from nova control plane and your workload cluster.
 

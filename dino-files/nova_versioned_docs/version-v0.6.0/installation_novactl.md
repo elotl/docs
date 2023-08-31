@@ -18,10 +18,25 @@ This document describes how to install the Nova control plane and Nova agents.
 
 Novactl is a part of release tarball. In case you don't have a tarball, you can download and install it as kubectl plugin:
 
+First, check available pre-built binaries for the latest release:
+
 ```bash
-$ curl -s https://api.github.com/repos/elotl/novactl/releases/latest | grep "novactl-$(uname -s | awk '{print tolower($0)}')-$(uname -p)*" | cut -d : -f 2,3 | tr -d \" | wget -qi -
-$ sudo ./novactl-$(uname -s | awk '{print tolower($0)}')-$(uname -p)* kubectl-install
+$ curl -s https://api.github.com/repos/elotl/novactl/releases/latest | jq -r '.assets[].browser_download_url'
+https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-darwin-amd64-v0.6.0-trial
+https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-darwin-arm64-v0.6.0-trial
+https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-linux-386-v0.6.0-trial
+https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-linux-amd64-v0.6.0-trial
+https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-linux-arm64-v0.6.0-trial
 ```
+
+Pick the one matching your OS / ARCH, download it, make it executable and then install as a kubectl plugin:
+
+```bash
+$ curl -L https://github.com/elotl/novactl/releases/download/nova-v0.6.0/novactl-linux-amd64-v0.6.0-trial -o novactl
+  chmod +x ./novactl
+  sudo ./novactl kubectl-install
+```
+
 
 Test if it works:
 
@@ -116,7 +131,7 @@ Nova Agent components installed! 🚀
 We should now see the newly added workload cluster registered in Nova Control Plane:
 
 ```bash
-$ KUBECONFIG="./nova-installer-output/nova-kubeconfig" kubectl get clusters
+$ kubectl --context=nova get clusters
 
 NAME                    K8S-VERSION   REGION        READY
 my-workload-cluster-1   1.22          us-central1   True
@@ -126,7 +141,7 @@ my-workload-cluster-2   1.22          us-central1   True
 To get more insight into the clusters available resources:
 
 ```bash
-$ KUBECONFIG="./nova-installer-output/nova-kubeconfig" kubectl get clusters -o go-template-file=kubectl_templates/cluster_output.gotemplate
+$ kubectl --context=nova get clusters -o go-template-file=kubectl_templates/cluster_output.gotemplate
 
   | CLUSTER NAME                  | K8S VERSION | CLOUD PROVIDER | REGION        | STATUS        |
   |----------------------------------------------------------------------------------------------|
