@@ -36,12 +36,17 @@ readonly nova_dir=$(realpath ./nova_versioned_docs)
     for v in $nova_versions
     do
         git fetch
-        if [ $v = "v0.6.0" ]
-        then
+        if [ $v = "v0.6.0" ]; then
           # we had to apply docs fixes on Nova v0.6.0 which are not present on nova-v0.6.0 tag, but there are present on this commit
           git checkout 6fab064f1825bdd750221598f477385b37c4ba9c
-        else
+        # for v0.5 & v0.3.0 we use branches in the format nova-vX.Y.Z
+        elif [ $v = "v0.5" ]; then
           git checkout "refs/remotes/origin/nova-$v"
+        elif [ $v = "v0.3.0" ]; then
+          git checkout "refs/remotes/origin/nova-$v"
+        # for all new versions, we're using tags in the format nova-vX.Y.Z
+        else
+          git checkout "refs/tags/nova-$v"
         fi
         cp -r public-docs/nova/* "$nova_dir/version-$v"
     done
