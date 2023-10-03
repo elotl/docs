@@ -11,7 +11,7 @@ if [ ! -d "$REPOSITORY" ]
 then
     git clone git@github.com:elotl/multi-cloud.git "$REPOSITORY"
 else
-	(cd "$REPOSITORY"; git fetch; git reset --hard)
+	(cd "$REPOSITORY"; git fetch --all; git reset --hard)
 fi
 
 cp -r "$REPOSITORY/public-docs/docs" .
@@ -29,13 +29,11 @@ readonly nova_dir=$(realpath ./nova_versioned_docs)
     cd "$REPOSITORY"
     for v in $luna_versions
     do
-        git fetch
         git checkout "refs/remotes/origin/luna-$v"
         cp -r public-docs/luna/ "$luna_dir/version-$v"
     done
     for v in $nova_versions
     do
-        git fetch
         if [ $v = "v0.6.0" ]; then
           # we had to apply docs fixes on Nova v0.6.0 which are not present on nova-v0.6.0 tag, but there are present on this commit
           git checkout 6fab064f1825bdd750221598f477385b37c4ba9c
