@@ -29,7 +29,8 @@
         "Tutorials/poc-capacity-based-scheduling",
         "Tutorials/poc-policy-based-scheduling",
         "Tutorials/poc-spread-onto-multiple-clusters",
-        "Tutorials/poc-standby-workload-cluster"
+        "Tutorials/poc-standby-workload-cluster",
+        "Tutorials/override-spread-tutorial"
       ]
     },
     "troubleshooting"
