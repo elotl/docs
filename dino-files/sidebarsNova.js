@@ -50,8 +50,12 @@ const sidebars = {
         'Tutorials/poc-policy-based-scheduling',
         'Tutorials/poc-spread-onto-multiple-clusters',
         'Tutorials/poc-standby-workload-cluster',
+        'Tutorials/override-spread-tutorial',
+        'Tutorials/argo-rollouts-canary.md'
       ],
     },
+    "appendix",
+    "faq",
     'troubleshooting',
   ],
 };
