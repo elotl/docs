@@ -52,6 +52,8 @@ const sidebars = {
         'Tutorials/poc-standby-workload-cluster',
       ],
     },
+    'appendix',
+    'faq',
     'troubleshooting',
   ],
 };
