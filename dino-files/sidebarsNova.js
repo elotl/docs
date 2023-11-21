@@ -51,7 +51,7 @@ const sidebars = {
         'Tutorials/poc-spread-onto-multiple-clusters',
         'Tutorials/poc-standby-workload-cluster',
         'Tutorials/override-spread-tutorial',
-        'Tutorials/argo-rollouts-canary.md'
+        'Tutorials/argo-rollouts-canary'
       ],
     },
     'appendix',
