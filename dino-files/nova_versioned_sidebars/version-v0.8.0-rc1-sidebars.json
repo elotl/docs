@@ -1,7 +1,7 @@
 {
   "sidebarsNova": [
     "intro",
-    "installation_novactl",
+    "installation",
     "quick_start",
     {
       "type": "category",
