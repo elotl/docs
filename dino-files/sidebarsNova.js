@@ -20,9 +20,17 @@ const sidebars = {
 
   sidebarsNova: [
     'intro',
-    // 'installation',
-    'installation_novactl',
     'quick_start',
+    {
+      'type': 'category',
+      'label': 'Installation',
+      'items': [
+        'installation',
+        'installation_novactl',
+        'installation_ha',
+        'upgrading'
+      ]
+    },
     {
       type: 'category',
       label: 'Concepts',
@@ -30,6 +38,9 @@ const sidebars = {
         'Concepts/workload-scheduling-and-migration',
         'Concepts/policy-based-scheduling',
         'Concepts/nova-specific-labels-and-annotations',
+        'Concepts/spread-scheduling',
+        'Concepts/just-in-time-workload-clusters',
+        'Concepts/group-scheduling'
       ],
     },
     'configuration',
@@ -53,6 +64,25 @@ const sidebars = {
         'Tutorials/override-spread-tutorial',
         'Tutorials/argo-rollouts-canary'
       ],
+    },
+    {
+      'type': 'category',
+      'label': 'kubectl nova reference',
+      'items': [
+        'KubectlNovaReference/kubectl-nova',
+        'KubectlNovaReference/kubectl-nova_get',
+        'KubectlNovaReference/kubectl-nova_get_cluster',
+        'KubectlNovaReference/kubectl-nova_get_deployment',
+        'KubectlNovaReference/kubectl-nova_get_schedulegroup',
+        'KubectlNovaReference/kubectl-nova_install',
+        'KubectlNovaReference/kubectl-nova_install_agent',
+        'KubectlNovaReference/kubectl-nova_install_control-plane',
+        'KubectlNovaReference/kubectl-nova_kubectl-install',
+        'KubectlNovaReference/kubectl-nova_status',
+        'KubectlNovaReference/kubectl-nova_uninstall',
+        'KubectlNovaReference/kubectl-nova_uninstall_agent',
+        'KubectlNovaReference/kubectl-nova_uninstall_control-plane'
+      ]
     },
     'appendix',
     'faq',
