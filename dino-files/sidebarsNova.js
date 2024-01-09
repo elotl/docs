@@ -30,6 +30,7 @@ const sidebars = {
         'Concepts/workload-scheduling-and-migration',
         'Concepts/policy-based-scheduling',
         'Concepts/nova-specific-labels-and-annotations',
+        'Concepts/disaster-recovery',
       ],
     },
     'configuration',
