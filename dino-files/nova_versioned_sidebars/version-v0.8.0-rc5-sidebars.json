@@ -8,8 +8,8 @@
       "items": [
         "installation_novactl",
         "installation",
-        "upgrading"
-        "installation_ha",
+        "upgrading",
+        "installation_ha"
       ]
     },
     {
