@@ -20,8 +20,8 @@ const sidebars = {
 
   sidebarsNova: [
     'intro',
-    // 'installation',
     'installation_novactl',
+    'installation',
     'quick_start',
     {
       type: 'category',
@@ -30,6 +30,10 @@ const sidebars = {
         'Concepts/workload-scheduling-and-migration',
         'Concepts/policy-based-scheduling',
         'Concepts/nova-specific-labels-and-annotations',
+        "Concepts/spread-scheduling",
+        "Concepts/just-in-time-workload-clusters",
+        "Concepts/group-scheduling",
+        "Concepts/disaster-recovery"
       ],
     },
     'configuration',
