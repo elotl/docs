@@ -1,0 +1,32 @@
+{
+  "sidebarsLuna": [
+    "intro",
+    {
+      "type": "category",
+      "label": "Installation",
+      "items": [
+        "Install/aks",
+        "Install/eks",
+        "Install/gke",
+        "Install/oke",
+        "Install/logs",
+        "Install/multi",
+        "Install/upgrade"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Tutorials",
+      "items": [
+        "Tutorials/eks-poc-testing",
+        "Tutorials/gke-poc-testing",
+        "Tutorials/aks-poc-testing",
+        "Tutorials/oke-poc-testing"
+      ]
+    },
+    "configuration",
+    "metrics",
+    "emergency",
+    "troubleshooting"
+  ]
+}
