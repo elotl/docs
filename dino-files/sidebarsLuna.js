@@ -31,6 +31,7 @@ const sidebars = {
       items: [ 'Tutorials/eks-poc-testing', 'Tutorials/gke-poc-testing', 'Tutorials/aks-poc-testing', 'Tutorials/oke-poc-testing' ],
     },
     'configuration',
+    'release-notes',
     'metrics',
     'emergency',
     'troubleshooting',
