@@ -11,7 +11,11 @@ if [ ! -d "$REPOSITORY" ]
 then
     git clone git@github.com:elotl/multi-cloud.git "$REPOSITORY"
 else
-	(cd "$REPOSITORY"; git fetch --all; git reset --hard)
+	(cd "$REPOSITORY"; git checkout master; git fetch --all; git reset --hard)
+fi
+
+if [ -d "docs" ]; then
+    rm -r "docs"
 fi
 
 cp -r "$REPOSITORY/public-docs/docs" .
