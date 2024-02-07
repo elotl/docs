@@ -102,7 +102,7 @@ const config = {
         logo: {
           alt: 'Elotl',
           src: 'img/logo.png',
-          href: 'https://elotl.co'
+          href: 'https://www.elotl.co'
         },
         items: [
           {
