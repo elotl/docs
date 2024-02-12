@@ -6,6 +6,8 @@ This script "builds" the Docusaurus website and copies to docs.
 
 This script runs the Docusaurus system on your local browser so you can preview  the Documentation as you are working on it.
 
+You must run `build.sh` before running `serve.sh` to copy the documentation that will be served.
+
 # Luna version bump
 
 Let’s say we release Luna 2.1, here’s what should happen
