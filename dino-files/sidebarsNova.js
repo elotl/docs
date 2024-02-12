@@ -22,7 +22,6 @@ const sidebars = {
     'intro',
     // 'installation',
     'installation_novactl',
-    'quick_start',
     {
       type: 'category',
       label: 'Concepts',
