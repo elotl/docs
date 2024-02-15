@@ -1,7 +1,6 @@
 {
   "sidebarsNova": [
     "intro",
-    "quick_start",
     {
       "type": "category",
       "label": "Installation",
