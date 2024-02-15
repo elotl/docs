@@ -48,6 +48,15 @@
     },
     {
       "type": "category",
+      "label": "Advanced tutorials",
+      "items": [
+        "AdvancedTutorials/percona-psql-operator-disaster-recovery",
+        "AdvancedTutorials/pgvector-langchain-app-db-recovery",
+        "AdvancedTutorials/ferretdb-percona-psql-operator-disaster-recovery"
+      ]
+    },
+    {
+      "type": "category",
       "label": "kubectl nova reference",
       "items": [
         "KubectlNovaReference/kubectl-nova",
