@@ -57,7 +57,7 @@
     },
     {
       "type": "category",
-      "label": "kubectl nova reference",
+      "label": "Kubectl nova reference",
       "items": [
         "KubectlNovaReference/kubectl-nova",
         "KubectlNovaReference/kubectl-nova_get",
