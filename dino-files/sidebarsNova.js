@@ -20,8 +20,16 @@ const sidebars = {
 
   sidebarsNova: [
     'intro',
-    // 'installation',
-    'installation_novactl',
+    {
+      type: 'category',
+      label: 'Installation',
+      items: [
+        'installation_novactl',
+        'installation',
+        'upgrading',
+        'installation_ha'
+      ],
+    },
     {
       type: 'category',
       label: 'Concepts',
@@ -29,6 +37,10 @@ const sidebars = {
         'Concepts/workload-scheduling-and-migration',
         'Concepts/policy-based-scheduling',
         'Concepts/nova-specific-labels-and-annotations',
+        'Concepts/spread-scheduling',
+        'Concepts/just-in-time-workload-clusters',
+        'Concepts/group-scheduling',
+        'Concepts/disaster-recovery'
       ],
     },
     'configuration',
@@ -50,7 +62,37 @@ const sidebars = {
         'Tutorials/poc-spread-onto-multiple-clusters',
         'Tutorials/poc-standby-workload-cluster',
         'Tutorials/override-spread-tutorial',
-        'Tutorials/argo-rollouts-canary'
+        'Tutorials/argo-rollouts-canary',
+        'Tutorials/percona-psql-operator-disaster-recovery'
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Advanced Tutorials',
+      items: [
+        'AdvancedTutorials/pgvector-langchain-app-db-recovery',
+        'AdvancedTutorials/ferretdb-percona-psql-operator-disaster-recovery'
+      ],
+    },
+    {
+      type: 'category',
+      label: 'Kubectl Nova Reference',
+      items: [
+        'KubectlNovaReference/kubectl-nova',
+        'KubectlNovaReference/kubectl-nova_get',
+        'KubectlNovaReference/kubectl-nova_get_cluster',
+        'KubectlNovaReference/kubectl-nova_get_deployment',
+        'KubectlNovaReference/kubectl-nova_get_kubeconfig',
+        'KubectlNovaReference/kubectl-nova_get_schedulegroup',
+        'KubectlNovaReference/kubectl-nova_install',
+        'KubectlNovaReference/kubectl-nova_install_agent',
+        'KubectlNovaReference/kubectl-nova_install_certs',
+        'KubectlNovaReference/kubectl-nova_install_control-plane',
+        'KubectlNovaReference/kubectl-nova_kubectl-install',
+        'KubectlNovaReference/kubectl-nova_status',
+        'KubectlNovaReference/kubectl-nova_uninstall',
+        'KubectlNovaReference/kubectl-nova_uninstall_agent',
+        'KubectlNovaReference/kubectl-nova_uninstall_control-plane'
       ],
     },
     'appendix',
