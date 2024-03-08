@@ -27,7 +27,8 @@ const sidebars = {
         'installation_novactl',
         'installation',
         'upgrading',
-        'installation_ha'
+        'installation_ha',
+        'installation_dr'
       ],
     },
     {
