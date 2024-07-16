@@ -99,7 +99,7 @@ const sidebars = {
     'appendix',
     'faq',
     'troubleshooting',
-    'upcoming'
+    'comingsoon'
   ],
 };
 
