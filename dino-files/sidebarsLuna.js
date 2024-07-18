@@ -35,6 +35,7 @@ const sidebars = {
     'metrics',
     'emergency',
     'troubleshooting',
+    'upcoming',
   ],
 };
 
