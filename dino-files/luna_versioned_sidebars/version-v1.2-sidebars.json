@@ -21,7 +21,8 @@
         "Tutorials/eks-poc-testing",
         "Tutorials/gke-poc-testing",
         "Tutorials/aks-poc-testing",
-        "Tutorials/oke-poc-testing"
+        "Tutorials/oke-poc-testing",
+        "Tutorials/hot-node-mitigation"
       ]
     },
     "configuration",
