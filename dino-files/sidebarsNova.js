@@ -41,7 +41,8 @@ const sidebars = {
         'Concepts/spread-scheduling',
         'Concepts/just-in-time-workload-clusters',
         'Concepts/group-scheduling',
-        'Concepts/disaster-recovery'
+        'Concepts/disaster-recovery',
+        'Concepts/sky-ray'
       ],
     },
     'configuration',
