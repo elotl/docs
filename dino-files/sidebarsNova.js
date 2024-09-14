@@ -42,7 +42,8 @@ const sidebars = {
         'Concepts/just-in-time-workload-clusters',
         'Concepts/group-scheduling',
         'Concepts/disaster-recovery',
-        'Concepts/sky-ray'
+        'Concepts/sky-ray',
+        'Concepts/fill-and-spill-scheduling'
       ],
     },
     'configuration',
