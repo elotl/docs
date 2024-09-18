@@ -87,15 +87,9 @@ const config = {
       }
     ],
     [
-      require.resolve("docusaurus-plugin-search-local"),
+      require.resolve("@cmfcmf/docusaurus-search-local"),
       {
-        // https://github.com/gabrielcsapo/docusaurus-plugin-search-local
-        // Search only works with make release_build
-        // After building run npm run build
-        hashed: true,
-        indexDocs: true,
-        indexPages: true,
-        highlightSearchTermsOnTargetPage: true,
+        indexBlog: false,
       },
     ],
   ],
