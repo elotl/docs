@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "docusaurus-plugin-search-local": "^2.0.1"
+  }
+}
