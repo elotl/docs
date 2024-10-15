@@ -38,11 +38,12 @@ const sidebars = {
         'Concepts/workload-scheduling-and-migration',
         'Concepts/policy-based-scheduling',
         'Concepts/nova-specific-labels-and-annotations',
-        'Concepts/spread-scheduling',
-        'Concepts/just-in-time-workload-clusters',
         'Concepts/group-scheduling',
-        'Concepts/disaster-recovery',
-        'Concepts/sky-ray'
+        'Concepts/spread-scheduling',
+        'Concepts/fill-and-spill-scheduling',
+        'Concepts/just-in-time-workload-clusters',
+        'Concepts/sky-ray',
+        'Concepts/disaster-recovery'
       ],
     },
     'configuration',
@@ -62,10 +63,11 @@ const sidebars = {
         'Tutorials/poc-capacity-based-scheduling',
         'Tutorials/poc-policy-based-scheduling',
         'Tutorials/poc-spread-onto-multiple-clusters',
+        'Tutorials/fill-and-spill-scheduling',
         'Tutorials/poc-standby-workload-cluster',
         'Tutorials/override-spread-tutorial',
+        'Tutorials/percona-psql-operator-disaster-recovery',
         'Tutorials/argo-rollouts-canary',
-        'Tutorials/percona-psql-operator-disaster-recovery'
       ],
     },
     {
