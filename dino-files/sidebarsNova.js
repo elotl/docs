@@ -67,7 +67,7 @@ const sidebars = {
         'Tutorials/poc-standby-workload-cluster',
         'Tutorials/override-spread-tutorial',
         'Tutorials/percona-psql-operator-disaster-recovery',
-        'Tutorials/argo-rollouts-canary',
+        'Tutorials/argo-rollouts-canary'
       ],
     },
     {
