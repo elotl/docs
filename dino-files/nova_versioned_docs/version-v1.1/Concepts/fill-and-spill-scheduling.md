@@ -1,6 +1,6 @@
 # Fill-and-Spill Scheduling
 
-Fill-and-spill scheduling is a type of scheduling technique in Nova that enables Kubernetes workloads to be placed on 
+Fill-and-spill scheduling is type of scheduling technique in Nova that enables Kubernetes workloads to be placed on 
 a prioritized list of workload clusters connected to the Nova Control Plane. In the prioritized list, clusters 
 can be referred to by their names or by labels to specify a group of workload clusters.
 
