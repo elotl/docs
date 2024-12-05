@@ -3,12 +3,7 @@ build
 node_modules
 
 .docusaurus
-luna/
-#nova/
-srctemp/
 docbuild/
 
-dino-files/srctemp/
+dino-files/repo/
 dino-files/luna_versioned_docs/v*
-#dino-files/nova_versioned_docs/v*
-dino-files/docs/
