@@ -31,6 +31,7 @@ readonly luna_dir=$(realpath ./luna_versioned_docs)
 	cd "$REPODIR/multi-cloud"
 	for v in $luna_versions; do
 		git checkout "refs/remotes/origin/luna-$v"
+		rm -rf "$luna_dir/version-$v"
 		cp -r public-docs/luna/ "$luna_dir/version-$v"
 	done
 )

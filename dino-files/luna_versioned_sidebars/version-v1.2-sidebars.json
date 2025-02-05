@@ -28,8 +28,8 @@
     {
         "type": "category",
         "label": "Configuration",
-        "link": {"type": "doc", "id": "Configuration/index"},
         "items": [
+            "Configuration/index",
             "Configuration/eks",
             "Configuration/gke",
             "Configuration/aks"
