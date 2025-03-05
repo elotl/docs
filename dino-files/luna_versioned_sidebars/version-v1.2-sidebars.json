@@ -16,7 +16,7 @@
     },
     {
       "type": "category",
-      "label": "Tutorials",
+      "label": "Tutorials & Use cases",
       "items": [
         "Tutorials/eks-poc-testing",
         "Tutorials/gke-poc-testing",
@@ -26,19 +26,38 @@
       ]
     },
     {
-        "type": "category",
-        "label": "Configuration",
-        "items": [
-            "Configuration/index",
-            "Configuration/eks",
-            "Configuration/gke",
-            "Configuration/aks"
-        ]
+      "type": "category",
+      "label": "Configuration",
+      "items": [
+        "Configuration/index",
+        "Configuration/eks",
+        "Configuration/gke",
+        "Configuration/aks"
+      ]
     },
-    "release-notes",
-    "metrics",
-    "emergency",
-    "troubleshooting",
-    "upcoming"
+    {
+      "type": "category",
+      "label": "Troubleshooting & Maintenance",
+      "items": [
+        "metrics",
+        "emergency",
+        "troubleshooting"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Release notes & roadmap",
+      "items": [
+        "release-notes",
+        "upcoming"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Integrations & Compatibility",
+      "items": [
+        "Integration/SUSE-AI"
+      ]
+    }
   ]
 }
