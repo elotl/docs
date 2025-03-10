@@ -9,9 +9,9 @@
           "type": "category",
           "label": "Cloud-Specific Installation",
           "items": [
-            "Install/aks",
             "Install/eks",
             "Install/gke",
+            "Install/aks",
             "Install/oke"
           ]
         },
