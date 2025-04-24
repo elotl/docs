@@ -83,6 +83,13 @@
     "appendix",
     "faq",
     "troubleshooting",
-    "comingsoon"
+    "comingsoon",
+    {
+      "type": "category",
+      "label": "Integrations & Compatibility",
+      "items": [
+        "Integrations/SUSE-AI"
+      ]
+    }
   ]
 }
