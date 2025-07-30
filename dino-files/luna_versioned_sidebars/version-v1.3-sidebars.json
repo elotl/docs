@@ -92,6 +92,7 @@
       "type": "category",
       "label": "Integrations & Compatibility",
       "items": [
+        "Integration/Luna K8s Compatibility",
         {
           "type": "category",
           "label": "Tested Third-Party Integrations",
