@@ -54,11 +54,11 @@
       "label": "Configuration",
       "items": [
         "Configuration/index",
+        "Configuration/architecture",
         {
           "type": "category",
           "label": "Cloud-Specific",
           "items": [
-            "Configuration/architecture",
             "Configuration/eks",
             "Configuration/gke",
             "Configuration/aks"
