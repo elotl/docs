@@ -61,7 +61,8 @@
           "items": [
             "Configuration/eks",
             "Configuration/gke",
-            "Configuration/aks"
+            "Configuration/aks",
+            "Configuration/oke"
           ]
         }
       ]
