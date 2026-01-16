@@ -20,8 +20,7 @@
           "label": "Additional Setup",
           "items": [
             "Install/logs",
-            "Install/multi",
-            "Install/upgrade"
+            "Install/multi"
           ]
         }
       ]
