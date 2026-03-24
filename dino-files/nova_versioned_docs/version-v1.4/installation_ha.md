@@ -41,12 +41,7 @@ This guide covers:
 
 ### Kubernetes compatibility
 
-| Nova Version | Kubernetes Versions Supported |
-|--------------|-------------------------------|
-| v1.3         | v1.31, v1.32, v1.33           |
-| v1.2         | v1.30, v1.31, v1.32           |
-| v1.1         | v1.29, v1.30, v1.31           |
-| v1.0         | v1.29, v1.30, v1.31           |
+For detailed information about Nova and Kubernetes version compatibility, see the **[Integrations & Compatibility](./Integrations/compatibility)** section.
 
 ### Installation steps
 1. Download and install `novactl`

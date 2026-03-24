@@ -77,12 +77,7 @@ This guide covers:
 
 ### Kubernetes compatibility
 
-| Nova Version | Kubernetes Versions Supported |
-|--------------|-------------------------------|
-| v1.3         | v1.31, v1.32, v1.33           |
-| v1.2         | v1.30, v1.31, v1.32           |
-| v1.1         | v1.29, v1.30, v1.31           |
-| v1.0         | v1.29, v1.30, v1.31           |
+For detailed information about Nova and Kubernetes version compatibility, see the **[Integrations & Compatibility](./Integrations/compatibility)** section.
 
 
 ## Download novactl
@@ -299,7 +294,8 @@ export NOVA_WORKLOAD_CLUSTER_1=wlc-1
 export NOVA_WORKLOAD_CLUSTER_2=wlc-2
 ```
 
-Let's create the namespace first:
+Let's create the namespace first.  Skip this step if ${NOVA_NAMESPACE} has already been created in the workload cluster,
+as is the case if the workload cluster is hosting the Nova Control Plane.
 ```bash
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} create namespace ${NOVA_NAMESPACE}
 ```
@@ -486,6 +482,9 @@ You can now run workloads on your workload clusters by following the various tut
 ```bash
  kubectl nova uninstall agent --context=${K8S_CLUSTER_CONTEXT_1} ${NOVA_WORKLOAD_CLUSTER_1}
 ```
+
+Note that `kubectl nova uninstall agent` does not delete the ${NOVA_NAMESPACE} from the workload cluster.
+Feel free to manually delete the ${NOVA_NAMESPACE} from the workload cluster, unless that cluster is hosting the Nova Control Plane.
 
 ## Uninstall Nova Control Plane
 To uninstall Nova Control Plane components, run:

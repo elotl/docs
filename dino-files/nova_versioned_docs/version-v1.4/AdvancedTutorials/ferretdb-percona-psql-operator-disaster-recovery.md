@@ -6,6 +6,8 @@ description: Disaster Recovery for FerretDB with Percona Postgres Operator Tutor
 
 # Disaster Recovery for FerretDB with Percona Postgres Operator
 
+**Note:** This tutorial is based on **Nova 0.9.3**. Newer versions may require adjustments.
+
 ## Prerequisites
 
 * AWS Cli
@@ -138,29 +140,39 @@ echo "Creating operator namespace"
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create ns psql-operator --dry-run=client -o yaml | yq e ".metadata.labels.psql-cluster = \"all\"" | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f -
 
 echo "Installing operator to cluster all"
-cat percona-postgresql-operator/deploy/bundle.yaml | python3 add_labels.py namespace psql-cluster all | python3 add_labels.py cluster psql-cluster all | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
+cat percona-postgresql-operator/deploy/bundle.yaml | \
+./add_labels.sh -l psql-cluster=all | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
 ```
 
 When running on AWS use:
 ``` sh { name=install-s3-secret cwd=../../try-nova-public-dir }
 # echo "Settting up s3 access"
-cat examples/percona-disaster-recovery/s3-access-secret.yaml | python3 add_labels.py namespace psql-cluster all | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
+cat examples/percona-disaster-recovery/s3-access-secret.yaml | \
+./add_labels.sh -l psql-cluster=all | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
 ```
 
 and when running locally with Minio:
 ``` sh { name=install-s3-secret-minio cwd=../../try-nova-public-dir category=step-1 }
 # echo "Settting up s3 access"
-cat examples/percona-disaster-recovery/s3-access-secret-minio.yaml | python3 add_labels.py namespace psql-cluster all | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
+cat examples/percona-disaster-recovery/s3-access-secret-minio.yaml | \
+./add_labels.sh -l psql-cluster=all | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
 ```
 
 4. Configure 2 PostgreSQL clusters
 
 ```sh { name=install-psql-cluster-1 cwd=../../try-nova-public-dir category=step-1 }
-cat examples/ferretdb-percona-disaster-recovery/cluster_1_cr.yaml | python3 add_labels.py namespace psql-cluster cluster-1 | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
+cat examples/ferretdb-percona-disaster-recovery/cluster_1_cr.yaml | \
+./add_labels.sh -l psql-cluster=cluster-1 | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
 ```
 
 ```sh { name=install-psql-cluster-2 cwd=../../try-nova-public-dir category=step-1 }
-cat examples/ferretdb-percona-disaster-recovery/cluster_2_cr.yaml | python3 add_labels.py namespace psql-cluster cluster-2 | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
+cat examples/ferretdb-percona-disaster-recovery/cluster_2_cr.yaml | \
+./add_labels.sh -l psql-cluster=cluster-2 | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator create -f -
 ```
 
 5. Install FerretDB
@@ -184,7 +196,9 @@ DB_HOST=$(kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get service/ferretdb-se
 
 ```sh { name=create-haproxy-config cwd=../../try-nova-public-dir category=step-1 }
 envsubst < "examples/ferretdb-percona-disaster-recovery/haproxy.cfg" > "./haproxy.cfg"
-kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create configmap haproxy-config --from-file=haproxy.cfg=./haproxy.cfg --dry-run=client -o yaml | python3 add_labels.py namespace cluster cluster-ha-proxy | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f -
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create configmap haproxy-config --from-file=haproxy.cfg=./haproxy.cfg --dry-run=client -o yaml | \
+./add_labels.sh -l cluster=cluster-ha-proxy | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f -
 ```
 
 And then apply actual HAProxy deployment and service
@@ -312,7 +326,9 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/percona-disast
 ```
 
 ```sh { name=delete-haproxy-config cwd=../../try-nova-public-dir category=step-1 }
-kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create configmap haproxy-config --from-file=haproxy.cfg=examples/percona-disaster-recovery/haproxy.cfg --dry-run=client -o yaml | python3 add_labels.py namespace psql-cluster cluster-ha-proxy | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f -
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create configmap haproxy-config --from-file=haproxy.cfg=examples/percona-disaster-recovery/haproxy.cfg --dry-run=client -o yaml | \
+./add_labels.sh -l psql-cluster=cluster-ha-proxy | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f -
 ```
 
 ```sh { name=delete-ferretdb cwd=../../try-nova-public-dir category=step-1 }
@@ -320,19 +336,27 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/ferretdb-perco
 ```
 
 ```sh { name=delete-psql-cluster-1 cwd=../../try-nova-public-dir category=step-1 }
-cat examples/percona-disaster-recovery/cluster_1_cr.yaml | python3 add_labels.py namespace psql-cluster cluster-1 | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
+cat examples/percona-disaster-recovery/cluster_1_cr.yaml | \
+./add_labels.sh -l psql-cluster=cluster-1 | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
 ```
 
 ```sh { name=delete-psql-cluster-2 cwd=../../try-nova-public-dir category=step-1 }
-cat examples/percona-disaster-recovery/cluster_2_cr.yaml | python3 add_labels.py namespace psql-cluster cluster-2 | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
+cat examples/percona-disaster-recovery/cluster_2_cr.yaml | \
+./add_labels.sh -l psql-cluster=cluster-2 | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
 ```
 
 ```sh { name=delete-psql-operator cwd=../../try-nova-public-dir category=step-1 }
-cat percona-postgresql-operator/deploy/bundle.yaml | python3 add_labels.py namespace psql-cluster all | python3 add_labels.py cluster psql-cluster all | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
+cat percona-postgresql-operator/deploy/bundle.yaml | \
+./add_labels.sh -l psql-cluster=all | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
 ```
 
 ```sh { name=delete-s3-secret cwd=../../try-nova-public-dir category=step-1 }
-cat examples/percona-disaster-recovery/s3-access-secret.yaml | python3 add_labels.py namespace psql-cluster all | kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
+cat examples/percona-disaster-recovery/s3-access-secret.yaml | \
+./add_labels.sh -l psql-cluster=all | \
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} --namespace psql-operator delete -f -
 ```
 
 ```sh { name=delete-psql-operator-namespace cwd=../../try-nova-public-dir category=step-1 }
