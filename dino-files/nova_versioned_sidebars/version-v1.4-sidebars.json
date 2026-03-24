@@ -88,7 +88,8 @@
         "type": "category",
         "label": "Integrations & Compatibility",
         "items": [
-          "Integrations/SUSE-AI"
+          "Integrations/SUSE-AI",
+          "Integrations/compatibility"
         ]
       }
     ]
