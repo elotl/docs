@@ -56,34 +56,29 @@ This guide covers:
 ### Control Plane Cluster Requirements
 
 4. **Storage provisioning enabled on the hosting cluster**.
-   
+
    The cluster running the Nova Control Plane must have a functioning storage provisioner and a default StorageClass.
-   
+
    The Nova Control Plane uses `etcd` as its backing store, deployed as a `StatefulSet` that requires a `PersistentVolume`.
 
 5. **External LoadBalancer support on the hosting cluster**.
-   
+
    The hosting cluster must be capable of assigning an external IP to `Service` objects of type `LoadBalancer`.
-   
+
    The Nova Control Plane's API server is exposed via a `LoadBalancer` service, and this external IP must be reachable by the Nova Agent in each workload cluster as well as by any clients or operators interacting with the Nova Control Plane.
 
 ---
 
 ### Workload Cluster Requirements
 
-6. **Outbound connectivity to the Nova Control Plane.**  
+6. **Outbound connectivity to the Nova Control Plane.**
 
    Each workload cluster must permit outbound traffic to reach the Nova Control Plane’s LoadBalancer endpoint on port 443.  
    This is necessary for the Nova Agent to register with and communicate securely with the Nova Control Plane.
 
 ### Kubernetes compatibility
 
-| Nova Version | Kubernetes Versions Supported |
-|--------------|-------------------------------|
-| v1.3         | v1.31, v1.32, v1.33           |
-| v1.2         | v1.30, v1.31, v1.32           |
-| v1.1         | v1.29, v1.30, v1.31           |
-| v1.0         | v1.29, v1.30, v1.31           |
+For detailed information about Nova and Kubernetes version compatibility, see the **[Integrations & Compatibility](./Integrations/compatibility)** section.
 
 ### Installation steps
 1. Download and install `novactl`
@@ -383,7 +378,8 @@ export NOVA_CONTROLPLANE_CONTEXT=nova
 export K8S_CLUSTER_CONTEXT_1=k8s-cluster-1
 export K8S_CLUSTER_CONTEXT_2=k8s-cluster-2
 ```
-Let's create the namespace first:
+Let's create the namespace first.  Skip this step if ${NOVA_NAMESPACE} has already been created in the workload cluster,
+as is the case if the workload cluster is hosting the Nova Control Plane.
 ```sh { name=install-ns-wlc-1 category=install }
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} create namespace ${NOVA_NAMESPACE}
 ```
@@ -398,6 +394,9 @@ To connect a workload cluster to Nova, we will use `kubectl` apply with the kust
 By default, we ship an overlay for two workload clusters, named `wlc-1` and `wlc-2`, respectively in `install/overlays/`.
 To name your workload cluster differently, you can modify the contents of the `install/overlays/workload-cluster-1/nova_agent.yaml` or `install/overlays/workload-cluster-2/nova_agent.yaml` (or copy the entire directory and rename it).
 In `nova_agent.yaml`, you need to change the line `--cluster-name=wlc-2` and replace `wlc-2`/`wlc-1` with your desired workload cluster name.
+
+Note that if you are installing the Nova agent onto the same cluster that is hosting the Nova Control plane,
+the dockerconfigjson secret that is installed via `nova_agent.yaml` will already be present in the cluster.
 
 Open `install/base/agent/kustomization.yaml` in text editor and set `namespace: ` to the namespace you chose and exported as `$NOVA_NAMESPACE`.
 You can also do it using `sed`:
@@ -491,7 +490,9 @@ All Nova Custom Resource Definitions installed √
 ## Uninstalling Nova
 ### Uninstalling Nova Agent
 
-Uninstalling the Nova agent from the workload cluster is as simple as deleting the agent resources we created in the installation steps:
+Uninstalling the Nova agent from the workload cluster is as simple as deleting the agent resources we created in the installation steps.
+Note: If the workload cluster being removed is also hosting the Nova Control Plane,
+please skip deleting the dockerconfigjson secret and the ${NOVA_NAMESPACE} from the workload cluster.
 
 ```sh { name=uninstall-wlc-1 category=uninstall-agents cwd=../manifests/nova }
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} delete -k install/overlays/workload-cluster-1
