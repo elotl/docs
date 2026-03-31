@@ -32,5 +32,5 @@ Workload clusters that will be considered by a Schedule policy can be specified 
 ## Workload Migration
 
 Workload migration in Nova refers to moving Kubernetes resources from one workload cluster to another. Workload migration can be initiated by the user by editing the destination cluster specified in a workload's annotation. It can also be initiated by editing the eligible set of clusters specified in the Schedule Policy. 
-In addition to these direct user-initiated workload migrations, Nova can also automatically choose a different cluster for certain workloads when the current resources needed for a workload exceed a cluster's capacity.
+In addition to these direct user-initiated workload migrations, Nova can also automatically choose a different cluster for certain workloads when the current resources needed for a workload exceed a cluster's available capacity.
 

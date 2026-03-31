@@ -156,7 +156,7 @@ When your resource(s) are matched to the SchedulePolicy, but they don't transiti
 > > Compare the output it with your SchedulePolicy's `.spec.clusterSelector`. Then, edit the cluster selector so it matches one or more clusters.
 > > :::
 
-* SchedulePolicy has a clusterSelector matching cluster(s), but there is not enough capacity on those cluster nodes to run your resource(s).
+* SchedulePolicy has a clusterSelector matching cluster(s), but there is not enough free capacity on those cluster nodes to run your resource(s).
 
 > > :::info To fix this
 > > If this is a case and you were using group scheduling, please check following:
@@ -176,14 +176,14 @@ When your resource(s) are matched to the SchedulePolicy, but they don't transiti
 > > Normal  ScheduleGroupSyncedToWorkloadCluster  8s    nova-scheduler  Multiple clusters matching policy &lt;policy-name&gt; (empty cluster selector): &lt;cluster-names&gt;; group policy &lt;schedule-group-name&gt; does not fit in any cluster;
 > > :::
 
-* SchedulePolicy has a clusterSelector matching cluster(s), and there is enough capacity, but the workloads cannot be created because their namespace does not exist in the workload cluster.
+* SchedulePolicy has a clusterSelector matching cluster(s), and there is enough free capacity, but the workloads cannot be created because their namespace does not exist in the workload cluster.
 
 > > :::info To fix this
 > > You can either create a namespace manually in the workload cluster (by running `kubectl --context=workload-cluster-context create namespace <your-namespace>` or schedule namespace object using Nova.
 > > Remember that Namespace is treated as any other resource, meaning that it needs to have labels matching desired SchedulePolicy's resourceSelector.
 > > :::
 
-* SchedulePolicy has a clusterSelector matching cluster(s), and there is enough capacity, but the `nova-agent` in the cluster is having issues.
+* SchedulePolicy has a clusterSelector matching cluster(s), and there is enough free capacity, but the `nova-agent` in the cluster is having issues.
 
 > > :::info To fix this this
 > > You can grab logs from nova-agent in this cluster by running:
@@ -196,7 +196,7 @@ When your resource(s) are matched to the SchedulePolicy, but they don't transiti
 
 Nova supports automatic re-scheduling and  it happens in these cases:
 
-* Pod(s) that was/were scheduled via Nova are Pending in the workload cluster, because there is insufficient capacity in the cluster.
+* Pod(s) that was/were scheduled via Nova are Pending in the workload cluster, because there is insufficient free capacity in the cluster.
 
 > > :::note
 > > This state does not occur if you scheduled Deployment or any other pod controller via Nova.

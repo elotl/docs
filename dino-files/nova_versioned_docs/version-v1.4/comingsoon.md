@@ -6,14 +6,14 @@ description: 'Upcoming Features in Nova'
 
 This section lists some of the new features that will be coming soon to Nova.
 
-## Cost-aware Scheduling 
+## Adding DRA support to Nova Capacity-based Scheduling
 
-Nova's cost-aware scheduling feature aims to allow users to automatically choose target clusters for their workloads based on resource costs associated with each cluster.
+Dynamic Resource Allocation (DRA) is a Kubernetes feature for flexibly requesting, configuring, and sharing specialized devices like GPUs.
+DRA is GA and is on by default in K8s 1.34.  NVIDIA has a DRA Driver for GPUs that works with its GPU Operator.
 
-Given that compute is available at different price points in different regions on different cloud providers, cost-aware scheduling is beneficial in the following scenarios:
-- Easily mobile workloads (like dev/test) where lowest price compute is all you care about
-- Workloads that need expensive compute shapes (like GPU) where picking Cloud Provider A over Cloud Provider B would result in significant cost savings
-- Batch workloads (such as data analytics, traditional AI/ML training jobs) where job completion times (or performance) is not a primary concern.
+Nova currently supports capacity-based placement for GPUs via resource limit specification, e.g., nvidia.com/gpu and amd.com/gpu, and Nova
+respects nodeSelector constaints which can be used to specify node characteristics. Nova also supports simple and mixed mode NVIDIA MIG.
+Adding DRA support to Nova capacity-based scheduling will provide a powerful new option for expressing workload GPU resource requirements.
 
 ## Interoperation with Kueue
 

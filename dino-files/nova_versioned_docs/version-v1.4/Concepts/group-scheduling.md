@@ -74,7 +74,7 @@ This policy will create two ScheduleGroups for those resources:
 2. with `kubernetes.io/part-of=observability-stack` (only `prometheus` Deployment)
 
 Once the resources are assigned to groups, each group will be treated as one scheduling unit and Nova capacity-based scheduling will only place the group
-when sufficient resources are available for the entire group.  In cases where the group is updated such that not all of the workloads from the ScheduleGroup
+when sufficient free resources are available for the entire group.  In cases where the group is updated such that not all of the workloads from the ScheduleGroup
 can run due to insufficient cpu, memory, or optionally gpu resources on its current cluster, Nova will re-schedule the ScheduleGroup to another cluster,
 unless the option `skip-capacity-relocate` is set.
 
