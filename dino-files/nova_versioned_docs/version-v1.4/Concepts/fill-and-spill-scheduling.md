@@ -8,14 +8,14 @@ Let's take a look at the different ways in which this field can be used to captu
 ## Fill and Spill Ordering by Cluster Name
 
 In this type of scheduling, Nova will try to place workloads on the first (i.e. the highest priority) cluster 
-in the user-provided list. In case, this target cluster's remaining capacity is not sufficient to place the 
+in the user-provided list. In case, this target cluster's remaining free capacity is not sufficient to place the
 incoming Kubernetes object (or group of Kubernetes objects, `ScheduleGroup`, as the case may be), then Nova
 will try to place the workload on the next lower priority workload cluster in the user-provided list, and so on.
 
 The Nova `SchedulePolicy` to capture this uses the `orderedClusterSelector` field as well as the `matchExpression`
 field along with the `In` operator. In the example below of a fill-and-spill policy, workloads will first be 
 attempted to be placed on the higher priority workload cluster `onprem-cluster-oregon-A`. In case of insufficient 
-capacity, workload cluster `eks-cluster-us-east-1` will be considered as the target cluster.
+free capacity, workload cluster `eks-cluster-us-east-1` will be considered as the target cluster.
 
 ```yaml
     spec:

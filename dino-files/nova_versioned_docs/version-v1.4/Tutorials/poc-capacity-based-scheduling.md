@@ -7,9 +7,14 @@ description: Capacity-based Scheduling with Elotl Nova
 ## Overview
 
 Using the policy-based scheduling mechanism, Nova provides for the capability to schedule a workload based on resource availability in a workload cluster.
-This means that a single Kubernetes resource or a group of Kubernetes resources will be placed on a target cluster that has sufficient capacity to host it.
+This means that a single Kubernetes resource or a group of Kubernetes resources will be placed on a target cluster that has sufficient free capacity to host it.
 
-If no target workload cluster has sufficient capacity for the requested placement, Nova chooses a target workload cluster that is running a cluster autoscaler, which can add cluster resources as needed.  Nova currently recognizes the Kubernetes and the Luna cluster autoscalers.  Workloads that may be handled by Luna need to be labeled for Luna management.  For the simple case in which each Nova workload cluster runs at most one instance of Luna configured to use the default Luna management label, the Nova control plane supports the nova-scheduler option `--luna-management-enabled` (included by default) to automatically add the default Luna management label to incoming object pod specifications.  For all other Luna configurations (e.g., non-default Luna management label or multiple instances of Luna per cluster), the workloads should be labeled for Luna management prior to being submitted for Nova placement.
+If no target workload cluster has sufficient free capacity for the requested placement, Nova chooses a target workload cluster that is running a cluster autoscaler, which can add cluster resources as needed.  Nova currently recognizes the Kubernetes and the Luna cluster autoscalers.  Workloads that may be handled by Luna need to be labeled for Luna management.  For the simple case in which each Nova workload cluster runs at most one instance of Luna configured to use the default Luna management label, the Nova control plane supports the nova-scheduler option `--luna-management-enabled` (included by default) to automatically add the default Luna management label to incoming object pod specifications.  For all other Luna configurations (e.g., non-default Luna management label or multiple instances of Luna per cluster), the workloads should be labeled for Luna management prior to being submitted for Nova placement.
+
+Combining Nova with the Luna cluster autoscaler enables the use of
+[Thrifty-Nova](https://www.elotl.co/blog/thrifty-nova-cost-ordered-ai-workload-placement-for-multi-cluster-k8s-with-autoscaled-cloud-clusters).
+Thrifty-Nova leverages the Luna cluster autoscaler's node cost estimate feature to create a Nova placement policy that is customized to the
+workload with respect to relevant cloud resource availability and price.
 
 ### Group Scheduling Based on Resource Availability Testing Example
 
