@@ -43,7 +43,8 @@ const sidebars = {
         'Concepts/fill-and-spill-scheduling',
         'Concepts/just-in-time-workload-clusters',
         'Concepts/sky-ray',
-        'Concepts/disaster-recovery'
+        'Concepts/disaster-recovery',
+        "Concepts/gpu-workloads"
       ],
     },
     'configuration',
