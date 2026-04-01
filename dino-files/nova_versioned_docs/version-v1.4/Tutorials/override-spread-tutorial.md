@@ -141,9 +141,9 @@ kubectl --context=${K8S_CLUSTER_CONTEXT_2} wait '--for=jsonpath={.metadata.label
 
 We see that the overrides are applied correctly.
 
-> > :::note
-> > Number of replicas for Deployments, ReplicaSets, StatefulSets and paralellism for Jobs cannot be overridden using overrides. Please use `.spec.spreadConstraints.percentageSplit` instead.
-> > :::
+:::note
+Number of replicas for Deployments, ReplicaSets, StatefulSets and paralellism for Jobs cannot be overridden using overrides. Please use `.spec.spreadConstraints.percentageSplit` instead.
+:::
 
 
 

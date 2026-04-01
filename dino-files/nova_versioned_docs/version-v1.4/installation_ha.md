@@ -143,20 +143,20 @@ You can check it using following command:
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait -n ${NOVA_NAMESPACE} service/apiserver --for=jsonpath='{.status.loadBalancer.ingress[0].hostname}' --timeout=360s
 ```
 
-> > :::tip Configure domain name record for API Server service
-> > We strongly recommend configuring a domain name record or at least external static IP address for this Service.
-> > :::
+:::tip Configure domain name record for API Server service
+We strongly recommend configuring a domain name record or at least external static IP address for this Service.
+:::
 
-> > :::tip Store this manifest in a version control system (e.g. git repository)
-> > We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-> > :::
+:::tip Store this manifest in a version control system (e.g. git repository)
+We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
+:::
 
 This API Server service will be an entrypoint to the Nova Control Plane, for workload clusters, as well as human users.
 
-> > :::danger Understand the impact before deleting this Service
-> > Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
-> > You should delete it only if you don't intend to use Nova anymore.
-> > :::
+:::danger Understand the impact before deleting this Service
+Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
+You should delete it only if you don't intend to use Nova anymore.
+:::
 
 ### Generating certificates for Nova Control Plane
 
@@ -206,9 +206,9 @@ sed "s/namespace: elotl/namespace: ${NOVA_NAMESPACE}/" install/overlays/cp-ha/ku
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} apply -k install/overlays/cp-ha
 ```
 
-> > :::tip Store this manifest in a version control system (e.g. git repository)
-> > We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-> > :::
+:::tip Store this manifest in a version control system (e.g. git repository)
+We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
+:::
 
 
 It might take a while, but eventually `apiserver`, `kube-controller-manager`, `nova-scheduler` and `etcd` should get ready and available:
@@ -222,10 +222,10 @@ kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait pod --for=jsonpath='{.stat
 
 If all these conditions are met, we can proceed with Control Plane configuration.
 
-> > :::tip Troubleshooting error: timed out waiting for the condition on pods/etcd-0
-> > ETCD pods will not start if the storage provisioner is not configured for a hosting cluster (as mentioned in the ***Preparing hosting cluster*** section above).
-> > You can also take a look at [troubleshooting section for this issue](./troubleshooting.md)
-> > :::
+:::tip Troubleshooting error: timed out waiting for the condition on pods/etcd-0
+ETCD pods will not start if the storage provisioner is not configured for a hosting cluster (as mentioned in the ***Preparing hosting cluster*** section above).
+You can also take a look at [troubleshooting section for this issue](./troubleshooting.md)
+:::
 
 Note that if you would like to enable Nova JIT, you need to set the nova-scheduler deployment env variable `NOVA_IDLE_ENTER_STANDBY_ENABLE`, along with other
 env variables for JIT options as needed (`NOVA_IDLE_ENTER_STANDBY_SECS`, `NOVA_DELETE_CLUSTER_IN_STANDBY`, `NOVA_CREATE_CLUSTER_IF_NEEDED`, `NOVA_MAX_CREATED_CLUSTERS`).
@@ -287,9 +287,9 @@ export NOVA_CONTROLPLANE_CONTEXT=nova
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f install/base/crds/nova_crds.yaml
 ```
 
-> > :::tip Store this manifest in a version control system (e.g. git repository)
-> > We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-> > :::
+:::tip Store this manifest in a version control system (e.g. git repository)
+We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
+:::
 
 
 Nova Control Plane component will run a set of checks at the startup, and once they all pass, it will create `NovaControlPlaneReady` event.
@@ -370,9 +370,9 @@ Next step is creating the agent in the workload cluster context:
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} apply -k install/overlays/workload-cluster-1
 ```
 
-> > :::tip Store this manifest in a version control system (e.g. git repository)
-> > We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-> > :::
+:::tip Store this manifest in a version control system (e.g. git repository)
+We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
+:::
 
 
 Now lets check if that worked! Simply run:
@@ -414,9 +414,9 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get secret -n ${NOVA_NAMESPACE} n
 kubectl --context=${K8S_CLUSTER_CONTEXT_2} apply -k install/overlays/workload-cluster-2
 ```
 
-> > :::tip Store this manifest in a version control system (e.g. git repository)
-> > We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-> > :::
+:::tip Store this manifest in a version control system (e.g. git repository)
+We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
+:::
 
 
 ### Verify your installation
@@ -483,10 +483,10 @@ kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete -k install/overlays/cp-h
 
 ### Removing Nova API Server Service
 
-> > :::danger Understand the impact before deleting this Service
-> > Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
-> > You should delete it only if you don't intend to use Nova anymore.
-> > :::
+:::danger Understand the impact before deleting this Service
+Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
+You should delete it only if you don't intend to use Nova anymore.
+:::
 
 ```sh { name=uninstall-nova-apiserver category=uninstall-apiserver cwd=../manifests/nova }
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete -f "${PWD}/nova_certificates.yaml"

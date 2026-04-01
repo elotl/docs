@@ -68,7 +68,7 @@ In this tutorial we assume that your Nova Control Plane kubeconfig context is na
 
 **Optional**
 
-In case you have chosen to rename your Nova Control Plane context, then, in order to follow this tutorial, either replace "--context=${NOVA_CONTROLPLANE_CONTEXT}" in each command with your Nova Control Plane kube context name, or rename this context, using following command:
+In case you have chosen to rename your Nova Control Plane context, then, in order to follow this tutorial, either replace "--context=$\{NOVA_CONTROLPLANE_CONTEXT\}" in each command with your Nova Control Plane kube context name, or rename this context, using following command:
 
 ```shell { category=output }
 kubectl config rename-context [yourname] nova
