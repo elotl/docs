@@ -20,7 +20,7 @@ In this example, we will group an `nginx` Deployment and ServiceAccount onto two
 
 **Optional**
 
-In case you have chosen to rename your Nova Control Plane context, then, in order to follow this tutorial, either replace "--context=${NOVA_CONTROLPLANE_CONTEXT}" in each command with your Nova Control Plane kube context name, or rename this context, using following command:
+In case you have chosen to rename your Nova Control Plane context, then, in order to follow this tutorial, either replace "--context=$\{NOVA_CONTROLPLANE_CONTEXT\}" in each command with your Nova Control Plane kube context name, or rename this context, using following command:
 
 ```sh { category=output }
 kubectl config rename-context [yourname] nova
@@ -327,7 +327,8 @@ We will use official cert-manager manifests in version v1.11.0 with a few modifi
 * we will move Roles and RoleBindings from `kube-system` to `cert-manager` (because objects in `kube-system` namespace are skipped in Nova by default)
 * **IMPORTANT** we will bump number of replicas of `cert-manager-cainjector`, `cert-manager` and `cert-manager-webhook` from 1 to 2, because we will target 2 workload clusters (1 replica each)
 
-<details><summary>Cert manager manifests</summary>
+<details>
+<summary>Cert manager manifests</summary>
 
 ```yaml
 # Copyright 2022 The cert-manager Authors.

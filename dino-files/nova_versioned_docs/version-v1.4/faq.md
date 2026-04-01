@@ -11,7 +11,7 @@ Nova is designed to manage Kubernetes conformant workload clusters irrespective 
 
 ## Can Nova manage workload clusters across regions and across cloud providers?
 
-Yes. Your cluster fleet can include clusters from any region / cloud provider. For example, your Nova fleet could have {5 on-prem clusters, 3 EKS clusters in us-east-1, 5 GKE clusters in an EU region}.
+Yes. Your cluster fleet can include clusters from any region / cloud provider. For example, your Nova fleet could have \{5 on-prem clusters, 3 EKS clusters in us-east-1, 5 GKE clusters in an EU region\}.
 
 ## What is stored in Nova's datastore versus the workload cluster's datastore? 
 

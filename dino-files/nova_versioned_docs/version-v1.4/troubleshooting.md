@@ -152,55 +152,59 @@ When your resource(s) are matched to the SchedulePolicy, but they don't transiti
     kubectl get clusters --show-labels
     ```
 
-> > :::info To fix this
-> > Compare the output it with your SchedulePolicy's `.spec.clusterSelector`. Then, edit the cluster selector so it matches one or more clusters.
-> > :::
+:::info To fix this
+Compare the output it with your SchedulePolicy's `.spec.clusterSelector`. Then, edit the cluster selector so it matches one or more clusters.
+:::
 
 * SchedulePolicy has a clusterSelector matching cluster(s), but there is not enough free capacity on those cluster nodes to run your resource(s).
 
-> > :::info To fix this
-> > If this is a case and you were using group scheduling, please check following:
-> >
-> >     kubectl get events --namespace=<resource-namespace> >  --field-selector=involvedObject.name=<resource-name> >
-> >
-> > Your resource should have an event saying:
-> > ```
-> > added to ScheduleGroup <schedule-group-name> >  which contains objects > > with groupBy.labelKey <foo> > =<bar> >
-> > ```
-> >
-> > Then, you can get the details on this ScheduleGroup, using:
-> >
-> >     kubectl describe schedulegroup <schedule-group-name> >
-> >
-> > in the `Events` section there should be a line saying:
-> > Normal  ScheduleGroupSyncedToWorkloadCluster  8s    nova-scheduler  Multiple clusters matching policy &lt;policy-name&gt; (empty cluster selector): &lt;cluster-names&gt;; group policy &lt;schedule-group-name&gt; does not fit in any cluster;
-> > :::
+:::info To fix this
+If this is a case and you were using group scheduling, please check following:
+
+```
+kubectl get events --namespace=<resource-namespace> >  --field-selector=involvedObject.name=<resource-name> >
+```
+
+Your resource should have an event saying:
+```
+added to ScheduleGroup <schedule-group-name> >  which contains objects > > with groupBy.labelKey <foo> > =<bar> >
+```
+
+Then, you can get the details on this ScheduleGroup, using:
+
+```
+kubectl describe schedulegroup <schedule-group-name> >
+```
+
+in the `Events` section there should be a line saying:
+Normal  ScheduleGroupSyncedToWorkloadCluster  8s    nova-scheduler  Multiple clusters matching policy &lt;policy-name&gt; (empty cluster selector): &lt;cluster-names&gt;; group policy &lt;schedule-group-name&gt; does not fit in any cluster;
+:::
 
 * SchedulePolicy has a clusterSelector matching cluster(s), and there is enough free capacity, but the workloads cannot be created because their namespace does not exist in the workload cluster.
 
-> > :::info To fix this
-> > You can either create a namespace manually in the workload cluster (by running `kubectl --context=workload-cluster-context create namespace <your-namespace>` or schedule namespace object using Nova.
-> > Remember that Namespace is treated as any other resource, meaning that it needs to have labels matching desired SchedulePolicy's resourceSelector.
-> > :::
+:::info To fix this
+You can either create a namespace manually in the workload cluster (by running `kubectl --context=workload-cluster-context create namespace <your-namespace>` or schedule namespace object using Nova.
+Remember that Namespace is treated as any other resource, meaning that it needs to have labels matching desired SchedulePolicy's resourceSelector.
+:::
 
 * SchedulePolicy has a clusterSelector matching cluster(s), and there is enough free capacity, but the `nova-agent` in the cluster is having issues.
 
-> > :::info To fix this this
-> > You can grab logs from nova-agent in this cluster by running:
-> >
-> >     kubectl logs -n elotl deploy/nova-agent
-> >
-> > and contact Elotl team. info@elotl.co
-> > :::
+:::info To fix this this
+You can grab logs from nova-agent in this cluster by running:
+
+    kubectl logs -n elotl deploy/nova-agent
+
+and contact Elotl team. info@elotl.co
+:::
 
 
 Nova supports automatic re-scheduling and  it happens in these cases:
 
 * Pod(s) that was/were scheduled via Nova are Pending in the workload cluster, because there is insufficient free capacity in the cluster.
 
-> > :::note
-> > This state does not occur if you scheduled Deployment or any other pod controller via Nova.
-> > :::
+:::note
+This state does not occur if you scheduled Deployment or any other pod controller via Nova.
+:::
 
 * Deployment that was scheduled via Nova has the following condition:
 
@@ -217,9 +221,11 @@ Nova supports automatic re-scheduling and  it happens in these cases:
 * If you defined your SchedulePolicy with `groupBy` settings, Nova will schedule entire ScheduleGroup at once. If one of the deployments in this group has either of the preceding conditions, Nova reschedules the whole ScheduleGroup.
 In this case, Nova sends the following kubernetes Event for ScheduleGroup:
 
-    kubectl describe schedulegroup <my-group-name>
-    ...
-    Events:
-    Type     Reason                                Age   From            Message
-    ----     ------                                ----  ----            -------
-    Warning  ReschedulingTriggered                 3s    nova-agent      deployment default/nginx-group-5 does not have minimum replicas available
+```
+kubectl describe schedulegroup <my-group-name>
+...
+Events:
+Type     Reason                                Age   From            Message
+----     ------                                ----  ----            -------
+Warning  ReschedulingTriggered                 3s    nova-agent      deployment default/nginx-group-5 does not have minimum replicas available
+```

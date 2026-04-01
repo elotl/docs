@@ -294,7 +294,7 @@ export NOVA_WORKLOAD_CLUSTER_1=wlc-1
 export NOVA_WORKLOAD_CLUSTER_2=wlc-2
 ```
 
-Let's create the namespace first.  Skip this step if ${NOVA_NAMESPACE} has already been created in the workload cluster,
+Let's create the namespace first.  Skip this step if $\{NOVA_NAMESPACE\} has already been created in the workload cluster,
 as is the case if the workload cluster is hosting the Nova Control Plane.
 ```bash
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} create namespace ${NOVA_NAMESPACE}
@@ -483,8 +483,8 @@ You can now run workloads on your workload clusters by following the various tut
  kubectl nova uninstall agent --context=${K8S_CLUSTER_CONTEXT_1} ${NOVA_WORKLOAD_CLUSTER_1}
 ```
 
-Note that `kubectl nova uninstall agent` does not delete the ${NOVA_NAMESPACE} from the workload cluster.
-Feel free to manually delete the ${NOVA_NAMESPACE} from the workload cluster, unless that cluster is hosting the Nova Control Plane.
+Note that `kubectl nova uninstall agent` does not delete the $\{NOVA_NAMESPACE\} from the workload cluster.
+Feel free to manually delete the $\{NOVA_NAMESPACE\} from the workload cluster, unless that cluster is hosting the Nova Control Plane.
 
 ## Uninstall Nova Control Plane
 To uninstall Nova Control Plane components, run:
@@ -502,6 +502,6 @@ When removing the control plane we leave the `nova-scheduling-exclusions` Config
 kubectl delete configmap nova-scheduling-exclusions -n ${NOVA_NAMESPACE} --context=${K8S_HOSTING_CLUSTER_CONTEXT}
 ```
 
-<!-- --- -->
+{/* --- */}
 [etcd]: https://etcd.io/ "etcd"
-<!-- --- -->
+{/* --- */}
