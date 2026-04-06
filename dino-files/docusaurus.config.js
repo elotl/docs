@@ -87,11 +87,13 @@ const config = {
       }
     ],
     [
-      require.resolve("@cmfcmf/docusaurus-search-local"),
+      require.resolve("@easyops-cn/docusaurus-search-local"),
       {
+        hashed: true,
         indexBlog: false,
-        includeParentCategoriesInPageTitle: true,
-        indexDocSidebarParentCategories: 3,
+        docsPluginIdForPreferredVersion: "default",
+        searchContextByPaths: ["luna", "nova"],
+        useAllContextsWithNoSearchContext: true,
       },
     ],
   ],
