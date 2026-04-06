@@ -91,6 +91,7 @@ const config = {
       {
         hashed: true,
         indexBlog: false,
+        docsRouteBasePath: ["/", "luna", "nova"],
         docsPluginIdForPreferredVersion: "default",
         searchContextByPaths: ["luna", "nova"],
         useAllContextsWithNoSearchContext: true,
