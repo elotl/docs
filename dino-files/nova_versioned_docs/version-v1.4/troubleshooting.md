@@ -161,19 +161,19 @@ Compare the output it with your SchedulePolicy's `.spec.clusterSelector`. Then, 
 :::info To fix this
 If this is a case and you were using group scheduling, please check following:
 
-```
-kubectl get events --namespace=<resource-namespace> >  --field-selector=involvedObject.name=<resource-name> >
+```bash
+kubectl get events --namespace=<resource-namespace> --field-selector=involvedObject.name=<resource-name>
 ```
 
 Your resource should have an event saying:
 ```
-added to ScheduleGroup <schedule-group-name> >  which contains objects > > with groupBy.labelKey <foo> > =<bar> >
+added to ScheduleGroup <schedule-group-name> which contains objects with groupBy.labelKey <foo>=<bar>
 ```
 
 Then, you can get the details on this ScheduleGroup, using:
 
-```
-kubectl describe schedulegroup <schedule-group-name> >
+```bash
+kubectl describe schedulegroup <schedule-group-name>
 ```
 
 in the `Events` section there should be a line saying:
@@ -192,7 +192,9 @@ Remember that Namespace is treated as any other resource, meaning that it needs 
 :::info To fix this this
 You can grab logs from nova-agent in this cluster by running:
 
-    kubectl logs -n elotl deploy/nova-agent
+```bash
+kubectl logs -n elotl deploy/nova-agent
+```
 
 and contact Elotl team. info@elotl.co
 :::
@@ -221,7 +223,7 @@ This state does not occur if you scheduled Deployment or any other pod controlle
 * If you defined your SchedulePolicy with `groupBy` settings, Nova will schedule entire ScheduleGroup at once. If one of the deployments in this group has either of the preceding conditions, Nova reschedules the whole ScheduleGroup.
 In this case, Nova sends the following kubernetes Event for ScheduleGroup:
 
-```
+```bash
 kubectl describe schedulegroup <my-group-name>
 ...
 Events:
