@@ -85,8 +85,9 @@
         "type": "category",
         "label": "Appendix",
         "items": [
-          "appendix",
-          "scalability"
+          "Appendix/api-resources",
+          "Appendix/eks-storage",
+          "Appendix/scalability"
         ]
       },
       "faq",

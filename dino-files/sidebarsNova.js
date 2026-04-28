@@ -103,10 +103,11 @@ const sidebars = {
     {
       type: 'category',
       label: 'Appendix',
-      items: [
-        'appendix',
-        'scalability'
-      ],
+      "items": [
+        "Appendix/api-resources",
+        "Appendix/eks-storage",
+        "Appendix/scalability"
+      ]
     },
     'faq',
     'troubleshooting',
