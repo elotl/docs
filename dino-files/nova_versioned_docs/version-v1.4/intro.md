@@ -20,35 +20,6 @@ The diagram below illustrates Nova in action.
 
 ![Luna In Action](assets/nova_in_action.png)
 
-## Scalability & Performance
-
-To demonstrate Nova's efficiency, we performed stress tests measuring the **Nova Control Plane** (API Server, etcd, Scheduler) across varying fleet sizes.
-
-### Test Environment
-* **Infrastructure:** 2-node management cluster.
-* **Workload Clusters:** Simulated using `vclusters` on a dedicated worker node.
-* **Workload:** [Retail Store Application](https://github.com/selvik/retail-store) (Microservices) distributed via Nova **Spread Policy**.
-* **Measurement**: resource consumption was measured using `kubectl top pod -n elotl --sum=true` command in the hosting cluster.
-
-### Scenario 1: Idle Fleet Connectivity
-This test measures the resource footprint of the Nova Control Plane while maintaining connections to idle workload clusters.
-
-| Active Clusters | CPU Usage | Memory Usage |
-| :--- | :--- | :--- |
-| **10** | `81m` | `358Mi` |
-| **100** | `120m` | `386Mi` |
-| **500** | **`118m`** | **`432Mi`** |
-
-### Scenario 2: Active Workload Orchestration
-This test evaluates Nova's performance while actively managing an application across the fleet. We used a Spread Policy to deploy the Retail Store Application to every cluster.
-
-| Active Clusters | CPU Usage | Memory Usage |
-| :--- | :--- | :--- |
-| **10** | `71m` | `486Mi` |
-| **20** | `134m` | `588Mi` |
-| **100** | `557m` | `1100Mi` |
-| **200** | **`1516m`** | **`1689Mi`** |
-
 ## Supported api-resources
 
 Nova supports the following standard kubernetes objects as well as CRDs:
