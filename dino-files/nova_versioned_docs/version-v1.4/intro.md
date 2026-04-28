@@ -20,35 +20,6 @@ The diagram below illustrates Nova in action.
 
 ![Luna In Action](assets/nova_in_action.png)
 
-## Supported api-resources
-
-Nova supports the following standard kubernetes objects as well as CRDs:
-
-* configmaps
-* namespaces
-* persistentvolumeclaims
-* pods
-* secrets
-* serviceaccounts
-* services
-* daemonsets
-* deployments
-* replicasets
-* statefulsets
-* horizontalpodautoscalers
-* cronjobs
-* jobs
-* ingressclasses
-* ingresses
-* networkpolicies
-* clusterrolebindings
-* clusterroles
-* rolebindings
-* roles
-* mutatingwebhookconfigurations
-* validatingwebhookconfigurations
-* priorityclasses
-
 ## Agent and control plane communication
 
 Nova agents running in workload clusters communicate with the Nova control plane only through the K8s API server.
