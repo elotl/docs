@@ -100,7 +100,14 @@ const sidebars = {
         'KubectlNovaReference/kubectl-nova_uninstall_control-plane'
       ],
     },
-    'appendix',
+    {
+      type: 'category',
+      label: 'Appendix',
+      items: [
+        'appendix',
+        'scalability'
+      ],
+    },
     'faq',
     'troubleshooting',
     'comingsoon'
