@@ -9,6 +9,10 @@ const config = {
   title: 'Elotl Documentation',
   tagline: 'Kubernetes node management simplified',
   favicon: 'img/favicon.ico',
+  themes: ['@docusaurus/theme-mermaid'],
+  markdown: {
+    mermaid: true,
+  },
 
   // Set the production url of your site here
   url: 'https://docs.elotl.co',
