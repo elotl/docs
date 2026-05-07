@@ -28,10 +28,9 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f nova/install/base/crds/n
 
 ## Upgrade Nova agent in the workload cluster
 1. Download the tarball for the latest version and unpack it.
-2. Make sure there is `nova/install/` directory there.
-3. Modify the cluster name in the `nova/install/overlays/workload-cluster-1/nova_agent.yaml` if needed.
-4. You can review the changes by running `kubectl --context=${K8S_CLUSTER_CONTEXT_1} kustomize nova/install/overlays/workload-cluster-1` (it will output generated manifests) 
-5. To upgrade your Nova agent in the workload cluster, apply the workload cluster overlay in the correct kube context:
+2. To upgrade your Nova agent, run helm upgrade with the release name (e.g. `wlc-1`):
 ```sh
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} apply -k nova/install/overlays/workload-cluster-1
+helm upgrade wlc-1 charts/agent \
+  --namespace ${NOVA_NAMESPACE} \
+  --set clusterName=kind-workload-1
 ```

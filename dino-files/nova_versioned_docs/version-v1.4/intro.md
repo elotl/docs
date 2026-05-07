@@ -3,30 +3,73 @@ title: Introduction
 sidebar_position: 1
 description: 'Introduction to Elotl Nova: a Federated Orchestrator'
 ---
-# Nova: a Federated Orchestrator
+# Nova: A Federated Orchestrator
 
-Nova is a multi-cluster Kubernetes control plane that orchestrates workloads across multiple Kubernetes clusters.
-With Nova, workload clusters become opaque compute commodities to consumers of Kubernetes infrastructure.
+Kubernetes makes it easy to run workloads in a single cluster, but operating across multiple clusters, regions, and cloud providers introduces complexity in placement, cost optimization, and resource availability.
 
-## Architecture
+Nova is a policy-driven multi-cluster control plane that allows you to treat a fleet of Kubernetes clusters as a single logical compute fabric, automatically placing workloads on workload clusters based on user-defined policies.
 
-A typical deployment of Nova consists of one Nova control plane and multiple workload clusters. Nova agents are deployed
-to workload clusters to communicate with the Nova control plane. The core Nova control plane has a Kubernetes API server, etcd,
-and a few other Nova components (scheduler/rescheduler, controllers, etc). The overall architecture is shown in the following graphic.
+## Core Concepts
+
+- **Control Plane**: Central API that evaluates policies and coordinates placement decisions  
+- **Workload Clusters**: Kubernetes clusters where workloads are ultimately deployed  
+- **SchedulePolicy**: Defines how and where workloads should be placed across clusters  
+- **ScheduleGroup**: Groups related resources to ensure they are co-located
+
+## How Nova Works
+
+1. Connect workload clusters to the Nova control plane  
+2. Define a SchedulePolicy describing where workloads should run  
+3. Apply standard Kubernetes manifests to the Nova control plane  
+4. Nova selects the most appropriate cluster and deploys the workload  
+
+These steps use standard Kubernetes APIs, allowing existing manifests to be applied without modification.
+
+![Nova in Action](assets/nova_in_action.png)
+
+In this example:
+
+- A workload is submitted  
+- Nova evaluates available clusters  
+- The workload is placed on the most appropriate cluster  
+- Related components can be grouped and co-located  
+
+This allows users to treat multiple clusters as a single logical compute pool.
+
+Nova supports placing workloads composed of commonly used Kubernetes resource types, including core primitives such as Deployments, StatefulSets, Services, Jobs, and their associated resources.
+
+A full list of supported resource types is available in the [Supported API Resources](../Appendix/api-resources/).
+
+Workloads that rely on unsupported or highly specialized resource types may not be fully managed or placed by Nova.
+
+## Core Components
+
+Nova consists of a central control plane and agents that run in each workload cluster.
+
+The diagram below shows the primary Nova components and how they communicate.
 
 ![Nova Architecture](assets/nova_diagram_new.png)
 
-The diagram below illustrates Nova in action.
+At a high level:
 
-![Luna In Action](assets/nova_in_action.png)
+- The **Nova Control Plane** stores configuration, evaluates policies, and coordinates placement decisions  
+- The **Nova Agent** runs in each workload cluster and communicates with the control plane  
+- **Workload clusters** are the Kubernetes clusters where Nova-managed workloads are deployed  
 
-## Agent and control plane communication
+This architecture enables centralized decision-making while allowing workloads to be deployed natively within each cluster.
 
-Nova agents running in workload clusters communicate with the Nova control plane only through the K8s API server.
-Nova agents don't interact with any other components in the Nova control plane, including the Nova scheduler or any other controllers.
+## Agent and Control Plane Communication
 
-### How does authentication work between Nova agents and K8s API server?
+Nova agents running in workload clusters communicate with the Nova control plane exclusively through the Kubernetes API server.
 
-Nova agents use the [standard RBAC authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) to communicate with the K8s API server.
-Each agent has a certificate/key pair signed by the Kubernetes root CA.
-Currently, the agents have a `cluster-admin` ClusterRole with `system:masters` ClusterRoleBinding.
+Agents do not communicate directly with internal control plane components such as the scheduler or other controllers.
+
+This design ensures that all interactions use standard Kubernetes mechanisms, simplifying networking, security, and integration with existing cluster configurations.
+
+### Authentication
+
+Nova agents authenticate to the Kubernetes API server using standard Kubernetes authentication and authorization mechanisms.
+
+Each agent runs with a ServiceAccount and is authorized via Kubernetes RBAC.
+
+By default, agents are granted elevated permissions (cluster-admin via system:masters) to allow full management of Nova resources within the cluster.

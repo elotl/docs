@@ -269,22 +269,36 @@ or `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`).  And if you are
 for the version of Nova you are using.  You can set the needed env variables by modifying the `nova-scheduler` deployment in `install/base/control-plane/nova_cp.yaml`
 prior to its installation or by kubectl-editing the `nova-scheduler` deployment after its installation.  Nova JIT places idle workload clusters into standby.
 An idle workload cluster is one on which no Nova-scheduled object that consumes resources is running, or all such running objects belong to a namespace in the list
-specified in the environment variable NOVA_NAMESPACES_EXCLUDE_ACTIVE during nova agent installation.  You can set this env variable by modifying the
-`nova-agent` deployment in `install/base/agent/nova_agent.yaml` prior to agent installation.
+specified in the environment variable NOVA_NAMESPACES_EXCLUDE_ACTIVE during nova agent installation.  You can set this env variable using the `--set namespacesExcludeActive=` flag when installing the Nova agent Helm chart.
 
 ### Get Nova KubeConfig
 
 To get Nova kubeconfig, we need to be sure that Nova API Server Endpoint is responding. Nova Control Plane will create a "NovaAPIServerEndpointReady" event once it's ready.
 
-```sh { name=wait-for-nova-endpoint-ready category=install waitAfter=30s }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait -n ${NOVA_NAMESPACE} '--for=jsonpath={.reason}'=NovaAPIServerEndpointReady event/NovaAPIServerEndpointReady --timeout=180s
+```sh { name=wait-for-nova-scheduler-ready category=install waitAfter=30s }
+kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+	-n ${NOVA_NAMESPACE} \
+	wait \
+	--for=create \
+	event/NovaAPIServerEndpointReady \
+	--timeout=3m
+kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+	-n ${NOVA_NAMESPACE} \
+	wait \
+	'--for=jsonpath={.reason}'=NovaAPIServerEndpointReady \
+	event/NovaAPIServerEndpointReady \
+	--timeout=3m
 ```
 
 We will use NovaCLI as kubectl plugin to generate kubeconfig.
 
 ```sh { name=get-nova-kubeconfig category=install cwd=../manifests/nova category=install }
 kubectl nova --context=${K8S_HOSTING_CLUSTER_CONTEXT} get kubeconfig -n ${NOVA_NAMESPACE} > "${PWD}/nova_kubeconfig.yaml"
-cat "${PWD}/nova_kubeconfig.yaml"
+export KUBECONFIG="${PWD}/nova_kubeconfig.yaml:$KUBECONFIG"
+kubectl config get-contexts
+# The `nova` context points to the Nova's internal control plane
+export NOVA_CONTROLPLANE_CONTEXT=nova
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get all -A
 ```
 
 you can examine the contents of the file. It should look similar to:
@@ -316,9 +330,6 @@ users:
 Once we can talk to the Nova API Server, we can install Nova CRDs. These are needed for proper Nova functioning.  Note that the following assumes the KUBECONFIG environment variable is currently set to the path to your kubectl config path (e.g., ~/.kube/config); if unset, please set KUBECONFIG accordingly before running these commands.
 
 ```sh { name=install-crds cwd=../manifests/nova category=install category=install waitAfter=30s }
-export KUBECONFIG=$KUBECONFIG:${PWD}/nova_kubeconfig.yaml
-kubectl config get-contexts
-export NOVA_CONTROLPLANE_CONTEXT=nova
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f install/base/crds/nova_crds.yaml
 ```
 
@@ -384,29 +395,23 @@ as is the case if the workload cluster is hosting the Nova Control Plane.
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} create namespace ${NOVA_NAMESPACE}
 ```
 
-and copy init-kubeconfig from Nova Control Plane to workload cluster:
+and copy init-kubeconfig from Nova Control Plane to workload cluster. This will be used by the Helm chart to create the kubeconfig secret:
 
 ```sh { name=install-init-secret-wlc-1 category=install }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get secret -n ${NOVA_NAMESPACE} nova-cluster-init-kubeconfig -o yaml | kubectl --context=${K8S_CLUSTER_CONTEXT_1} apply -f -
 ```
 
-To connect a workload cluster to Nova, we will use `kubectl` apply with the kustomize overlay.
-By default, we ship an overlay for two workload clusters, named `wlc-1` and `wlc-2`, respectively in `install/overlays/`.
-To name your workload cluster differently, you can modify the contents of the `install/overlays/workload-cluster-1/nova_agent.yaml` or `install/overlays/workload-cluster-2/nova_agent.yaml` (or copy the entire directory and rename it).
-In `nova_agent.yaml`, you need to change the line `--cluster-name=wlc-2` and replace `wlc-2`/`wlc-1` with your desired workload cluster name.
+To connect a workload cluster to Nova, we will use the Nova agent Helm chart.
+The Helm chart is located in `charts/agent/` and handles creating the required Secret for the agent to connect to the Nova Control Plane.
 
-Note that if you are installing the Nova agent onto the same cluster that is hosting the Nova Control plane,
-the dockerconfigjson secret that is installed via `nova_agent.yaml` will already be present in the cluster.
-
-Open `install/base/agent/kustomization.yaml` in text editor and set `namespace: ` to the namespace you chose and exported as `$NOVA_NAMESPACE`.
-You can also do it using `sed`:
-```sh { name=modify-namespace-cp cwd=../manifests/nova category=install category=install }
-sed "s/namespace: elotl/namespace: ${NOVA_NAMESPACE}/" install/base/agent/kustomization.yaml > temp_file && mv temp_file install/base/agent/kustomization.yaml
-```
-
-Next step is creating the agent in the workload cluster context:
-```sh { name=install-wlc-1 category=install cwd=../manifests/nova }
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} apply -k install/overlays/workload-cluster-1
+Install the Nova agent using helm:
+```sh { name=install-wlc-1 category=install cwd=../ }
+helm install wlc-1 charts/agent \
+  --kube-context=${K8S_CLUSTER_CONTEXT_1} \
+  --namespace ${NOVA_NAMESPACE} \
+  --create-namespace \
+  --set controlPlaneKubeconfig.create=false \
+  --set clusterName=kind-workload-1
 ```
 
 :::tip Store this manifest in a version control system (e.g. git repository)
@@ -449,8 +454,13 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get secret -n ${NOVA_NAMESPACE} n
 ```
 
 
-```sh { name=install-wlc-2 category=install cwd=../manifests/nova waitAfter=40s }
-kubectl --context=${K8S_CLUSTER_CONTEXT_2} apply -k install/overlays/workload-cluster-2
+```sh { name=install-wlc-2 category=install cwd=../ waitAfter=60s }
+helm install wlc-2 charts/agent \
+  --kube-context=${K8S_CLUSTER_CONTEXT_2} \
+  --namespace ${NOVA_NAMESPACE} \
+  --create-namespace \
+  --set controlPlaneKubeconfig.create=false \
+  --set clusterName=kind-workload-2
 ```
 
 :::tip Store this manifest in a version control system (e.g. git repository)
@@ -462,7 +472,11 @@ We strongly recommend storing applied manifest in version control, as it will ma
 You can use `novactl` status subcommand to examine the state of the Nova Control Plane:
 
 ```sh { name=verify-install category=install }
-kubectl nova --context=${NOVA_CONTROLPLANE_CONTEXT} --hosting-cluster-context=${K8S_HOSTING_CLUSTER_CONTEXT} --hosting-cluster-nova-namespace=${NOVA_NAMESPACE} status
+kubectl nova \
+	--context=${NOVA_CONTROLPLANE_CONTEXT} \
+	--hosting-cluster-context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+	--hosting-cluster-nova-namespace=${NOVA_NAMESPACE} \
+	status
 ```
 
 ```sh { category=output }
@@ -494,16 +508,16 @@ Uninstalling the Nova agent from the workload cluster is as simple as deleting t
 Note: If the workload cluster being removed is also hosting the Nova Control Plane,
 please skip deleting the dockerconfigjson secret and the $\{NOVA_NAMESPACE\} from the workload cluster.
 
-```sh { name=uninstall-wlc-1 category=uninstall-agents cwd=../manifests/nova }
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} delete -k install/overlays/workload-cluster-1
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} delete secret -n ${NOVA_NAMESPACE} nova-cluster-init-kubeconfig
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} delete ns ${NOVA_NAMESPACE}
+```sh { name=uninstall-wlc-1 category=uninstall-agents cwd=../ }
+helm uninstall wlc-1 \
+    --kube-context=${K8S_CLUSTER_CONTEXT_1} \
+    -n ${NOVA_NAMESPACE}
 ```
 
-```sh { name=uninstall-wlc-2 category=uninstall-agents cwd=../manifests/nova }
-kubectl --context=${K8S_CLUSTER_CONTEXT_2} delete -k install/overlays/workload-cluster-2
-kubectl --context=${K8S_CLUSTER_CONTEXT_2} delete secret -n ${NOVA_NAMESPACE} nova-cluster-init-kubeconfig
-kubectl --context=${K8S_CLUSTER_CONTEXT_2} delete ns ${NOVA_NAMESPACE}
+```sh { name=uninstall-wlc-2 category=uninstall-agents cwd=../ }
+helm uninstall wlc-2 \
+    --kube-context=${K8S_CLUSTER_CONTEXT_2} \
+    -n ${NOVA_NAMESPACE}
 ```
 
 If you want to remove the associated clusters from the Nova Control Plane, run the following, with workload-cluster-1 and workload-cluster-2 set to the names of your workload clusters:
