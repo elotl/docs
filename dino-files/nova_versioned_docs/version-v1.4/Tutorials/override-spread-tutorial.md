@@ -132,11 +132,29 @@ We expect to see the `istio-system` namespace in both workload clusters:
 
 In the commands below, we check these values with `kubectl`.
 ```sh { name=check-namespace-labels-in-workload-1 category=step-1 }
-kubectl --context=${K8S_CLUSTER_CONTEXT_1} wait '--for=jsonpath={.metadata.labels.topology\.istio\.io/network}'=west-network  namespace istio-system --timeout=90s
+kubectl --context=${K8S_CLUSTER_CONTEXT_1} \
+    wait \
+    namespace istio-system \
+    --for=create \
+    --timeout=2m
+kubectl --context=${K8S_CLUSTER_CONTEXT_1} \
+    wait \
+    namespace istio-system \
+    '--for=jsonpath={.metadata.labels.topology\.istio\.io/network}'=west-network \
+    --timeout=2m
 ```
 
 ```sh { name=check-namespace-labels-in-workload-2 category=step-1 }
-kubectl --context=${K8S_CLUSTER_CONTEXT_2} wait '--for=jsonpath={.metadata.labels.topology\.istio\.io/network}'=central-network  namespace istio-system --timeout=90s
+kubectl --context=${K8S_CLUSTER_CONTEXT_2} \
+    wait \
+    namespace istio-system \
+    --for=create \
+    --timeout=2m
+kubectl --context=${K8S_CLUSTER_CONTEXT_2} \
+    wait \
+    namespace istio-system \
+    '--for=jsonpath={.metadata.labels.topology\.istio\.io/network}'=central-network \
+    --timeout=2m
 ```
 
 We see that the overrides are applied correctly.

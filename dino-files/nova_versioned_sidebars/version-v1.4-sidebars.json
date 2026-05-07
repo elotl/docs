@@ -22,12 +22,31 @@
           "Concepts/group-scheduling",
           "Concepts/spread-scheduling",
           "Concepts/fill-and-spill-scheduling",
-          "Concepts/just-in-time-workload-clusters",
-          "Concepts/sky-ray",
-          "Concepts/disaster-recovery",
-          "Concepts/gpu-workloads"
+            {
+           "type": "category",
+           "label": "Placement Lifecycle",
+           "items": [
+             "Concepts/placement-lifecycle/just-in-time-workload-clusters"
+            ]
+          }
         ]
       },
+      {
+        "type": "category",
+        "label": "Advanced Use Cases",
+        "items": [
+          "advanced-use-cases/gpu-workload-placement",
+          "advanced-use-cases/skyray-ray-scheduling",
+        {
+        "type": "category",
+        "label": "Disaster Recovery and Failover",
+        "items": [
+          "advanced-use-cases/disaster-recovery-and-failover/index",
+          "advanced-use-cases/disaster-recovery-and-failover/recovery-framework"
+         ]
+       }
+     ]
+   },
       "configuration",
       {
         "type": "category",
