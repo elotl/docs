@@ -16,17 +16,17 @@
         "type": "category",
         "label": "Concepts",
         "items": [
-          "concepts/workload-scheduling-and-migration",
-          "concepts/policy-based-scheduling",
-          "concepts/nova-specific-labels-and-annotations",
-          "concepts/group-scheduling",
-          "concepts/spread-scheduling",
-          "concepts/fill-and-spill-scheduling",
+          "Concepts/workload-scheduling-and-migration",
+          "Concepts/policy-based-scheduling",
+          "Concepts/nova-specific-labels-and-annotations",
+          "Concepts/group-scheduling",
+          "Concepts/spread-scheduling",
+          "Concepts/fill-and-spill-scheduling",
             {
            "type": "category",
            "label": "Placement Lifecycle",
            "items": [
-             "concepts/placement-lifecycle/just-in-time-workload-clusters"
+             "Concepts/placement-lifecycle/just-in-time-workload-clusters"
             ]
           }
         ]
