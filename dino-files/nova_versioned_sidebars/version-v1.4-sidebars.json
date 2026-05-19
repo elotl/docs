@@ -16,17 +16,37 @@
         "type": "category",
         "label": "Concepts",
         "items": [
-          "Concepts/workload-scheduling-and-migration",
-          "Concepts/policy-based-scheduling",
-          "Concepts/nova-specific-labels-and-annotations",
-          "Concepts/group-scheduling",
-          "Concepts/spread-scheduling",
-          "Concepts/fill-and-spill-scheduling",
-            {
-           "type": "category",
-           "label": "Placement Lifecycle",
-           "items": [
-             "Concepts/placement-lifecycle/just-in-time-workload-clusters"
+          {
+            "type": "category",
+            "label": "Scheduling Overview",
+            "items": [
+              "Concepts/scheduling-overview/workload-scheduling",
+              "Concepts/scheduling-overview/annotation-based-scheduling",
+              "Concepts/scheduling-overview/policy-based-scheduling"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Placement Behavior",
+            "items": [
+              "Concepts/placement-behavior/grouping-and-co-location",
+              "Concepts/placement-behavior/spread-scheduling",
+              "Concepts/placement-behavior/fill-and-spill-scheduling"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Placement Lifecycle",
+            "items": [
+              "Concepts/placement-lifecycle/workload-movement",
+              "Concepts/placement-lifecycle/just-in-time-workload-clusters"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "System Metadata",
+            "items": [
+              "Concepts/system-metadata/labels-and-annotations"
             ]
           }
         ]
@@ -37,16 +57,16 @@
         "items": [
           "advanced-use-cases/gpu-workload-placement",
           "advanced-use-cases/skyray-ray-scheduling",
-        {
-        "type": "category",
-        "label": "Disaster Recovery and Failover",
-        "items": [
-          "advanced-use-cases/disaster-recovery-and-failover/index",
-          "advanced-use-cases/disaster-recovery-and-failover/recovery-framework"
-         ]
-       }
-     ]
-   },
+          {
+            "type": "category",
+            "label": "Disaster Recovery and Failover",
+            "items": [
+              "advanced-use-cases/disaster-recovery-and-failover/index",
+              "advanced-use-cases/disaster-recovery-and-failover/recovery-framework"
+            ]
+          }
+        ]
+      },
       "configuration",
       {
         "type": "category",
