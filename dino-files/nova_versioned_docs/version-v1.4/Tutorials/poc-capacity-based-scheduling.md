@@ -121,7 +121,7 @@ demo-policy   4s
 ```shell { category=input cwd=../../try-nova-public-dir name=create-blue-app }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f examples/sample-group-scheduling/blue-app.yaml -n nginx-group-demo
 ```
-```shell { category=input cwd=../../try-nova-public-dir name=create-green-app waitAfter=45s }
+```shell { category=input cwd=../../try-nova-public-dir name=create-green-app }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f examples/sample-group-scheduling/green-app.yaml -n nginx-group-demo
 ```
 
@@ -203,7 +203,7 @@ cluster_name=$(kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get deployment -n 
 
 9. Now let's increase the replica count of the `green-nginx-deployment` in the Nova control plane:
 
-```shell { category=input name=scale-green-deployment waitAfter=15s }
+```shell { category=input name=scale-green-deployment }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} scale deploy/green-nginx-deployment --replicas=3 -n nginx-group-demo
 ```
 
@@ -262,7 +262,7 @@ green-nginx-deployment   3/3     3            3           24m
 ## Undeploy workloads
 
 To remove all objects created for this demo, remove `nginx-group-demo` namespace:
-```shell { category=cleanup name=delete-namespace waitAfter=25s }
+```shell { category=cleanup name=delete-namespace }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete ns nginx-group-demo
 ```
 

@@ -6,18 +6,17 @@ description: 'Upcoming Features in Nova'
 
 This section lists some of the new features that will be coming soon to Nova.
 
-## Adding DRA support to Nova Capacity-based Scheduling
+## Nova installation via Helm charts
 
-Dynamic Resource Allocation (DRA) is a Kubernetes feature for flexibly requesting, configuring, and sharing specialized devices like GPUs.
-DRA is GA and is on by default in K8s 1.34.  NVIDIA has a DRA Driver for GPUs that works with its GPU Operator.
+We are adding the option of installing Nova via Helm, which is standard in many organizations.
 
-Nova currently supports capacity-based placement for GPUs via resource limit specification, e.g., nvidia.com/gpu and amd.com/gpu, and Nova
-respects nodeSelector constaints which can be used to specify node characteristics. Nova also supports simple and mixed mode NVIDIA MIG.
-Adding DRA support to Nova capacity-based scheduling will provide a powerful new option for expressing workload GPU resource requirements.
+## Interoperation with the RunAI scheduler
 
-## Interoperation with Kueue
+We are investigating how Nova can interoperate with the RunAI scheduler, to add multi-cluster available-resources policies to RunAI.
 
-We are investigating how Nova can interoperate with Kueue, particularly in the area of available resources policy.
+## Nova continual scaling improvements
+
+We are actively measuring Nova scaling and addressing any observed issues.
 
 ## Sound interesting? 
 

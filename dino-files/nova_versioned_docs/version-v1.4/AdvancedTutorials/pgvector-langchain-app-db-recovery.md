@@ -298,7 +298,7 @@ server db2 172.18.255.240:5432 check
 
 # Cleanup
 
-```sh { name=delete-received-alert cwd=../../try-nova-public-dir category=step-1 waitAfter=15s}
+```sh { name=delete-received-alert cwd=../../try-nova-public-dir category=step-1}
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/pgvector-disaster-recovery/received-alert.yaml
 ```
 

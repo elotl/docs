@@ -122,7 +122,7 @@ envsubst < "examples/sample-spread-scheduling/policy-override.yaml" > "./policy-
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f ./policy-override.yaml
 ```
 
-```sh { name=create-namespace cwd=../../try-nova-public-dir category=step-1 waitAfter=30s }
+```sh { name=create-namespace cwd=../../try-nova-public-dir category=step-1 }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f examples/sample-spread-scheduling/namespace-override.yaml
 ```
 
@@ -167,7 +167,7 @@ Number of replicas for Deployments, ReplicaSets, StatefulSets and paralellism fo
 
 ## Cleanup
 To delete all resources created in this tutorial, delete the namespace in the Nova Control Plane:
-```sh { name=delete-namespace cwd=../../try-nova-public-dir category=step-1 waitAfter=15s }
+```sh { name=delete-namespace cwd=../../try-nova-public-dir category=step-1 }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/sample-spread-scheduling/namespace-override.yaml
 ```
 and then delete the Schedule Policy:

@@ -255,12 +255,23 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f examples/argo-rollouts/
 
 Finally, we can create the Rollout spec and wait until it reached 10 available replicas:
 
-```sh { name=create-rollout cwd=../../try-nova-public-dir waitAfter=15s  category=step-1 }
+```sh { name=create-rollout cwd=../../try-nova-public-dir category=step-1 }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f examples/argo-rollouts/rollout_prod_canary.yaml
 ```
 
 ```sh { name=wait-for-replicaset-reaching-10-available-replicas category=step-1 }
-kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} wait '--for=jsonpath={.status.availableReplicas}'=10 replicaset -l app=rollouts-demo --timeout=180s
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} \
+  wait \
+  --for=create \
+  replicaset \
+  -l app=rollouts-demo \
+  --timeout=2m
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} \
+    wait \
+    '--for=jsonpath={.status.availableReplicas}=10' \
+    replicaset \
+    -l app=rollouts-demo \
+    --timeout=3m
 ```
 
 We can now verify if each workload cluster runs 5 replicas:
@@ -506,7 +517,7 @@ rollout-demo-5669659bb5-xqjc8                                 1/1     Running   
 
 Let's first delete Rollout, Services, AnalysisTemplate and Deployment created for this tutorial:
 
-```sh { name=cleanup-rollout-resources category=cleanup cwd=../../try-nova-public-dir waitAfter=20s }
+```sh { name=cleanup-rollout-resources category=cleanup cwd=../../try-nova-public-dir }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/argo-rollouts/rollout_prod_canary.yaml
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/argo-rollouts/services-canary.yaml
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/argo-rollouts/analysis_template.yaml

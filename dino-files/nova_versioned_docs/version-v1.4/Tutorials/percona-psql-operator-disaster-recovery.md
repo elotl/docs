@@ -251,7 +251,7 @@ spec:
 ### Recovery
 
 The Recovery Plan will read the host of the standby cluster, so we need to make sure it was assigned, before proceeding
-```sh { name=is-host-set-for-pgcluster2 cwd=../../try-nova-public-dir category=step-1 waitAfter=10s }
+```sh { name=is-host-set-for-pgcluster2 cwd=../../try-nova-public-dir category=step-1 }
 kubectl wait perconapgclusters/cluster2 -n psql-operator --context=${NOVA_CONTROLPLANE_CONTEXT} '--for=jsonpath={.status.host}' --timeout=180s
 kubectl --context=${K8S_CLUSTER_CONTEXT_1} wait -n psql-operator perconapgcluster cluster1 --for=jsonpath='{.status.pgbouncer.ready}'=3 --timeout=180s
 ```
@@ -300,7 +300,7 @@ server db2 172.18.255.240:5432 check
 
 # Cleanup
 
-```sh { name=delete-received-alert cwd=../../try-nova-public-dir category=cleanup waitAfter=15s}
+```sh { name=delete-received-alert cwd=../../try-nova-public-dir category=cleanup}
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/percona-disaster-recovery/received-alert.yaml
 ```
 
