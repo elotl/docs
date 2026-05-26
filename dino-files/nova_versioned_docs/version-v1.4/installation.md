@@ -248,7 +248,7 @@ We strongly recommend storing applied manifest in version control, as it will ma
 
 It might take a while, but eventually `apiserver`, `kube-controller-manager`, `nova-scheduler` and `etcd` should get ready and available:
 
-```sh { name=wait-for-nova-control-plane category=install waitAfter=90s }
+```sh { name=wait-for-nova-control-plane category=install }
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait pod --for=jsonpath='{.status.phase}'=Running -n ${NOVA_NAMESPACE} -l app=etcd --timeout=360s
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait pod --for=jsonpath='{.status.phase}'=Running -n ${NOVA_NAMESPACE} -l component=apiserver --timeout=180s
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait pod --for=jsonpath='{.status.phase}'=Running -n ${NOVA_NAMESPACE} -l component=controller-manager --timeout=180s
@@ -275,7 +275,7 @@ specified in the environment variable NOVA_NAMESPACES_EXCLUDE_ACTIVE during nova
 
 To get Nova kubeconfig, we need to be sure that Nova API Server Endpoint is responding. Nova Control Plane will create a "NovaAPIServerEndpointReady" event once it's ready.
 
-```sh { name=wait-for-nova-scheduler-ready category=install waitAfter=30s }
+```sh { name=wait-for-nova-scheduler-ready category=install }
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} \
 	-n ${NOVA_NAMESPACE} \
 	wait \
@@ -329,7 +329,7 @@ users:
 
 Once we can talk to the Nova API Server, we can install Nova CRDs. These are needed for proper Nova functioning.  Note that the following assumes the KUBECONFIG environment variable is currently set to the path to your kubectl config path (e.g., ~/.kube/config); if unset, please set KUBECONFIG accordingly before running these commands.
 
-```sh { name=install-crds cwd=../manifests/nova category=install category=install waitAfter=30s }
+```sh { name=install-crds cwd=../manifests/nova category=install category=install }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f install/base/crds/nova_crds.yaml
 ```
 
@@ -454,7 +454,7 @@ kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} get secret -n ${NOVA_NAMESPACE} n
 ```
 
 
-```sh { name=install-wlc-2 category=install cwd=../ waitAfter=60s }
+```sh { name=install-wlc-2 category=install cwd=../ }
 helm install wlc-2 charts/agent \
   --kube-context=${K8S_CLUSTER_CONTEXT_2} \
   --namespace ${NOVA_NAMESPACE} \

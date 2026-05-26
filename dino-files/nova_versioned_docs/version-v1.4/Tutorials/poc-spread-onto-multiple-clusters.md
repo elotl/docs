@@ -304,7 +304,7 @@ NOTE: For k8s resources which aren't pod controllers (pod controllers such as De
 
 To clean up all resources created in this tutorial, run:
 
-```sh { category=step-5-cleanup name=delete-spread-nginx cwd=../../try-nova-public-dir waitAfter=20s }
+```sh { category=step-5-cleanup name=delete-spread-nginx cwd=../../try-nova-public-dir }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/sample-spread-scheduling/nginx-app.yaml
 ```
 
@@ -5996,7 +5996,7 @@ The cert-manager API is ready
 
 12. To cleanup, delete all cert-manager objects:
 
-```sh { category=step-7-cleanup  name=cleanup-cert-manager cwd=../../try-nova-public-dir/examples/sample-group-scheduling waitAfter=60s }
+```sh { category=step-7-cleanup  name=cleanup-cert-manager cwd=../../try-nova-public-dir/examples/sample-group-scheduling }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f cert-manager-manifest.yaml
 ```
 

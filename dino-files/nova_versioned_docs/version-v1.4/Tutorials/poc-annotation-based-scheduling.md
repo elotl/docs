@@ -59,7 +59,7 @@ wlc-2   1.32          nova-wlc-2    us-central1   us-central1-c   True    True  
 
 In the workload manifest file: `examples/sample-workloads/nginx.yaml`, you can manually edit annotation `nova.elotl.co/cluster: ${NOVA_WORKLOAD_CLUSTER_1}` replacing  `${NOVA_WORKLOAD_CLUSTER_1}` with the name the workload cluster on which you would like to run the nginx workload. Or you can use the following command to replace the environment variable using the `envsubstr` command.
 
-```sh { category=input name=create-nginx-deployment waitAfter=15s cwd=../../try-nova-public-dir }
+```sh { category=input name=create-nginx-deployment cwd=../../try-nova-public-dir }
 envsubst < "examples/sample-workloads/nginx.yaml" > "./nginx.yaml"
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f ./nginx.yaml
 rm -f ./nginx.yaml

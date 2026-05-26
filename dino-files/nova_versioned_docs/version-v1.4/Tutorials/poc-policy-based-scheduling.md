@@ -85,7 +85,7 @@ app-guestbook   23s
 
 3. Next, we schedule the guestbook application into the workload cluster, `${NOVA_WORKLOAD_CLUSTER_1}`.
 
-```sh {category=step-1 cwd=../../try-nova-public-dir name=create-guestbook-app waitAfter=200s }
+```sh {category=step-1 cwd=../../try-nova-public-dir name=create-guestbook-app }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f examples/sample-policy/guestbook-all-in-one.yaml -n guestbook
 ```
 
@@ -172,7 +172,7 @@ You can achieve this by updating the Schedule Policy:
 
 1. If you have the `envsubst` tool installed locally, you can use it to replace the workload cluster name in the updated policy manifest:
 
-```sh { category=step-2 cwd=../../try-nova-public-dir name=edit-updated-policy waitAfter=10s }
+```sh { category=step-2 cwd=../../try-nova-public-dir name=edit-updated-policy }
 envsubst < "examples/sample-policy/policy_updated.yaml" > "./policy_updated.yaml"
 ```
 
@@ -185,7 +185,7 @@ Alternatively, the policy manifest, `examples/sample-policy/policy_updated.yaml`
 ```
 
 Then, apply the edited policy to the Nova Control Plane:
-```sh { category=step-2 cwd=../../try-nova-public-dir name=apply-updated-policy waitAfter=10s }
+```sh { category=step-2 cwd=../../try-nova-public-dir name=apply-updated-policy }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f ./policy_updated.yaml
 ```
 
@@ -224,7 +224,7 @@ kubectl --kubeconfig=./kubeconfig-wlc-1 get all -n guestbook
 ### Cleanup
 You can delete the Guestbook application as follows:
 
-```sh { category=cleanup cwd=../../try-nova-public-dir waitAfter=20s }
+```sh { category=cleanup cwd=../../try-nova-public-dir }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} delete -f examples/sample-policy/guestbook-all-in-one.yaml -n guestbook
 ```
 
