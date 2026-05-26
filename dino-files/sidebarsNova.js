@@ -19,100 +19,147 @@ const sidebars = {
   // But you can create a sidebar manually
 
   sidebarsNova: [
-    'intro',
+    "intro",
     {
-      type: 'category',
-      label: 'Installation',
-      items: [
-        'installation_novactl',
-        'installation',
-        'upgrading',
-        'installation_ha',
-        'installation_dr'
-      ],
+      "type": "category",
+      "label": "Installation",
+      "items": [
+        "installation_novactl",
+        "installation",
+        "upgrading",
+        "installation_ha",
+        "installation_dr"
+      ]
     },
     {
-      type: 'category',
-      label: 'Concepts',
-      items: [
-        'Concepts/workload-scheduling-and-migration',
-        'Concepts/policy-based-scheduling',
-        'Concepts/nova-specific-labels-and-annotations',
-        'Concepts/group-scheduling',
-        'Concepts/spread-scheduling',
-        'Concepts/fill-and-spill-scheduling',
-        'Concepts/just-in-time-workload-clusters',
-        'Concepts/sky-ray',
-        'Concepts/disaster-recovery',
-        "Concepts/gpu-workloads"
-      ],
-    },
-    'configuration',
-    {
-      type: 'category',
-      label: 'Usage',
-      items: [
-        'Usage/install-operators',
-        'Usage/install-helm-charts'
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Tutorials',
-      items: [
-        'Tutorials/poc-annotation-based-scheduling',
-        'Tutorials/poc-capacity-based-scheduling',
-        'Tutorials/poc-policy-based-scheduling',
-        'Tutorials/poc-spread-onto-multiple-clusters',
-        'Tutorials/fill-and-spill-scheduling',
-        'Tutorials/poc-standby-workload-cluster',
-        'Tutorials/override-spread-tutorial',
-        'Tutorials/percona-psql-operator-disaster-recovery',
-        'Tutorials/argo-rollouts-canary'
-      ],
-    },
-    {
-      type: 'category',
-      label: 'Advanced Tutorials',
-      items: [
-        'AdvancedTutorials/pgvector-langchain-app-db-recovery',
-        'AdvancedTutorials/ferretdb-percona-psql-operator-disaster-recovery'
-      ],
+      "type": "category",
+      "label": "Concepts",
+      "items": [
+        {
+          "type": "category",
+          "label": "Scheduling Overview",
+          "items": [
+            "Concepts/scheduling-overview/workload-scheduling",
+            "Concepts/scheduling-overview/annotation-based-scheduling",
+            "Concepts/scheduling-overview/policy-based-scheduling"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Placement Behavior",
+          "items": [
+            "Concepts/placement-behavior/grouping-and-co-location",
+            "Concepts/placement-behavior/spread-scheduling",
+            "Concepts/placement-behavior/fill-and-spill-scheduling"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "Placement Lifecycle",
+          "items": [
+            "Concepts/placement-lifecycle/workload-movement",
+            "Concepts/placement-lifecycle/just-in-time-workload-clusters"
+          ]
+        },
+        {
+          "type": "category",
+          "label": "System Metadata",
+          "items": [
+            "Concepts/system-metadata/labels-and-annotations"
+          ]
+        }
+      ]
     },
     {
-      type: 'category',
-      label: 'Kubectl Nova Reference',
-      items: [
-        'KubectlNovaReference/kubectl-nova',
-        'KubectlNovaReference/kubectl-nova_get',
-        'KubectlNovaReference/kubectl-nova_get_cluster',
-        'KubectlNovaReference/kubectl-nova_get_deployment',
-        'KubectlNovaReference/kubectl-nova_get_kubeconfig',
-        'KubectlNovaReference/kubectl-nova_get_schedulegroup',
-        'KubectlNovaReference/kubectl-nova_install',
-        'KubectlNovaReference/kubectl-nova_install_agent',
-        'KubectlNovaReference/kubectl-nova_install_certs',
-        'KubectlNovaReference/kubectl-nova_install_control-plane',
-        'KubectlNovaReference/kubectl-nova_kubectl-install',
-        'KubectlNovaReference/kubectl-nova_status',
-        'KubectlNovaReference/kubectl-nova_uninstall',
-        'KubectlNovaReference/kubectl-nova_uninstall_agent',
-        'KubectlNovaReference/kubectl-nova_uninstall_control-plane'
-      ],
+      "type": "category",
+      "label": "Advanced Use Cases",
+      "items": [
+        "advanced-use-cases/gpu-workload-placement",
+        "advanced-use-cases/skyray-ray-scheduling",
+        {
+          "type": "category",
+          "label": "Disaster Recovery and Failover",
+          "items": [
+            "advanced-use-cases/disaster-recovery-and-failover/index",
+            "advanced-use-cases/disaster-recovery-and-failover/recovery-framework"
+          ]
+        }
+      ]
+    },
+    "configuration",
+    {
+      "type": "category",
+      "label": "Usage",
+      "items": [
+        "Usage/install-operators",
+        "Usage/install-helm-charts"
+      ]
     },
     {
-      type: 'category',
-      label: 'Appendix',
+      "type": "category",
+      "label": "Tutorials",
+      "items": [
+        "Tutorials/poc-annotation-based-scheduling",
+        "Tutorials/poc-capacity-based-scheduling",
+        "Tutorials/poc-policy-based-scheduling",
+        "Tutorials/poc-spread-onto-multiple-clusters",
+        "Tutorials/fill-and-spill-scheduling",
+        "Tutorials/poc-standby-workload-cluster",
+        "Tutorials/override-spread-tutorial",
+        "Tutorials/percona-psql-operator-disaster-recovery",
+        "Tutorials/argo-rollouts-canary"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Advanced Tutorials",
+      "items": [
+        "AdvancedTutorials/pgvector-langchain-app-db-recovery",
+        "AdvancedTutorials/ferretdb-percona-psql-operator-disaster-recovery"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Kubectl Nova Reference",
+      "items": [
+        "KubectlNovaReference/kubectl-nova",
+        "KubectlNovaReference/kubectl-nova_get",
+        "KubectlNovaReference/kubectl-nova_get_cluster",
+        "KubectlNovaReference/kubectl-nova_get_deployment",
+        "KubectlNovaReference/kubectl-nova_get_kubeconfig",
+        "KubectlNovaReference/kubectl-nova_get_schedulegroup",
+        "KubectlNovaReference/kubectl-nova_install",
+        "KubectlNovaReference/kubectl-nova_install_agent",
+        "KubectlNovaReference/kubectl-nova_install_certs",
+        "KubectlNovaReference/kubectl-nova_install_control-plane",
+        "KubectlNovaReference/kubectl-nova_kubectl-install",
+        "KubectlNovaReference/kubectl-nova_status",
+        "KubectlNovaReference/kubectl-nova_uninstall",
+        "KubectlNovaReference/kubectl-nova_uninstall_agent",
+        "KubectlNovaReference/kubectl-nova_uninstall_control-plane"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Appendix",
       "items": [
         "Appendix/api-resources",
         "Appendix/eks-storage",
         "Appendix/scalability"
       ]
     },
-    'faq',
-    'troubleshooting',
-    'comingsoon'
-  ],
+    "faq",
+    "troubleshooting",
+    "comingsoon",
+    {
+      "type": "category",
+      "label": "Integrations & Compatibility",
+      "items": [
+        "Integrations/SUSE-AI",
+        "Integrations/compatibility"
+      ]
+    }
+  ]
 };
 
 module.exports = sidebars;
