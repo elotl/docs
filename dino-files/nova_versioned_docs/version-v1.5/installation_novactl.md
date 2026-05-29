@@ -220,7 +220,6 @@ Flags:
       --image-repository string    (default "elotl/nova-scheduler-trial")
       --image-tag string           (default "v1.3.6")
       --version string             (default "v1.3.6")
-      --webhook-api-key string    Webhook api key. When not passed a default value will be used.
 
 Global Flags:
       --context string     
