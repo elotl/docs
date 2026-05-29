@@ -38,7 +38,6 @@ kubectl-nova install control-plane --context=[hosting cluster context]  [CLUSTER
       --image-repository string                (default "elotl/nova-scheduler")
       --image-tag string                       (default "v1.3.16-20-g73489cd")
       --version string                         (default "v1.3.16-20-g73489cd")
-      --webhook-api-key string                Webhook api key. When not passed a default value will be used.
 ```
 
 ### Options inherited from parent commands
