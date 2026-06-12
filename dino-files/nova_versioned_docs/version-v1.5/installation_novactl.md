@@ -77,7 +77,7 @@ This guide covers:
 
 ### Kubernetes compatibility
 
-For detailed information about Nova and Kubernetes version compatibility, see the **[Integrations & Compatibility](./Integrations/compatibility)** section.
+For detailed information about Nova and Kubernetes version compatibility, see the **[Integrations & Compatibility](../Integrations/compatibility)** section.
 
 
 ## Download novactl
