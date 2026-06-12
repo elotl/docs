@@ -135,7 +135,7 @@ kubectl get events --namespace=\<resource-namespace\> --field-selector=involvedO
 
 If no SchedulePolicy was matched, please verify the following:
 
-* Ensure your resource's Kind is supported by Nova. [The Nova introduction](intro) lists the supported kinds.
+* Ensure your resource's Kind is supported by Nova.  A full list of supported resource types is available in the [Supported API Resources](../Appendix/api-resources/).
 * Check you defined your SchedulePolicy with the correct namespaceSelector and resourceSelector.
 * If your resource is in one of the namespaces specified in SchedulePolicy's namespaceSelector. Cluster scope objects are matched only based on label selector.
 * Does your resource have labels that match SchedulePolicy's resourceSelectors?
