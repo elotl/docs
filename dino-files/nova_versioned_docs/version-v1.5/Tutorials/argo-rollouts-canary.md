@@ -411,7 +411,7 @@ NAME                                                              KIND         S
 Seems that AnalysisRun (step 3) was successful. We can verify it with a following command:
 
 ```sh { name=wait-for-analyis-run-successful category=step-3 }
-kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} wait --for='jsonpath={.status.phase}=Successful' analysisrun -l app=rollout-demo -l step-index=2 --timeout=180s
+kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} wait --for='jsonpath={.status.phase}=Successful' analysisrun -l app=rollout-demo -l step-index=2 --timeout=5m
 ```
 
 Each workload cluster should now have: 1 completed pod of the AnalysisRun, 2 replicas of the stable version and 3 replicas of the canary version.

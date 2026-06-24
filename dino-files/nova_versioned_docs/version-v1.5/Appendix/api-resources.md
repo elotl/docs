@@ -42,6 +42,7 @@ Nova also supports scheduling custom resource objects defined by CRDs.  If a cus
 * DynamoGraphDeployments; handled on the target workload cluster by NVIDIA [Dynamo](https://github.com/ai-dynamo/dynamo)
 * LeaderWorkerSet; handled on the target workload cluster by Kubernetes [LeaderWorkerSet Operator](https://lws.sigs.k8s.io/docs/overview/)
 * InferenceService; handled on the target workload cluster by [KServe](https://kserve.github.io/website/docs/intro)
+* PyTorchJob; handled on the target workload cluster by [Kubeflow Training Operator V1](https://www.kubeflow.org/docs/components/trainer/legacy-v1/user-guides/pytorch/)
 
 Note that special care must be taken when Nova is used to place mutatingwebhookconfigurations or validatingwebhookconfigurations objects.
 While webhooks scheduled by Nova on target workload cluster(s) work as expected, the webhook versions deployed on the Nova control plane

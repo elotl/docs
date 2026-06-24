@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Supported API Resources | Elotl Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.elotl.co/nova/Appendix/api-resources/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="v1.5"><meta data-rh="true" name="docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" name="docsearch:version" content="v1.5"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" property="og:title" content="Supported API Resources | Elotl Documentation"><meta data-rh="true" name="description" content="Kubernetes API Resources Supported by Nova"><meta data-rh="true" property="og:description" content="Kubernetes API Resources Supported by Nova"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.elotl.co/nova/Appendix/api-resources/"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/Appendix/api-resources/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/Appendix/api-resources/" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.55a6639c.css">
-<script src="/assets/js/runtime~main.a449867b.js" defer="defer"></script>
-<script src="/assets/js/main.056ae20a.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.0ba73e06.js" defer="defer"></script>
+<script src="/assets/js/main.efcac955.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -49,6 +49,7 @@
 <li class="">DynamoGraphDeployments; handled on the target workload cluster by NVIDIA <a href="https://github.com/ai-dynamo/dynamo" target="_blank" rel="noopener noreferrer" class="">Dynamo</a></li>
 <li class="">LeaderWorkerSet; handled on the target workload cluster by Kubernetes <a href="https://lws.sigs.k8s.io/docs/overview/" target="_blank" rel="noopener noreferrer" class="">LeaderWorkerSet Operator</a></li>
 <li class="">InferenceService; handled on the target workload cluster by <a href="https://kserve.github.io/website/docs/intro" target="_blank" rel="noopener noreferrer" class="">KServe</a></li>
+<li class="">PyTorchJob; handled on the target workload cluster by <a href="https://www.kubeflow.org/docs/components/trainer/legacy-v1/user-guides/pytorch/" target="_blank" rel="noopener noreferrer" class="">Kubeflow Training Operator V1</a></li>
 </ul>
 <p>Note that special care must be taken when Nova is used to place mutatingwebhookconfigurations or validatingwebhookconfigurations objects.
 While webhooks scheduled by Nova on target workload cluster(s) work as expected, the webhook versions deployed on the Nova control plane

@@ -13,11 +13,14 @@ description: Upgrade Nova to the newer version
 
 ## Upgrade Control plane components
 1. Download the tarball for the latest version and unpack it.
-2. Make sure there is `nova/install/` directory there.
-3. To upgrade your control plane components, apply the associated manifests to your hosting cluster:
+2. Make sure there is a `charts/` directory in the unpacked tarball.
+3. To upgrade your control plane components, run `helm upgrade` with the release name used at install time (e.g. `nova-scheduler`):
 ```sh
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} apply -k nova/install/base/control-plane/
+helm upgrade nova-scheduler charts/scheduler \
+  --kube-context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+  -n ${NOVA_NAMESPACE}
 ```
+   Pass the same `--set` flags you used for `helm install` (image repositories, replica counts, registry credentials, JIT settings, etc.).
 4. To upgrade the Nova CRDs, apply the `nova_crds.yaml` manifest to the ***Nova Control Plane*** cluster:
 ```sh
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} apply -f nova/install/base/crds/nova_crds.yaml --server-side
