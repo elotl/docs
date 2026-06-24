@@ -75,6 +75,7 @@ const sidebars = {
       "label": "Advanced Use Cases",
       "items": [
         "advanced-use-cases/gpu-workload-placement",
+        "advanced-use-cases/external-orchestrator-integration",
         "advanced-use-cases/skyray-ray-scheduling",
         {
           "type": "category",
