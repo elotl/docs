@@ -14,3 +14,10 @@ This section focuses on common scenarios where Nova can be applied to solve real
 
 For details on how Nova works, see the Concepts section.  
 For step-by-step examples, see Tutorials and Advanced Tutorials.
+
+## Pages in This Section
+
+- [GPU Workload Placement](gpu-workload-placement.md)
+- [Integration with External Orchestrators](external-orchestrator-integration.md)
+- [SkyRay — Ray Scheduling](skyray-ray-scheduling.md)
+- [Disaster Recovery and Failover](disaster-recovery-and-failover/index.md)

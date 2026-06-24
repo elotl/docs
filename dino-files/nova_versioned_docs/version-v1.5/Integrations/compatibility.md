@@ -32,4 +32,4 @@ This document outlines the supported Kubernetes versions for each Nova release. 
 - Test upgrades in a non-production environment before deploying to production.
 - Review the release notes for each Nova version for any specific compatibility considerations.
 
-For installation instructions, see the [Installation Guide](../installation).
+For installation instructions, see the [Installation Guide](../installation_novactl.md).

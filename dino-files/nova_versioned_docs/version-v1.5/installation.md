@@ -18,7 +18,7 @@ This guide covers:
 
 - **Prerequisites**: Requirements before installing Nova.
 - **Installing novactl**: How to download and set up the Nova CLI.
-- **Deploying Nova**: Instructions for deploying the Nova Control Plane and Agents.
+- **Deploying Nova**: Instructions for deploying the Nova Control Plane and Agents with the Helm chart.
 - **Post-Installation Checks**: Verifying the installation.
 - **Uninstalling Nova**: Steps to remove Nova if needed.
 
@@ -83,13 +83,11 @@ For detailed information about Nova and Kubernetes version compatibility, see th
 ### Installation steps
 1. Download and install `novactl`
 2. Prepare hosting cluster
-3. Create API Server load balancer service.
-4. Create certificates for Nova Control Plane
-5. Install Control Plane Components
-6. Get Nova Control Plane kubeconfig
-7. Install Nova CRDs
-8. Verify your installation
-9. Connect workload clusters
+3. Deploy Nova Control Plane via Helm chart
+4. Get Nova Control Plane kubeconfig
+5. Install Nova CRDs
+6. Verify your installation
+7. Connect workload clusters
 
 
 ### Download `novactl`
@@ -152,31 +150,40 @@ If you want to upgrade `novactl` to latest version, it's enough to run all previ
 ### Preparing hosting cluster
 
 **Cluster hosting Nova Control Plane MUST have storage provisioner and default `StorageClass` configured.** Nova Control Plane uses [etcd] as a backing store, which runs as `StatefulSet` and requires `PersistentVolume` to work.
-**Cluster hosting Nova Control Plane MUST have ingress controller configured.**. Nova API Server is exposed as a LoadBalancer type Kubernetes Service and it needs to get an IP address or domain that will be reachable from the Nova Agent in the workload cluster, as well as human users interacting with Nova Control Plane.
+**Cluster hosting Nova Control Plane MUST be able to expose a `LoadBalancer` Service.** Nova API Server is exposed as a LoadBalancer type Kubernetes Service and it needs to get an IP address or domain that will be reachable from the Nova Agent in the workload cluster, as well as human users interacting with Nova Control Plane.
 
-### Creating API Server
+### Deploying the Nova Control Plane
 
-By default, we will install everything in the `elotl` namespace, you can modify it if you need.
-Please export the name of the hosting cluster kube context.
+By default, we will install everything in the `elotl` namespace, but you can change it as needed. Export the name of the hosting cluster kube context and the namespace:
 
 ```sh { name=export-namespace category=ignore }
 export NOVA_NAMESPACE=elotl
 export K8S_HOSTING_CLUSTER_CONTEXT=k8s-cluster-hosting-cp
 ```
 
-```sh { name=create-api-server cwd=../manifests/nova category=install }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} create namespace ${NOVA_NAMESPACE}
+The Nova Control Plane is installed with the Helm chart located in `charts/scheduler/`. The chart creates the namespace, exposes the API server with a `LoadBalancer` Service, generates TLS certificates, and deploys `etcd`, `apiserver`, `kube-controller-manager`, and `nova-scheduler`.
+
+Install the chart from the root of the release tarball:
+
+```sh { name=install-control-plane category=install cwd=../ }
+helm install nova-scheduler charts/scheduler \
+  --kube-context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+  --namespace ${NOVA_NAMESPACE} \
+  --create-namespace
 ```
-```sh { name=create-api-server cwd=../manifests/nova category=install }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} create -f install/base/control-plane/apiserver.yaml -n ${NOVA_NAMESPACE}
-```
-then, we need to wait for external IP or hostname (depending on your cloud provider) being allocated. If it's still Pending after a few minutes, you should check whether your cluster has a working Ingress controller as mentioned in the hosting cluster Prerequisites.
+
+To override the default scheduler image, set `--set scheduler.image.repository=<repo>` and `--set scheduler.image.tag=<tag>`. The agent image used by JIT can be set with `--set scheduler.agent.image.repository=<repo>` and `--set scheduler.agent.image.tag=<tag>`.
+
+:::tip Store your values overrides in version control We strongly recommend keeping your Helm values overrides in version control, as it will make upgrades easier.
+:::
+
+Wait for the API server service to receive an external endpoint:
 
 ```sh { name=wait-for-api-server-ip category=install }
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait -n ${NOVA_NAMESPACE} service/apiserver --for=jsonpath='{.status.loadBalancer.ingress[0].ip}' --timeout=360s
 ```
-If this command fails, it's very likely that API Server got hostname (instead of external IP) allocated.
-You can check it using following command:
+
+If this command fails, it's very likely that API Server got hostname (instead of external IP) allocated. You can check it using following command:
 
 ```sh { name=wait-for-api-server-hostname category=install-eks }
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait -n ${NOVA_NAMESPACE} service/apiserver --for=jsonpath='{.status.loadBalancer.ingress[0].hostname}' --timeout=360s
@@ -186,63 +193,9 @@ kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} wait -n ${NOVA_NAMESPACE} servi
 We strongly recommend configuring a domain name record or at least external static IP address for this Service.
 :::
 
-:::tip Store this manifest in a version control system (e.g. git repository)
-We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
-:::
-
-This API Server service will be an entrypoint to the Nova Control Plane, for workload clusters, as well as human users.
-
 :::danger Understand the impact before deleting this Service
 Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
 You should delete it only if you don't intend to use Nova anymore.
-:::
-
-### Generating certificates for Nova Control Plane
-
-Nova Control Plane runs similar components as a regular Kubernetes cluster, e.g.: apiserver, kube-controller-manager, nova-scheduler and key-value store.
-To secure communications between components, Nova Control Plane needs to create a set of certificates, similar to the [kubeadm init certs phase](https://kubernetes.io/docs/reference/setup-tools/kubeadm/kubeadm-init-phase/#cmd-phase-certs).
-These certificates are then mounted from kubernetes secrets to the control plane components.
-
-We provide `kubectl nova` subcommand to generate certificates and the secret manifests in correct format. We will provide the instructions how to do this using `kubeadm` in the future.
-
-For now, you can use `install certs` subcommand. The command needs API Server IP as an input and the namespace where API Server will be installed (default is `elotl`).
-```sh { name=generate-certs category=install }
-apiserver_ip=$(kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} get -n ${NOVA_NAMESPACE} service/apiserver -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-kubectl nova --context=${K8S_HOSTING_CLUSTER_CONTEXT} install certs --apiserver-public-endpoint="${apiserver_ip}" --namespace=${NOVA_NAMESPACE} --nova-node-ip="${apiserver_ip}" > "${PWD}/nova_certificates.yaml"
-```
-If this command fails, it's likely that your API Server service got exposed with hostname, not external IP. Then, use this command instead:
-
-```sh { name=generate-certs-eks category=install-eks }
-apiserver_ip=$(kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} get -n ${NOVA_NAMESPACE} service/apiserver -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
-test -n "${apiserver_ip}"
-```
-```sh { name=generate-certs-eks category=install-eks }
-kubectl nova --context=${K8S_HOSTING_CLUSTER_CONTEXT} install certs --apiserver-public-endpoint="${apiserver_ip}" --namespace=${NOVA_NAMESPACE} --nova-node-ip="${apiserver_ip}" > "${PWD}/nova_certificates.yaml"
-```
-
-Then, we can create those Secrets in the hosting cluster:
-
-```sh { name=create-certs category=install }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} create -f "${PWD}/nova_certificates.yaml"
-```
-
-By default, these certificates expire in 10 years from the generation. They can be rotated by re-generating the secrets, applying them to the hosting cluster and restarting Nova Control Plane components.
-
-
-### Install Control Plane Components
-
-Open `install/base/control-plane/kustomization.yaml` in text editor and set `namespace: ` to the namespace you chose and exported as `$NOVA_NAMESPACE`.
-You can also do it using `sed`:
-```sh { name=modify-namespace-cp cwd=../manifests/nova category=install category=install }
-sed "s/namespace: elotl/namespace: ${NOVA_NAMESPACE}/" install/base/control-plane/kustomization.yaml > temp_file && mv temp_file install/base/control-plane/kustomization.yaml
-```
-
-```sh { name=create-nova-control-plane cwd=../manifests/nova category=install category=install }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} create -k install/base/control-plane/
-```
-
-:::tip Store this manifest in a version control system (e.g. git repository)
-We strongly recommend storing applied manifest in version control, as it will make upgrades easier.
 :::
 
 
@@ -262,14 +215,19 @@ ETCD pods will not start if the storage provisioner is not configured for a host
 You can also take a look at [troubleshooting section for this issue](./troubleshooting.md)
 :::
 
-Note that if you would like to enable Nova JIT, you need to set the nova-scheduler deployment env variable `NOVA_IDLE_ENTER_STANDBY_ENABLE`, along with other
-env variables for JIT options as needed (`NOVA_IDLE_ENTER_STANDBY_SECS`, `NOVA_DELETE_CLUSTER_IN_STANDBY`, `NOVA_CREATE_CLUSTER_IF_NEEDED`, `NOVA_MAX_CREATED_CLUSTERS`).
-Also, you need to set the credentials for JIT operations on your target cloud (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` or `GCE_ACCESS_KEY`, `GCE_PROJECT_ID`
-or `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`).  And if you are using delete/recreate standby mode, you need to set `AGENT_IMAGE_REPO`, `AGENT_IMAGE_TAG`
-for the version of Nova you are using.  You can set the needed env variables by modifying the `nova-scheduler` deployment in `install/base/control-plane/nova_cp.yaml`
-prior to its installation or by kubectl-editing the `nova-scheduler` deployment after its installation.  Nova JIT places idle workload clusters into standby.
+Note that if you would like to enable Nova JIT, set the corresponding values when installing the chart:
+`--set scheduler.jit.enterStandbyEnable=true`, `--set scheduler.jit.enterStandbySecs=<seconds>`,
+`--set scheduler.jit.deleteStandbyCluster=true`, `--set scheduler.jit.createClusterIfNeeded=true`,
+`--set scheduler.jit.maxCreatedClusters=<max>`.
+You also need to set the credentials for JIT operations on your target cloud via
+`--set scheduler.cloud.awsAccessKeyId=...` and `--set scheduler.cloud.awsSecretAccessKey=...`,
+`--set scheduler.cloud.gceAccessKey=...` and `--set scheduler.cloud.gcpProjectId=...`,
+or `--set scheduler.cloud.azureClientId=...`, `--set scheduler.cloud.azureClientSecret=...` and `--set scheduler.cloud.azureTenantId=...`.
+If you are using delete/recreate standby mode, set `--set scheduler.agent.image.repository=<repo>` and `--set scheduler.agent.image.tag=<tag>`.
+Nova JIT places idle workload clusters into standby.
 An idle workload cluster is one on which no Nova-scheduled object that consumes resources is running, or all such running objects belong to a namespace in the list
-specified in the environment variable NOVA_NAMESPACES_EXCLUDE_ACTIVE during nova agent installation.  You can set this env variable using the `--set namespacesExcludeActive=` flag when installing the Nova agent Helm chart.
+specified in the `NOVA_NAMESPACES_EXCLUDE_ACTIVE` environment variable during Nova agent installation. You can set this environment variable with
+`--set namespacesExcludeActive=<namespaces>` when installing the Nova agent Helm chart.
 
 ### Get Nova KubeConfig
 
@@ -292,7 +250,7 @@ kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} \
 
 We will use NovaCLI as kubectl plugin to generate kubeconfig.
 
-```sh { name=get-nova-kubeconfig category=install cwd=../manifests/nova category=install }
+```sh { name=get-nova-kubeconfig category=install cwd=../ }
 kubectl nova --context=${K8S_HOSTING_CLUSTER_CONTEXT} get kubeconfig -n ${NOVA_NAMESPACE} > "${PWD}/nova_kubeconfig.yaml"
 export KUBECONFIG="${PWD}/nova_kubeconfig.yaml:$KUBECONFIG"
 kubectl config get-contexts
@@ -329,7 +287,7 @@ users:
 
 Once we can talk to the Nova API Server, we can install Nova CRDs. These are needed for proper Nova functioning.  Note that the following assumes the KUBECONFIG environment variable is currently set to the path to your kubectl config path (e.g., ~/.kube/config); if unset, please set KUBECONFIG accordingly before running these commands.
 
-```sh { name=install-crds cwd=../manifests/nova category=install category=install }
+```sh { name=install-crds cwd=../manifests/nova/ category=install }
 kubectl --context=${NOVA_CONTROLPLANE_CONTEXT} create -f install/base/crds/nova_crds.yaml
 ```
 
@@ -529,22 +487,11 @@ kubectl delete --context=${NOVA_CONTROLPLANE_CONTEXT} clusters workload-cluster-
 
 ### Uninstalling Nova Control Plane
 
-Uninstalling the Nova Control Plane from the hosting cluster is as simple as deleting the control plane resources we created in the installation steps:
+Uninstalling the Nova Control Plane is as simple as uninstalling the Helm release:
 
-```sh { name=uninstall-nova-control-plane category=uninstall-nova-control-plane cwd=../manifests/nova }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete -k install/base/control-plane/
-```
-
-
-### Removing Nova API Server Service
-
-:::danger Understand the impact before deleting this Service
-Make sure that you know what you are doing before deleting this Service. Without API Server being exposed to the workload clusters and users, Nova Control Plane is not usable.
-You should delete it only if you don't intend to use Nova anymore.
-:::
-
-```sh { name=uninstall-nova-apiserver category=uninstall-apiserver cwd=../manifests/nova }
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete -f "${PWD}/nova_certificates.yaml"
-kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete -f install/base/control-plane/apiserver.yaml -n ${NOVA_NAMESPACE}
+```sh { name=uninstall-nova-control-plane category=uninstall-nova-control-plane cwd=../ }
+helm uninstall nova-scheduler \
+  --kube-context=${K8S_HOSTING_CLUSTER_CONTEXT} \
+  -n ${NOVA_NAMESPACE}
 kubectl --context=${K8S_HOSTING_CLUSTER_CONTEXT} delete namespace ${NOVA_NAMESPACE}
 ```
