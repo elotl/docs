@@ -90,14 +90,6 @@ const sidebars = {
     "configuration",
     {
       "type": "category",
-      "label": "Usage",
-      "items": [
-        "Usage/install-operators",
-        "Usage/install-helm-charts"
-      ]
-    },
-    {
-      "type": "category",
       "label": "Tutorials",
       "items": [
         "Tutorials/poc-annotation-based-scheduling",
@@ -108,7 +100,15 @@ const sidebars = {
         "Tutorials/poc-standby-workload-cluster",
         "Tutorials/override-spread-tutorial",
         "Tutorials/percona-psql-operator-disaster-recovery",
-        "Tutorials/argo-rollouts-canary"
+        "Tutorials/argo-rollouts-canary",
+          {
+            "type": "category",
+            "label": "Deploying Applications",
+            "items": [
+              "Tutorials/deploying-applications/install-helm-charts",
+              "Tutorials/deploying-applications/install-kubernetes-operators"
+            ]
+          }
       ]
     },
     {
