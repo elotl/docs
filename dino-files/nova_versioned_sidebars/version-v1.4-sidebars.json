@@ -20,33 +20,33 @@
             "type": "category",
             "label": "Scheduling Overview",
             "items": [
-              "Concepts/scheduling-overview/workload-scheduling",
-              "Concepts/scheduling-overview/annotation-based-scheduling",
-              "Concepts/scheduling-overview/policy-based-scheduling"
+              "concepts/scheduling-overview/workload-scheduling",
+              "concepts/scheduling-overview/annotation-based-scheduling",
+              "concepts/scheduling-overview/policy-based-scheduling"
             ]
           },
           {
             "type": "category",
             "label": "Placement Behavior",
             "items": [
-              "Concepts/placement-behavior/grouping-and-co-location",
-              "Concepts/placement-behavior/spread-scheduling",
-              "Concepts/placement-behavior/fill-and-spill-scheduling"
+              "concepts/placement-behavior/grouping-and-co-location",
+              "concepts/placement-behavior/spread-scheduling",
+              "concepts/placement-behavior/fill-and-spill-scheduling"
             ]
           },
           {
             "type": "category",
             "label": "Placement Lifecycle",
             "items": [
-              "Concepts/placement-lifecycle/workload-movement",
-              "Concepts/placement-lifecycle/just-in-time-workload-clusters"
+              "concepts/placement-lifecycle/workload-movement",
+              "concepts/placement-lifecycle/just-in-time-workload-clusters"
             ]
           },
           {
             "type": "category",
             "label": "System Metadata",
             "items": [
-              "Concepts/system-metadata/labels-and-annotations"
+              "concepts/system-metadata/labels-and-annotations"
             ]
           }
         ]
