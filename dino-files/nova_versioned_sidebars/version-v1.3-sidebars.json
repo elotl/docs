@@ -16,15 +16,15 @@
         "type": "category",
         "label": "Concepts",
         "items": [
-          "Concepts/workload-scheduling-and-migration",
-          "Concepts/policy-based-scheduling",
-          "Concepts/nova-specific-labels-and-annotations",
-          "Concepts/group-scheduling",
-          "Concepts/spread-scheduling",
-          "Concepts/fill-and-spill-scheduling",
-          "Concepts/just-in-time-workload-clusters",
-          "Concepts/sky-ray",
-          "Concepts/disaster-recovery"
+          "concepts/workload-scheduling-and-migration",
+          "concepts/policy-based-scheduling",
+          "concepts/nova-specific-labels-and-annotations",
+          "concepts/group-scheduling",
+          "concepts/spread-scheduling",
+          "concepts/fill-and-spill-scheduling",
+          "concepts/just-in-time-workload-clusters",
+          "concepts/sky-ray",
+          "concepts/disaster-recovery"
         ]
       },
       "configuration",
