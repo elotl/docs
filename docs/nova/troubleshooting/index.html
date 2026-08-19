@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Troubleshooting | Elotl Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.elotl.co/nova/troubleshooting/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="v1.5"><meta data-rh="true" name="docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" name="docsearch:version" content="v1.5"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" property="og:title" content="Troubleshooting | Elotl Documentation"><meta data-rh="true" name="description" content="Troubleshooting Elotl Nova: a Federated Orchestrator"><meta data-rh="true" property="og:description" content="Troubleshooting Elotl Nova: a Federated Orchestrator"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.elotl.co/nova/troubleshooting/"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/troubleshooting/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/troubleshooting/" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.55a6639c.css">
-<script src="/assets/js/runtime~main.87a2a923.js" defer="defer"></script>
-<script src="/assets/js/main.7ef70390.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.55170cc3.js" defer="defer"></script>
+<script src="/assets/js/main.eb676954.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -16,11 +16,11 @@
 <p>If you encounter an issue that is not listed here, please contact the Elotl team.</p>
 <p>Before troubleshooting scheduling or placement behavior, it may be helpful to review:</p>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/workload-scheduling/">Scheduling Overview</a></li>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-behavior/grouping-and-co-location/">Placement Behavior</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/workload-movement/">Placement Lifecycle</a></li>
-<li class=""><a class="" href="/nova/Concepts/system-metadata/labels-and-annotations/">Labels and Annotations</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/workload-scheduling.md/">Scheduling Overview</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-behavior/grouping-and-co-location.md/">Placement Behavior</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/workload-movement.md/">Placement Lifecycle</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/system-metadata/labels-and-annotations.md/">Labels and Annotations</a></li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="installation">Installation<a href="#installation" class="hash-link" aria-label="Direct link to Installation" title="Direct link to Installation" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="control-plane-installation-times-out-waiting-for-the-condition">Control Plane installation times out waiting for the condition<a href="#control-plane-installation-times-out-waiting-for-the-condition" class="hash-link" aria-label="Direct link to Control Plane installation times out waiting for the condition" title="Direct link to Control Plane installation times out waiting for the condition" translate="no">​</a></h3>
@@ -110,8 +110,8 @@
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-1">Related Topics<a href="#related-topics-1" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a></li>
-<li class=""><a class="" href="/nova/Concepts/system-metadata/labels-and-annotations/">Labels and Annotations</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/system-metadata/labels-and-annotations.md/">Labels and Annotations</a></li>
 <li class=""><a class="" href="/nova/Appendix/api-resources/">API Resources</a></li>
 </ul>
 <hr>
@@ -132,7 +132,7 @@
 <p>Compare the output with the <code>SchedulePolicy</code> <code>.spec.clusterSelector</code>.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="resolution-2">Resolution<a href="#resolution-2" class="hash-link" aria-label="Direct link to Resolution" title="Direct link to Resolution" translate="no">​</a></h4>
 <p>Edit the <code>clusterSelector</code> so it matches one or more workload clusters.</p>
-<p>For more details, see <a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a> and <a class="" href="/nova/Concepts/system-metadata/labels-and-annotations/">Labels and Annotations</a>.</p>
+<p>For more details, see <a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a> and <a class="" href="/nova/troubleshooting/Concepts/system-metadata/labels-and-annotations.md/">Labels and Annotations</a>.</p>
 <hr>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="verify-available-capacity">Verify available capacity<a href="#verify-available-capacity" class="hash-link" aria-label="Direct link to Verify available capacity" title="Direct link to Verify available capacity" translate="no">​</a></h4>
 <p>A <code>SchedulePolicy</code> may match one or more workload clusters, but those workload clusters may not have enough free capacity to run the workload.</p>
@@ -154,9 +154,9 @@
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-2">Related Topics<a href="#related-topics-2" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/placement-behavior/grouping-and-co-location/">Grouping and Co-location</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-behavior/fill-and-spill-scheduling/">Fill-and-Spill Scheduling</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/just-in-time-workload-clusters/">Just-in-Time Workload Clusters</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-behavior/grouping-and-co-location.md/">Grouping and Co-location</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-behavior/fill-and-spill-scheduling.md/">Fill-and-Spill Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/just-in-time-workload-clusters.md/">Just-in-Time Workload Clusters</a></li>
 </ul>
 <hr>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="verify-namespace-exists-in-the-workload-cluster">Verify namespace exists in the workload cluster<a href="#verify-namespace-exists-in-the-workload-cluster" class="hash-link" aria-label="Direct link to Verify namespace exists in the workload cluster" title="Direct link to Verify namespace exists in the workload cluster" translate="no">​</a></h4>
@@ -168,7 +168,7 @@
 <p>Remember that a <code>Namespace</code> is treated like any other resource. It must have labels that match the desired <code>SchedulePolicy</code> <code>resourceSelector</code>.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-3">Related Topics<a href="#related-topics-3" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a></li>
 <li class=""><a class="" href="/nova/Appendix/api-resources/">API Resources</a></li>
 </ul>
 <hr>
@@ -205,9 +205,9 @@
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">Events:</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Type     Reason                                Age   From            Message</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">----     ------                                ----  ----            -------</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">Warning  ReschedulingTriggered                 3s    nova-agent      deployment default/nginx-group-5 does not have minimum replicas available</span><br></div></code></pre></div></div>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-4">Related Topics<a href="#related-topics-4" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/workload-movement/">Workload Movement</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-behavior/grouping-and-co-location/">Grouping and Co-location</a></li>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/just-in-time-workload-clusters/">Just-in-Time Workload Clusters</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/workload-movement.md/">Workload Movement</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-behavior/grouping-and-co-location.md/">Grouping and Co-location</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/just-in-time-workload-clusters.md/">Just-in-Time Workload Clusters</a></li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="workloads-are-not-moving-when-expected">Workloads are not moving when expected<a href="#workloads-are-not-moving-when-expected" class="hash-link" aria-label="Direct link to Workloads are not moving when expected" title="Direct link to Workloads are not moving when expected" translate="no">​</a></h3>
@@ -228,8 +228,8 @@
 <p>Ensure that the workload still matches the intended <code>SchedulePolicy</code>, that the target workload cluster set is eligible, and that another eligible workload cluster has sufficient capacity.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-5">Related Topics<a href="#related-topics-5" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/workload-movement/">Workload Movement</a></li>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/workload-movement.md/">Workload Movement</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a></li>
 </ul>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="just-in-time-workload-clusters-are-not-created">Just-in-Time workload clusters are not created<a href="#just-in-time-workload-clusters-are-not-created" class="hash-link" aria-label="Direct link to Just-in-Time workload clusters are not created" title="Direct link to Just-in-Time workload clusters are not created" translate="no">​</a></h3>
@@ -251,8 +251,8 @@
 <p>If no supported source workload cluster exists, add or register a supported cluster type before expecting Nova to create just-in-time workload clusters. Currently supported cluster types for just-in-time creation are EKS, GKE, AKS, and Kind.</p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-topics-6">Related Topics<a href="#related-topics-6" class="hash-link" aria-label="Direct link to Related Topics" title="Direct link to Related Topics" translate="no">​</a></h4>
 <ul>
-<li class=""><a class="" href="/nova/Concepts/placement-lifecycle/just-in-time-workload-clusters/">Just-in-Time Workload Clusters</a></li>
-<li class=""><a class="" href="/nova/Concepts/scheduling-overview/policy-based-scheduling/">Policy-based Scheduling</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/placement-lifecycle/just-in-time-workload-clusters.md/">Just-in-Time Workload Clusters</a></li>
+<li class=""><a class="" href="/nova/troubleshooting/Concepts/scheduling-overview/policy-based-scheduling.md/">Policy-based Scheduling</a></li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="advanced-features">Advanced Features<a href="#advanced-features" class="hash-link" aria-label="Direct link to Advanced Features" title="Direct link to Advanced Features" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gpu-workloads-are-not-scheduled">GPU workloads are not scheduled<a href="#gpu-workloads-are-not-scheduled" class="hash-link" aria-label="Direct link to GPU workloads are not scheduled" title="Direct link to GPU workloads are not scheduled" translate="no">​</a></h3>
