@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Grouping and Co-location | Elotl Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.elotl.co/nova/concepts/placement-behavior/grouping-and-co-location/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="v1.5"><meta data-rh="true" name="docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" name="docsearch:version" content="v1.5"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-nova-v1.5"><meta data-rh="true" property="og:title" content="Grouping and Co-location | Elotl Documentation"><meta data-rh="true" name="description" content="Applications are often made up of multiple Kubernetes resources that must be placed together."><meta data-rh="true" property="og:description" content="Applications are often made up of multiple Kubernetes resources that must be placed together."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.elotl.co/nova/concepts/placement-behavior/grouping-and-co-location/"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/concepts/placement-behavior/grouping-and-co-location/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/nova/concepts/placement-behavior/grouping-and-co-location/" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.55a6639c.css">
-<script src="/assets/js/runtime~main.86b96ee2.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.111b8cbb.js" defer="defer"></script>
 <script src="/assets/js/main.eb676954.js" defer="defer"></script>
 </head>
 <body>
@@ -61,11 +61,13 @@ and can still meet the group&#x27;s constraints.</p>
 unless capacity-based relocation is disabled via the nova scheduler <code>--skip-capacity-relocate</code> option.</p>
 <p>The Nova scheduler has a snapshot view of its workload clusters, and hence its placement code can under- or over-estimate the remaining capacity on the clusters.
 Groups placed in quick succession may all see the same available capacity, before the pods of the earlier groups are running and counted, and may over-commit a workload cluster.
-To avoid this over-commitment, set the nova scheduler <code>--capacity-reservation-ttl</code> option (Helm value <code>scheduler.capacityReservationTTL</code>) to a duration with a unit, e.g. <code>90s</code>.
-Nova then reserves the resources of each newly placed group on its target workload cluster(s) for that duration, and excludes them when placing other groups.
+To avoid this over-commitment, Nova reserves the resources of each newly placed group on its target workload cluster(s) for a configurable duration, and excludes them when placing other groups.
+The duration is set by the nova scheduler <code>--capacity-reservation-ttl</code> option (Helm value <code>scheduler.capacityReservationTTL</code>), a duration with a unit.
+It defaults to <code>90s</code>, which covers the time for a workload cluster&#x27;s agent to report the placed resources, plus margin; set it to <code>0s</code> to disable capacity reservations.
+Raise the duration above <code>90s</code> if a workload cluster&#x27;s agent takes longer than that to report the placed pods; until it does, groups placed in that window can still over-commit the cluster.
 If a group gains members while its existing members are still reserved, and the new members fit on its current workload cluster only if those existing members are already counted in the cluster&#x27;s reported capacity,
-Nova waits for the group&#x27;s reservations to expire before placing the new members, rather than relocating the group.
-Note that capacity reservations are disabled by default.</p>
+Nova waits for the group&#x27;s reservations to expire (up to <code>90s</code> by default) before placing the new members, rather than relocating the group.
+Note that a reservation lasts its full duration even after the workload cluster reports the placed resources, so they may be counted twice until it expires, which can send a following group to a less-preferred cluster.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="multi-cluster-group-placement">Multi-cluster Group Placement<a href="#multi-cluster-group-placement" class="hash-link" aria-label="Direct link to Multi-cluster Group Placement" title="Direct link to Multi-cluster Group Placement" translate="no">​</a></h2>
 <p>By default, Nova places a group on a single workload cluster.</p>
 <p>If Nova cannot find one workload cluster with enough available resources and multi-cluster capacity placement is enabled via the nova scheduler <code>--multi-cluster-capacity</code> option,
