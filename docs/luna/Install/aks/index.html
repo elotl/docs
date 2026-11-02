@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Azure Kubernetes Service Installation | Elotl Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.elotl.co/luna/Install/aks/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="v1.6"><meta data-rh="true" name="docusaurus_tag" content="docs-luna-v1.6"><meta data-rh="true" name="docsearch:version" content="v1.6"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-luna-v1.6"><meta data-rh="true" property="og:title" content="Azure Kubernetes Service Installation | Elotl Documentation"><meta data-rh="true" name="description" content="Install Luna on Microsoft AKS"><meta data-rh="true" property="og:description" content="Install Luna on Microsoft AKS"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.elotl.co/luna/Install/aks/"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/luna/Install/aks/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/luna/Install/aks/" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.55a6639c.css">
-<script src="/assets/js/runtime~main.111b8cbb.js" defer="defer"></script>
-<script src="/assets/js/main.eb676954.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.79ff605c.js" defer="defer"></script>
+<script src="/assets/js/main.7ef70390.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -43,7 +43,7 @@ The cluster name passed to the deploy script must match the AKS cluster name in 
 <p>To perform AKS cluster scaling, Luna requires create, read, update, and delete access to node pools in the AKS cluster resource group, read access to VM SKUs, and read/update access to VM scale sets.</p>
 <p>To provide Luna with access to an account with the appropriate permissions, you can choose from these two Azure authentication methods: <a href="https://learn.microsoft.com/en-us/azure/developer/go/azure-sdk-authentication?tabs=bash" target="_blank" rel="noopener noreferrer" class="">Azure authentication methods</a></p>
 <ul>
-<li class=""><strong>Client secret</strong>: pass the client secret using the <code>--client-secret</code> option.</li>
+<li class=""><strong>Client secret</strong>: pass the client secret using the <code>--client-secret</code> option, or export <code>AZURE_CLIENT_SECRET</code> in your environment and omit <code>--client-secret</code> to keep the secret out of shell history and process lists.</li>
 <li class=""><strong>Managed identity</strong>: pass the managed identity name using the <code>--identity-name</code> option. See <em>Managed Identity Authentication Setup</em> above.</li>
 </ul>
 <blockquote>
@@ -58,7 +58,7 @@ You can specify either a client secret or a managed identity, but not both.</p>
 <li class=""><code>&lt;aks-cluster-name&gt;_values.yaml</code></li>
 <li class=""><code>&lt;aks-cluster-name&gt;_&lt;helm-release-name&gt;_values_full.yaml</code></li>
 </ul>
-<p>These files are useful to retain as a reference or backup for future upgrades.</p>
+<p>These files are useful to retain as a reference or backup for future upgrades. They contain sensitive values (including the client secret, if used), so store them securely.</p>
 <blockquote>
 <p><strong>Note</strong><br>
 <!-- -->On AKS, <code>metrics-server</code> pods in the <code>kube-system</code> namespace may prevent nodes from scaling down because they mount local storage (<code>EmptyDir</code>).<br>
@@ -81,7 +81,8 @@ You can specify either a client secret or a managed identity, but not both.</p>
 <p>To upgrade an existing Luna deployment if using managed identity, run:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">helm upgrade elotl-luna &lt;chart-path&gt; --wait --namespace=&lt;cluster-namespace&gt; --values=&lt;retained-values-file&gt; &lt;additional-helm-values(optional)&gt;</span><br></div></code></pre></div></div>
 <p>To upgrade an existing Luna deployment if using client secret, run:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">helm upgrade elotl-luna &lt;chart-path&gt; --wait --namespace=&lt;cluster-namespace&gt; --values=&lt;retained-values-file&gt; --set azure.clientSecret=&quot;&lt;client-secret&gt;&quot; &lt;additional-helm-values(optional)&gt;</span><br></div></code></pre></div></div>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">helm upgrade elotl-luna &lt;chart-path&gt; --wait --namespace=&lt;cluster-namespace&gt; --values=&lt;retained-values-file&gt; &lt;additional-helm-values(optional)&gt;</span><br></div></code></pre></div></div>
+<p>Note: the client secret is rendered into a Kubernetes Secret and mounted via <code>secretKeyRef</code>; it is already carried in the retained values file, so there is no need to pass it with <code>--set</code> (which exposes it in shell history and process lists). Make sure the retained values file contains <code>azure.clientSecret</code> before relying on it.</p>
 <p>For example, to upgrade my-cluster from luna-v1.5.1 to luna-v1.5.2 and set an additional helm value binPackingNodeCpu=2, run:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">helm upgrade elotl-luna ./elotl-luna-v1.5.2.tgz --wait --namespace=elotl --values=../../luna-v1.5.2/aks/my-cluster_values.yaml --set binPackingNodeCpu=2</span><br></div></code></pre></div></div>
 <p>And validate the upgrade as follows:</p>
