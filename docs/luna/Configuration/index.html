@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.0">
 <title data-rh="true">Luna Configuration | Elotl Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.elotl.co/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.elotl.co/luna/Configuration/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="v1.6"><meta data-rh="true" name="docusaurus_tag" content="docs-luna-v1.6"><meta data-rh="true" name="docsearch:version" content="v1.6"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-luna-v1.6"><meta data-rh="true" property="og:title" content="Luna Configuration | Elotl Documentation"><meta data-rh="true" name="description" content="Configure Elotl Luna autoscaler"><meta data-rh="true" property="og:description" content="Configure Elotl Luna autoscaler"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.elotl.co/luna/Configuration/"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/luna/Configuration/" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.elotl.co/luna/Configuration/" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.55a6639c.css">
-<script src="/assets/js/runtime~main.111b8cbb.js" defer="defer"></script>
-<script src="/assets/js/main.eb676954.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.79ff605c.js" defer="defer"></script>
+<script src="/assets/js/main.7ef70390.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -236,9 +236,15 @@ This value can be tuned for the target cloud.</p>
 <p>The port number on which Luna manager and webhook will expose their prometheus metrics.
 It is 9090 by default.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="clustergpulimit-10">clusterGPULimit: 10<a href="#clustergpulimit-10" class="hash-link" aria-label="Direct link to clusterGPULimit: 10" title="Direct link to clusterGPULimit: 10" translate="no">​</a></h2>
-<p>The maximum number of GPUs to run in the cluster. It is set to 10 by default.</p>
-<p>clusterGPULimit specifies the GPU limit of the cluster; if gpu count in the
-cluster reaches this number, luna will stop scaling up GPU nodes.</p>
+<p>The maximum number of GPUs Luna will run in the cluster. It is set to 10 by
+default.</p>
+<p>clusterGPULimit counts GPUs on running nodes plus GPUs on nodes that Luna is
+currently adding. If a pod request would take the cluster over the limit, Luna
+does not create a scale-up request for that pod, or reduces the requested node
+count when only part of the request fits, and emits a <code>NodeAddRequestWarning</code>
+Kubernetes event on the affected pods. Luna also increments the
+<code>elotl_luna_gpu_requests_exceeding_cluster_limit</code> metric. Increase
+clusterGPULimit to allow more GPU nodes.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="nvidiagputimeslices">nvidiaGPUTimeSlices<a href="#nvidiagputimeslices" class="hash-link" aria-label="Direct link to nvidiaGPUTimeSlices" title="Direct link to nvidiaGPUTimeSlices" translate="no">​</a></h2>
 <p>The number of GPU time-slices for NVIDIA GPUs in cluster.  It is set to 1 by default.  When its value
 is greater than 1, Luna treats GPUs in cloud instances as N copies of themselves with respect
