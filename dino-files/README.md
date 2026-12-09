@@ -15,3 +15,10 @@ Let’s say we release Luna 2.1, here’s what should happen
 1. Add v2.1 in luna_versions.sh
 2. Add 2.1 sidebar in `luna_versioned_sidebars`
 3. Update `sidebarsLuna.js`
+
+Luna 1.7 and later are released from
+[elotl-luna/elotl-luna](https://github.com/elotl-luna/elotl-luna), which has no
+release branches. `build.sh` takes each version's docs from its newest release
+tag (for v2.1, the highest `luna-v2.1.<patch>`; release candidates are
+skipped), so tag the release before building. Luna 1.6 and earlier still come
+from the `luna-vX.Y` branches in elotl/multi-cloud.
