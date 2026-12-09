@@ -7,34 +7,53 @@ npm install
 : \
 	${REPODIR:=./repo}
 
+# setup_repository <clone URL> <directory under $REPODIR> <branch>
 setup_repository() {
-	if [ ! -d "$REPODIR/$1" ]; then
-		git clone "git@github.com:elotl/$1.git" "$REPODIR/$1"
+	if [ ! -d "$REPODIR/$2" ]; then
+		git clone "$1" "$REPODIR/$2"
 	else
 		(
-			cd "$REPODIR/$1"
-			git switch "$2"
-			git fetch --all
-			git reset --hard origin/"$2"
+			cd "$REPODIR/$2"
+			git switch "$3"
+			git fetch --all --tags
+			git reset --hard origin/"$3"
 		)
 	fi
 }
 
-setup_repository multi-cloud master
-setup_repository nova main
+setup_repository git@github.com:elotl/multi-cloud.git multi-cloud master
+setup_repository git@github.com:elotl/nova.git nova main
+setup_repository https://github.com/elotl-luna/elotl-luna.git elotl-luna main
 
 readonly luna_versions=$(jq -r '.[]' luna_versions.json)
 mkdir -p luna_versioned_docs
 readonly luna_dir=$(realpath ./luna_versioned_docs)
 
-(
-	cd "$REPODIR/multi-cloud"
-	for v in $luna_versions; do
-		git checkout "refs/remotes/origin/luna-$v"
-		rm -rf "$luna_dir/version-$v"
-		cp -r public-docs/luna/ "$luna_dir/version-$v"
-	done
-)
+# Luna 1.6 and earlier come from the luna-vX.Y release branches in
+# elotl/multi-cloud. Luna 1.7 and later come from elotl-luna/elotl-luna, which
+# has no release branches: use the newest luna-vX.Y.Z release tag (release
+# candidates such as luna-v1.7.0-rc.1 are skipped).
+for v in $luna_versions; do
+	rm -rf "$luna_dir/version-$v"
+	if git -C "$REPODIR/multi-cloud" rev-parse -q --verify "refs/remotes/origin/luna-$v" >/dev/null; then
+		(
+			cd "$REPODIR/multi-cloud"
+			git checkout "refs/remotes/origin/luna-$v"
+			cp -r public-docs/luna/ "$luna_dir/version-$v"
+		)
+	else
+		tag=$(git -C "$REPODIR/elotl-luna" tag -l --sort=-v:refname "luna-$v.*" | grep -E "^luna-$v\.[0-9]+\$" | head -n 1 || true)
+		if [ -z "$tag" ]; then
+			echo "No release tag luna-$v.<patch> in elotl-luna/elotl-luna" >&2
+			exit 1
+		fi
+		(
+			cd "$REPODIR/elotl-luna"
+			git checkout "refs/tags/$tag"
+			cp -r public-docs/luna/ "$luna_dir/version-$v"
+		)
+	fi
+done
 
 readonly nova_versions=$(jq -r '.[]' nova_versions.json)
 mkdir -p nova_versioned_docs
