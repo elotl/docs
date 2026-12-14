@@ -30,6 +30,8 @@ Nova 1.6 and later are released from
 release branches. `build.sh` takes each version's docs from its newest release
 tag (for v1.6, the highest `nova-v1.6.<patch>`; release candidates are
 skipped), so tag the release before building, then add the version to
-`nova_versions.json` (with its sidebar in `nova_versioned_sidebars`). Nova 1.1
+`nova_versions.json` (with its sidebar in `nova_versioned_sidebars`). It also
+sets the `--image-tag` default shown in the novactl help text to that tag's
+version, so a patch release needs only a rebuild. Nova 1.1
 to 1.5 still come from the `nova-vX.Y` branches in elotl/nova, and Nova 1.0
 from elotl/multi-cloud.

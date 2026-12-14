@@ -92,6 +92,11 @@ for v in $nova_versions; do
 			rm -rf "$nova_dir/version-$v"
 			mkdir -p "$nova_dir/version-$v"
 			cp -r docs/* "$nova_dir/version-$v/"
+			# The novactl help text in the docs is only regenerated now and then, so
+			# set its --image-tag default to the release these docs are built from.
+			find "$nova_dir/version-$v" -name '*.md' -exec sed -E -i.bak \
+				"/--image-tag /s/\(default \"v[0-9]+\.[0-9]+\.[0-9]+\"\)/(default \"${tag#nova-}\")/" {} +
+			find "$nova_dir/version-$v" -name '*.md.bak' -exec rm {} +
 		)
 	fi
 done
