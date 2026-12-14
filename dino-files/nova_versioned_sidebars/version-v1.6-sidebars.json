@@ -1,0 +1,147 @@
+{
+    "sidebarsNova": [
+      "intro",
+      {
+        "type": "category",
+        "label": "Installation",
+        "items": [
+          "installation_novactl",
+          "installation",
+          "upgrading",
+          "installation_ha",
+          "installation_dr"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Concepts",
+        "items": [
+          {
+            "type": "category",
+            "label": "Scheduling Overview",
+            "items": [
+              "concepts/scheduling-overview/workload-scheduling",
+              "concepts/scheduling-overview/annotation-based-scheduling",
+              "concepts/scheduling-overview/policy-based-scheduling"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Placement Behavior",
+            "items": [
+              "concepts/placement-behavior/grouping-and-co-location",
+              "concepts/placement-behavior/spread-scheduling",
+              "concepts/placement-behavior/fill-and-spill-scheduling"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Placement Lifecycle",
+            "items": [
+              "concepts/placement-lifecycle/workload-movement",
+              "concepts/placement-lifecycle/just-in-time-workload-clusters"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "System Metadata",
+            "items": [
+              "concepts/system-metadata/labels-and-annotations"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Advanced Use Cases",
+        "items": [
+          "advanced-use-cases/gpu-workload-placement",
+          "advanced-use-cases/external-orchestrator-integration",
+          "advanced-use-cases/skyray-ray-scheduling",
+          "advanced-use-cases/workload-aware-scheduling",
+          {
+            "type": "category",
+            "label": "Disaster Recovery and Failover",
+            "items": [
+              "advanced-use-cases/disaster-recovery-and-failover/index",
+              "advanced-use-cases/disaster-recovery-and-failover/recovery-framework"
+            ]
+          }
+        ]
+      },
+      "configuration",
+      {
+        "type": "category",
+        "label": "Tutorials",
+        "items": [
+          "Tutorials/poc-annotation-based-scheduling",
+          "Tutorials/poc-capacity-based-scheduling",
+          "Tutorials/poc-policy-based-scheduling",
+          "Tutorials/poc-spread-onto-multiple-clusters",
+          "Tutorials/fill-and-spill-scheduling",
+          "Tutorials/poc-standby-workload-cluster",
+          "Tutorials/override-spread-tutorial",
+          "Tutorials/percona-psql-operator-disaster-recovery",
+          "Tutorials/argo-rollouts-canary",
+          {
+            "type": "category",
+            "label": "Deploying Applications",
+            "items": [
+              "Tutorials/deploying-applications/install-helm-charts",
+              "Tutorials/deploying-applications/install-kubernetes-operators"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Advanced Tutorials",
+        "items": [
+          "AdvancedTutorials/pgvector-langchain-app-db-recovery",
+          "AdvancedTutorials/ferretdb-percona-psql-operator-disaster-recovery"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Kubectl Nova Reference",
+        "items": [
+          "KubectlNovaReference/kubectl-nova",
+          "KubectlNovaReference/kubectl-nova_get",
+          "KubectlNovaReference/kubectl-nova_get_cluster",
+          "KubectlNovaReference/kubectl-nova_get_deployment",
+          "KubectlNovaReference/kubectl-nova_get_kubeconfig",
+          "KubectlNovaReference/kubectl-nova_get_schedulegroup",
+          "KubectlNovaReference/kubectl-nova_install",
+          "KubectlNovaReference/kubectl-nova_install_agent",
+          "KubectlNovaReference/kubectl-nova_install_certs",
+          "KubectlNovaReference/kubectl-nova_install_control-plane",
+          "KubectlNovaReference/kubectl-nova_kubectl-install",
+          "KubectlNovaReference/kubectl-nova_status",
+          "KubectlNovaReference/kubectl-nova_uninstall",
+          "KubectlNovaReference/kubectl-nova_uninstall_agent",
+          "KubectlNovaReference/kubectl-nova_uninstall_control-plane"
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Appendix",
+        "items": [
+          "Appendix/api-resources",
+          "Appendix/eks-storage",
+          "Appendix/scalability"
+        ]
+      },
+      "faq",
+      "troubleshooting",
+      "comingsoon",
+      {
+        "type": "category",
+        "label": "Integrations & Compatibility",
+        "items": [
+          "Integrations/SUSE-AI",
+          "Integrations/compatibility"
+        ]
+      }
+    ]
+  }
+  
