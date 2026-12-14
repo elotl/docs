@@ -24,6 +24,7 @@ setup_repository() {
 setup_repository git@github.com:elotl/multi-cloud.git multi-cloud master
 setup_repository git@github.com:elotl/nova.git nova main
 setup_repository https://github.com/elotl-luna/elotl-luna.git elotl-luna main
+setup_repository https://github.com/elotl-nova/elotl-nova.git elotl-nova main
 
 readonly luna_versions=$(jq -r '.[]' luna_versions.json)
 mkdir -p luna_versioned_docs
@@ -59,6 +60,11 @@ readonly nova_versions=$(jq -r '.[]' nova_versions.json)
 mkdir -p nova_versioned_docs
 readonly nova_dir=$(realpath ./nova_versioned_docs)
 
+# Nova 1.0 comes from elotl/multi-cloud; Nova 1.1 to 1.5 from the nova-vX.Y
+# release branches in elotl/nova. Nova 1.6 and later come from
+# elotl-nova/elotl-nova, which has no release branches: use the newest
+# nova-vX.Y.Z release tag (release candidates such as nova-v1.6.0-rc1 are
+# skipped).
 for v in $nova_versions; do
 	if [ $v = v1.0 ]; then
 		(
@@ -67,10 +73,23 @@ for v in $nova_versions; do
 			mkdir -p "$nova_dir/version-$v"
 			cp -r public-docs/nova/* "$nova_dir/version-$v"
 		)
-	else
+	elif git -C "$REPODIR/nova" rev-parse -q --verify "refs/remotes/origin/nova-$v" >/dev/null; then
 		(
 			cd "$REPODIR/nova"
 			git checkout "refs/remotes/origin/nova-$v"
+			mkdir -p "$nova_dir/version-$v"
+			cp -r docs/* "$nova_dir/version-$v/"
+		)
+	else
+		tag=$(git -C "$REPODIR/elotl-nova" tag -l --sort=-v:refname "nova-$v.*" | grep -E "^nova-$v\.[0-9]+\$" | head -n 1 || true)
+		if [ -z "$tag" ]; then
+			echo "No release tag nova-$v.<patch> in elotl-nova/elotl-nova" >&2
+			exit 1
+		fi
+		(
+			cd "$REPODIR/elotl-nova"
+			git checkout "refs/tags/$tag"
+			rm -rf "$nova_dir/version-$v"
 			mkdir -p "$nova_dir/version-$v"
 			cp -r docs/* "$nova_dir/version-$v/"
 		)
