@@ -22,3 +22,14 @@ release branches. `build.sh` takes each version's docs from its newest release
 tag (for v2.1, the highest `luna-v2.1.<patch>`; release candidates are
 skipped), so tag the release before building. Luna 1.6 and earlier still come
 from the `luna-vX.Y` branches in elotl/multi-cloud.
+
+# Nova version bump
+
+Nova 1.6 and later are released from
+[elotl-nova/elotl-nova](https://github.com/elotl-nova/elotl-nova), which has no
+release branches. `build.sh` takes each version's docs from its newest release
+tag (for v1.6, the highest `nova-v1.6.<patch>`; release candidates are
+skipped), so tag the release before building, then add the version to
+`nova_versions.json` (with its sidebar in `nova_versioned_sidebars`). Nova 1.1
+to 1.5 still come from the `nova-vX.Y` branches in elotl/nova, and Nova 1.0
+from elotl/multi-cloud.
